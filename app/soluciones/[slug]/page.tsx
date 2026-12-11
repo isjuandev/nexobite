@@ -19,7 +19,7 @@ export async function generateMetadata({
   const service = getService(slug);
   if (!service) return {};
 
-  const url = `${siteConfig.url}/servicios/${service.slug}`;
+  const url = `${siteConfig.url}/soluciones/${service.slug}`;
   return {
     title: service.metaTitle,
     description: service.metaDescription,

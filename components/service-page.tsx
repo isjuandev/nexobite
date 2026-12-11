@@ -85,7 +85,7 @@ function Hero({ service }: { service: Service }) {
             </Button>
           </div>
           <p className="mt-3 font-mono text-xs text-ink-mute">
-            Sin costo · En 15 minutos revisamos tu caso.
+            Sin costo · Diagnóstico sin compromiso.
           </p>
         </div>
         <div className="lg:col-span-5">
@@ -210,14 +210,16 @@ function Process({ service }: { service: Service }) {
   );
 }
 
-/** Para servicios sin precio fijo publicado: explica cómo se cotiza (sin inventar valores). */
+/** Para soluciones sin precio fijo publicado: explica cómo se cotiza (sin inventar valores). */
 function Quote({ service }: { service: Service }) {
   const scale = plans.find((p) => p.id === "scale");
+  const start = plans.find((p) => p.id === "start");
   const showScale = service.slug === "paginas-web-para-empresas" && scale;
+  const showPlatform = service.slug === "automatizacion-e-ia" && start;
   const steps = [
     {
-      title: "Revisión gratis de 15 minutos",
-      description: "Hablamos de tu negocio y de lo que necesitas resolver, sin compromiso.",
+      title: "Diagnóstico gratis",
+      description: "Hablamos de tu empresa y de lo que necesitas resolver, sin costo ni compromiso.",
     },
     {
       title: "Propuesta por escrito",
@@ -250,6 +252,30 @@ function Quote({ service }: { service: Service }) {
             ))}
           </div>
 
+          {showPlatform && (
+            <div className="mt-6 flex flex-col gap-4 rounded-md border border-line bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <span className="mb-1 block font-mono text-xs text-signal">
+                  ¿NECESITAS UN ASISTENTE DE WHATSAPP LISTO PARA USAR?
+                </span>
+                <p className="text-sm text-ink-soft">
+                  La Plataforma NexoBite atiende tu WhatsApp, agenda citas y ordena a tus clientes, con planes
+                  publicados.
+                </p>
+                <p className="mt-2 font-mono text-xs text-ink-mute">
+                  Desde <span className="tnum font-semibold text-ink">{start.setupPrice}</span> pago único ·{" "}
+                  <span className="tnum">{start.monthlyPrice}</span> / mes
+                </p>
+              </div>
+              <Button variant="outline" asChild className="shrink-0 rounded-sm font-medium">
+                <Link href="/plataforma">
+                  Conocer la plataforma
+                  <FaArrowRight className="ml-2 h-3 w-3" />
+                </Link>
+              </Button>
+            </div>
+          )}
+
           {showScale && (
             <div className="mt-6 flex flex-col gap-4 rounded-md border border-line bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
@@ -266,7 +292,7 @@ function Quote({ service }: { service: Service }) {
                 </p>
               </div>
               <Button variant="outline" asChild className="shrink-0 rounded-sm font-medium">
-                <Link href="/servicios/automatizacion-whatsapp#precios">
+                <Link href="/plataforma#precios">
                   Ver los planes
                   <FaArrowRight className="ml-2 h-3 w-3" />
                 </Link>
@@ -286,16 +312,16 @@ function RelatedServices({ current }: { current: Service }) {
       <Container size="lg">
         <AnimatedSection>
           <div className="mb-3">
-            <span className="eyebrow">07 · OTROS SERVICIOS</span>
+            <span className="eyebrow">07 · OTRAS SOLUCIONES</span>
           </div>
           <h2 className="mb-10 max-w-3xl text-balance text-2xl font-semibold text-ink sm:text-3xl">
-            Puedes sumar más <span className="text-signal">cuando tu negocio crezca</span>
+            Puedes sumar más <span className="text-signal">cuando tu empresa crezca</span>
           </h2>
           <div className="stagger grid gap-4 md:grid-cols-3">
             {others.map((s) => (
               <Link
                 key={s.slug}
-                href={`/servicios/${s.slug}`}
+                href={`/soluciones/${s.slug}`}
                 className="group flex flex-col rounded-md border border-line bg-card p-5 transition-colors hover:border-line-strong"
               >
                 <div className="mb-3 flex items-center justify-between">
@@ -309,7 +335,7 @@ function RelatedServices({ current }: { current: Service }) {
                 <h3 className="mb-2 text-base font-semibold text-ink">{s.shortName}</h3>
                 <p className="mb-4 text-sm leading-relaxed text-ink-soft">{s.summary}</p>
                 <span className="mt-auto inline-flex items-center gap-1.5 font-mono text-xs text-signal">
-                  Ver el servicio
+                  Ver la solución
                   <FaArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
@@ -330,7 +356,7 @@ export function ServicePage({ service }: { service: Service }) {
       <Includes service={service} />
       <Process service={service} />
       {service.pricing === "plans" ? (
-        <PricingSection eyebrow="04 · INVERSIÓN TRANSPARENTE Y PLANES" />
+        <PricingSection eyebrow="04 · PLANES" />
       ) : (
         <Quote service={service} />
       )}
@@ -338,7 +364,7 @@ export function ServicePage({ service }: { service: Service }) {
         items={service.faqs}
         eyebrow="05 · TUS DUDAS"
         titleLead="Preguntas frecuentes sobre"
-        titleAccent="este servicio"
+        titleAccent="esta solución"
         intro="Lo que más nos preguntan antes de empezar."
       />
       <CtaSection
@@ -353,7 +379,7 @@ export function ServicePage({ service }: { service: Service }) {
       <ServiceSchema
         name={service.shortName}
         description={service.metaDescription}
-        path={`/servicios/${service.slug}`}
+        path={`/soluciones/${service.slug}`}
       />
       <FaqSchema items={service.faqs} />
     </main>

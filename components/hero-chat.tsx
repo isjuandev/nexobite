@@ -4,14 +4,20 @@ import { FaCheck } from "react-icons/fa";
 import { RevealSlot, useRevealSequence } from "@/components/chat-sequence";
 import { cn } from "@/lib/utils";
 
-/** Simulador del Hero: la conversación aparece mensaje a mensaje y al final se marcan los resultados. */
-export function HeroChat() {
+/**
+ * Simulador de WhatsApp: la conversación aparece mensaje a mensaje y al final se marcan los resultados.
+ * `instrument` solo cuando es el elemento principal de la vista (hero de /plataforma).
+ */
+export function HeroChat({ instrument = true }: { instrument?: boolean }) {
   // 3 mensajes + el pie de resultados
   const { ref, shown } = useRevealSequence(4, 1000);
   const isVisible = (i: number) => shown > i;
 
   return (
-    <div ref={ref} className="instrument overflow-hidden rounded-md border border-line bg-card shadow-lg">
+    <div
+      ref={ref}
+      className={cn("overflow-hidden rounded-md border border-line bg-card", instrument && "instrument shadow-lg")}
+    >
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">

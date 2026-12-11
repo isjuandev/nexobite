@@ -13,6 +13,18 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["react-icons"],
   },
+  // Las páginas de servicio pasaron a /soluciones (2026-12); la del asistente de WhatsApp se amplió a "Automatización e IA".
+  async redirects() {
+    return [
+      {
+        source: "/servicios/automatizacion-whatsapp",
+        destination: "/soluciones/automatizacion-e-ia",
+        permanent: true,
+      },
+      { source: "/servicios/:slug", destination: "/soluciones/:slug", permanent: true },
+      { source: "/servicios", destination: "/#soluciones", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

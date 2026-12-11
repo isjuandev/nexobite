@@ -3,9 +3,13 @@ import { Button } from "@/components/ui/button";
 import { AnimatedSection } from "@/components/animated-section";
 import { Container } from "@/components/container";
 import { LeadForm } from "@/components/lead-form";
+import { leadSolutionOptions } from "@/lib/services";
 import { siteConfig } from "@/lib/site-config";
 
 interface CtaSectionProps {
+  id?: string;
+  /** Muestra en el formulario el campo "¿Qué te interesa?" con las líneas de solución. */
+  showSolutionField?: boolean;
   eyebrow?: string;
   titleLead?: string;
   titleAccent?: string;
@@ -14,14 +18,16 @@ interface CtaSectionProps {
 }
 
 export function CtaSection({
-  eyebrow = "07 · HABLEMOS",
+  id,
+  showSolutionField = false,
+  eyebrow = "06 · HABLEMOS",
   titleLead = "Revisemos cómo responde tu negocio hoy y dónde",
   titleAccent = "puedes recuperar tiempo y ventas",
   description = "Conversemos por WhatsApp. Revisamos cómo atiendes hoy a tus clientes, vemos dónde se te escapan ventas y te mostramos cómo solucionarlo, antes de que tomes cualquier decisión.",
   message = "Hola, estuve revisando los planes de NexoBite y quiero coordinar una revisión de 15 minutos para la atención de mi negocio.",
 }: CtaSectionProps) {
   return (
-    <section className="relative border-b border-line bg-card/40 py-20 sm:py-28 overflow-hidden">
+    <section id={id} className="relative border-b border-line bg-card/40 py-20 sm:py-28 overflow-hidden">
       <Container className="relative z-10 text-center" size="md">
         <AnimatedSection>
           <div className="mb-3 flex justify-center">
@@ -78,7 +84,7 @@ export function CtaSection({
               <p className="mb-6 text-center text-sm text-ink-soft">
                 Déjanos tus datos y te contactamos el siguiente día hábil.
               </p>
-              <LeadForm />
+              <LeadForm solutionOptions={showSolutionField ? leadSolutionOptions : undefined} />
             </div>
           </details>
         </AnimatedSection>

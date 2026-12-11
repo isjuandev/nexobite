@@ -3,6 +3,7 @@ export interface FaqItem {
   a: string;
 }
 
+/** Preguntas de la Plataforma NexoBite (página /plataforma). */
 export const faqs: FaqItem[] = [
   {
     q: "¿Puedo utilizar mi número actual de WhatsApp?",
@@ -29,4 +30,32 @@ export const faqs: FaqItem[] = [
     a: "Los proyectos toman entre 5 y 25 días hábiles, según el plan que elijas. Todo queda por escrito en una propuesta detallada con lo que incluye, y el pago se divide en dos partes: un anticipo al empezar y el saldo cuando recibas todo funcionando y lo hayas revisado.",
   },
   // TODO (Usuario): Si tienes más preguntas frecuentes de tus clientes que quieras incorporar, añádelas aquí con su respectiva respuesta.
+];
+
+/** Preguntas sobre la empresa y la forma de trabajar (home). */
+export const companyFaqs: FaqItem[] = [
+  {
+    q: "¿Con qué tipo de empresas trabajan?",
+    a: "Con empresas que quieren vender y operar mejor con tecnología: desde negocios que necesitan su primera página web hasta empresas que requieren un sistema propio o conectar las herramientas que ya usan. Atendemos de forma presencial en el Eje Cafetero y de forma remota en toda Colombia.",
+  },
+  {
+    q: "¿Cómo es el diagnóstico gratuito?",
+    a: "Es una conversación sin costo ni compromiso en la que entendemos tu reto, revisamos cómo trabaja hoy tu empresa y te decimos qué solución tiene sentido para tu caso.",
+  },
+  {
+    q: "¿Cuánto cuesta un proyecto?",
+    a: "Depende del alcance, por eso cada proyecto se cotiza después del diagnóstico. Recibes una propuesta por escrito con lo que incluye, el plazo y el valor antes de empezar. La Plataforma NexoBite sí tiene planes publicados en pesos colombianos.",
+  },
+  {
+    q: "¿Cómo se paga?",
+    a: "En dos partes: un anticipo al empezar y el saldo cuando recibes todo funcionando y lo has revisado.",
+  },
+  {
+    q: "¿Qué pasa después de la entrega?",
+    a: "Te acompañamos con soporte y mantenimiento mensual: vigilamos que todo funcione, guardamos copias de seguridad, hacemos ajustes pequeños y te ayudamos cuando algo se presente.",
+  },
+  {
+    q: "¿Necesito saber de tecnología para trabajar con ustedes?",
+    a: "No. Hablamos en términos de tu negocio, te explicamos cada decisión en lenguaje claro y capacitamos a tu equipo para usar lo que construimos.",
+  },
 ];

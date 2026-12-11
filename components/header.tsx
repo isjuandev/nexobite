@@ -2,50 +2,74 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/brand-logo";
 import { siteConfig } from "@/lib/site-config";
 
-const HOME_NAV_ITEMS = [
-  { id: "como-funciona", label: "Cómo funciona" },
-  { id: "demo", label: "Demo" },
-  { id: "precios", label: "Planes" },
-  { id: "faq", label: "Preguntas" },
-] as const;
+/** Un ítem lleva a una sección (`id`) de la página base del menú o a otra ruta (`href`). */
+type NavItem = { label: string } & ({ id: string; href?: never } | { href: string; id?: never });
+/** `base`: página donde viven las secciones; `null` = la página actual (propuestas). */
+type NavSet = { base: string | null; items: NavItem[] };
 
-const PROPOSAL_NAV_ITEMS = [
-  { id: "proposals", label: "Propuestas" },
-  { id: "payment", label: "Opciones de Pago" },
-  { id: "contact", label: "Contacto" },
-] as const;
+const HOME_NAV: NavSet = {
+  base: "/",
+  items: [
+    { id: "soluciones", label: "Soluciones" },
+    { id: "como-trabajamos", label: "Cómo trabajamos" },
+    { href: "/plataforma", label: "Plataforma" },
+    { id: "faq", label: "Preguntas" },
+  ],
+};
+
+const PLATFORM_NAV: NavSet = {
+  base: "/plataforma",
+  items: [
+    { href: "/#soluciones", label: "Soluciones" },
+    { id: "como-funciona", label: "Cómo funciona" },
+    { id: "demo", label: "Demo" },
+    { id: "precios", label: "Planes" },
+  ],
+};
+
+const PROPOSAL_NAV: NavSet = {
+  base: null,
+  items: [
+    { id: "proposals", label: "Propuestas" },
+    { id: "payment", label: "Opciones de Pago" },
+    { id: "contact", label: "Contacto" },
+  ],
+};
+
+const DIAGNOSIS_MESSAGE = "Hola NexoBite. Quiero agendar un diagnóstico gratuito para mi empresa.";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const pathname = usePathname();
-  const router = useRouter();
 
-  // Detectar si estamos en una página de propuesta
-  const isProposalPage = Boolean(pathname?.startsWith("/propuesta"));
-  // Detectar si NO estamos en la página principal
-  const isNotHomePage = pathname !== "/";
-
-  // Determinar los ítems de navegación según el tipo de página
-  const navItems = isProposalPage ? PROPOSAL_NAV_ITEMS : HOME_NAV_ITEMS;
+  // Menú según la página: propuestas, plataforma o el de la home (también en el resto de páginas)
+  const navSet = pathname?.startsWith("/propuesta")
+    ? PROPOSAL_NAV
+    : pathname === "/plataforma"
+      ? PLATFORM_NAV
+      : HOME_NAV;
+  const navItems = navSet.items;
+  // ¿Las secciones del menú están en esta página? Si no, los enlaces llevan a `base#seccion`.
+  const isOnBase = navSet.base === null || pathname === navSet.base;
+  const hrefFor = (item: NavItem) =>
+    item.href ?? (isOnBase ? `#${item.id}` : `${navSet.base}#${item.id}`);
 
   // Función reutilizable para smooth scroll o redirección
   const handleNavClick = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
-      e.preventDefault();
+    (e: React.MouseEvent<HTMLAnchorElement>, item: NavItem) => {
       setIsMenuOpen(false);
-
-      if (isNotHomePage && !isProposalPage) {
-        router.push(`/#${sectionId}`);
-        return;
-      }
+      // Rutas y secciones de otra página: navegación normal del enlace
+      if (!item.id || !isOnBase) return;
+      e.preventDefault();
+      const sectionId = item.id;
 
       const el = document.getElementById(sectionId);
       if (el) {
@@ -56,7 +80,7 @@ export function Header() {
         window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
       }
     },
-    [isNotHomePage, isProposalPage, router]
+    [isOnBase]
   );
 
   // Cerrar menú con tecla Escape o clic fuera
@@ -93,8 +117,8 @@ export function Header() {
       const currentScrollY = window.scrollY;
       setIsScrolled(currentScrollY > 20);
 
-      // Si estamos en una página sin secciones hash, resetear sección activa
-      if (isNotHomePage && !isProposalPage) {
+      // Si las secciones del menú no están en esta página, no hay sección activa
+      if (!isOnBase) {
         setActiveSection("");
         ticking = false;
         return;
@@ -107,6 +131,7 @@ export function Header() {
 
       let currentSection = "";
       for (const item of navItems) {
+        if (!item.id) continue;
         const el = document.getElementById(item.id);
         if (!el) continue;
 
@@ -130,7 +155,7 @@ export function Header() {
     updateScrollState(); // Ejecutar al montar
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [isProposalPage, isNotHomePage, navItems]);
+  }, [isOnBase, navItems]);
 
   return (
     <header id="main-header" className="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
@@ -159,15 +184,14 @@ export function Header() {
             aria-label="Navegación principal"
           >
             {navItems.map((item) => {
-              const isActive = activeSection === item.id;
-              const linkHref = isNotHomePage && !isProposalPage ? `/#${item.id}` : `#${item.id}`;
+              const isActive = item.id ? activeSection === item.id : pathname === item.href;
 
               return (
                 <Link
-                  key={item.id}
-                  href={linkHref}
-                  onClick={(e) => handleNavClick(e, item.id)}
-                  aria-current={isActive ? "location" : undefined}
+                  key={item.label}
+                  href={hrefFor(item)}
+                  onClick={(e) => handleNavClick(e, item)}
+                  aria-current={isActive ? (item.id ? "location" : "page") : undefined}
                   className={`group relative whitespace-nowrap text-xs lg:text-sm font-medium transition-colors ${
                     isActive
                       ? "text-ink"
@@ -204,14 +228,12 @@ export function Header() {
               className="rounded-sm font-medium text-xs px-3.5"
             >
               <a
-                href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
-                  "Hola, quiero revisar cómo gestiono mis mensajes y agendar un diagnóstico."
-                )}`}
+                href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(DIAGNOSIS_MESSAGE)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-analytics-event="whatsapp_click"
               >
-                <span>Revisión Gratis</span>
+                <span>Diagnóstico gratis</span>
               </a>
             </Button>
           </div>
@@ -246,15 +268,14 @@ export function Header() {
               aria-label="Navegación móvil"
             >
               {navItems.map((item) => {
-                const isActive = activeSection === item.id;
-                const linkHref = isNotHomePage && !isProposalPage ? `/#${item.id}` : `#${item.id}`;
+                const isActive = item.id ? activeSection === item.id : pathname === item.href;
 
                 return (
                   <Link
-                    key={item.id}
-                    href={linkHref}
-                    onClick={(e) => handleNavClick(e, item.id)}
-                    aria-current={isActive ? "location" : undefined}
+                    key={item.label}
+                    href={hrefFor(item)}
+                    onClick={(e) => handleNavClick(e, item)}
+                    aria-current={isActive ? (item.id ? "location" : "page") : undefined}
                     className={`text-sm py-2 transition-colors ${
                       isActive
                         ? "text-ink font-semibold underline decoration-signal decoration-2 underline-offset-4"
@@ -276,14 +297,12 @@ export function Header() {
 
               <Button variant="signal" asChild className="w-full rounded-sm mt-2">
                 <a
-                  href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
-                  "Hola, quiero entender cómo puedo mejorar la atención de mi negocio."
-                )}`}
+                  href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(DIAGNOSIS_MESSAGE)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-analytics-event="whatsapp_click"
                 >
-                  Hablar por WhatsApp
+                  Agendar diagnóstico gratis
                 </a>
               </Button>
             </nav>

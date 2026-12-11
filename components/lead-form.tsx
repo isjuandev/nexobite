@@ -10,7 +10,11 @@ type Status = "idle" | "sending" | "sent" | "error";
 const inputClass =
   "w-full rounded-sm border border-line px-3 py-2 text-sm text-ink placeholder:text-ink-mute focus:border-signal focus:outline-none";
 
-export function LeadForm() {
+/** Opciones del campo "¿Qué te interesa?"; si no se pasan, el campo no aparece. */
+export type SolutionOption = { value: string; label: string };
+
+export function LeadForm({ solutionOptions }: { solutionOptions?: SolutionOption[] }) {
+  const showSolutionField = Boolean(solutionOptions?.length);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
@@ -30,6 +34,7 @@ export function LeadForm() {
           phone: data.get("phone"),
           email: data.get("email"),
           business: data.get("business"),
+          solution: data.get("solution"),
           message: data.get("message"),
           website: data.get("website"),
           source: "nexobite_landing_form",
@@ -80,12 +85,27 @@ export function LeadForm() {
           <input name="email" type="email" required maxLength={160} autoComplete="email" className={`${inputClass} mt-1`} />
         </label>
         <label className="block text-xs text-ink-soft">
-          Tu negocio (opcional)
+          Tu empresa (opcional)
           <input name="business" maxLength={120} autoComplete="organization" className={`${inputClass} mt-1`} />
         </label>
       </div>
+      {showSolutionField && (
+        <label className="block text-xs text-ink-soft">
+          ¿Qué te interesa?
+          <select name="solution" required defaultValue="" className={`${inputClass} mt-1 bg-card`}>
+            <option value="" disabled>
+              Elige una opción
+            </option>
+            {solutionOptions?.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <label className="block text-xs text-ink-soft">
-        ¿Qué quieres mejorar en tu atención?
+        {showSolutionField ? "Cuéntanos tu reto" : "¿Qué quieres mejorar en tu atención?"}
         <textarea name="message" required minLength={10} maxLength={2000} rows={3} className={`${inputClass} mt-1 resize-none`} />
       </label>
 

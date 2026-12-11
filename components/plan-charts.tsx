@@ -73,27 +73,29 @@ export function PlanCharts() {
             );
           })}
         </ul>
-        <table className="sr-only">
-          <caption>Costo del primer año por plan, en COP</caption>
-          <thead>
-            <tr>
-              <th scope="col">Plan</th>
-              <th scope="col">Pago único</th>
-              <th scope="col">12 mensualidades</th>
-              <th scope="col">Total primer año</th>
-            </tr>
-          </thead>
-          <tbody>
-            {plans.map((p) => (
-              <tr key={p.id}>
-                <th scope="row">{shortName(p.name)}</th>
-                <td>{formatCOP(p.setup)}</td>
-                <td>{formatCOP(p.monthly * 12)}</td>
-                <td>{formatCOP(firstYearCost(p))}</td>
+        <div className="sr-only">
+          <table>
+            <caption>Costo del primer año por plan, en COP</caption>
+            <thead>
+              <tr>
+                <th scope="col">Plan</th>
+                <th scope="col">Pago único</th>
+                <th scope="col">12 mensualidades</th>
+                <th scope="col">Total primer año</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {plans.map((p) => (
+                <tr key={p.id}>
+                  <th scope="row">{shortName(p.name)}</th>
+                  <td>{formatCOP(p.setup)}</td>
+                  <td>{formatCOP(p.monthly * 12)}</td>
+                  <td>{formatCOP(firstYearCost(p))}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </figure>
 
       {/* Tiempo de entrega */}

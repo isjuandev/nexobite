@@ -175,9 +175,11 @@ export function ServiceSchema({
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Inicio", item: siteConfig.url },
-            { "@type": "ListItem", position: 2, name: "Servicios", item: `${siteConfig.url}/#servicios` },
-            { "@type": "ListItem", position: 3, name, item: url },
-          ],
+            ...(path.startsWith("/soluciones/")
+              ? [{ "@type": "ListItem", name: "Soluciones", item: `${siteConfig.url}/#soluciones` }]
+              : []),
+            { "@type": "ListItem", name, item: url },
+          ].map((item, index) => ({ ...item, position: index + 1 })),
         }}
       />
     </>

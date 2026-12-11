@@ -2,6 +2,8 @@
 
 Fecha: 2026-10-12 · Alcance: repos `nexobite/` (landing) y `nexobite-saas/` (plataforma) · Base: lectura de código y docs; no se ejecutó ninguno de los dos proyectos.
 
+> **Actualización 2026-12-11:** NexoBite se reposicionó como empresa de soluciones (ver `docs/PLAN-REPOSICIONAMIENTO-SOLUCIONES.md`). La home (`/`) presenta las 4 líneas de solución y el SaaS se muestra como producto propio en `/plataforma` (la antigua landing: problema, flujo, demo y planes). Las páginas `/servicios/*` pasaron a `/soluciones/*` con redirección 301. La descripción de la landing de abajo corresponde a la fecha original del reporte.
+
 ---
 
 ## 1. Qué es cada proyecto

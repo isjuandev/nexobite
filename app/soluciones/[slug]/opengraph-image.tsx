@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { ogContentType, ogSize, renderOgImage } from "@/app/_og/og-template";
 import { getService } from "@/lib/services";
 
-export const alt = "NexoBite · Servicios de automatización y páginas web";
+export const alt = "NexoBite · Soluciones de software, web, automatización e integraciones";
 export const size = ogSize;
 export const contentType = ogContentType;
 

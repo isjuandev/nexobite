@@ -1,13 +1,13 @@
 import { ogContentType, ogSize, renderOgImage } from "./_og/og-template";
 
-export const alt = "NexoBite · Automatización de WhatsApp y páginas web para tu negocio";
+export const alt = "NexoBite · Entendemos tu reto. Construimos la solución.";
 export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
   return renderOgImage({
-    eyebrow: "Automatización para PYMEs en Colombia",
-    titleLead: "Tu WhatsApp y tu web",
-    titleAccent: "vendiendo por ti",
+    eyebrow: "Software · Web · Automatización · Integraciones",
+    titleLead: "Entendemos tu reto.",
+    titleAccent: "Construimos la solución.",
   });
 }

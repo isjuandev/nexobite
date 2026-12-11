@@ -51,7 +51,7 @@ const alsoChanges = [
   },
 ];
 
-export function ProblemSection() {
+export function PlatformProblem() {
   return (
     <section id="problemas" className="border-b border-line bg-card/30 py-20 sm:py-28">
       <Container size="lg">

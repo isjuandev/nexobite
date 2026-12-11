@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Landing y sitio comercial de **NexoBite** (agencia colombiana de automatización de WhatsApp y páginas web para PYMEs). Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · shadcn/ui + Radix · pnpm. Despliegue en Vercel.
+Sitio comercial de **NexoBite**, empresa colombiana de soluciones tecnológicas (software a la medida, páginas web, automatización e IA, integraciones) con un producto propio: la Plataforma NexoBite para WhatsApp. Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · shadcn/ui + Radix · pnpm. Despliegue en Vercel.
 
 ## Comandos
 
@@ -20,6 +20,7 @@ No hay pruebas automáticas: antes de dar un cambio por terminado, ejecuta `pnpm
 - `IDENTIDAD-VISUAL.md`: guía de marca.
 - `README.md`: visión general, entorno y estructura.
 - `docs/REPORTE-VINCULACION-SAAS.md`: relación entre esta landing y NexoBite SaaS.
+- `docs/PLAN-REPOSICIONAMIENTO-SOLUCIONES.md`: posicionamiento como empresa de soluciones (voz, contenido, marketing, pendientes).
 
 **Regla de sincronización:** si cambias un token, un componente base o un patrón visual, actualiza `DESIGN.MD` (y `IDENTIDAD-VISUAL.md` si afecta la marca) en el mismo commit.
 
@@ -30,22 +31,23 @@ No hay pruebas automáticas: antes de dar un cambio por terminado, ejecuta `pnpm
 - Botones con `rounded-sm` (4px), nunca píldora. Variante `signal` para CTAs comerciales.
 - Bordes de 1px (`border-line`); casi sin sombras.
 - Precios y cifras con `.tnum`; precios de planes en `font-display font-extrabold`; etiquetas técnicas en `font-mono` con `text-micro` (10px) o `text-label` (11px).
-- `.instrument` (corchetes de cobre) solo para el elemento principal de una vista (simulador del Hero, plan recomendado).
+- `.instrument` (corchetes de cobre) solo para el elemento principal de una vista (tarjeta del método en el Hero de la home, simulador del Hero de `/plataforma`, plan recomendado).
 - Prohibido: robots/cerebros/circuitos, canvas de partículas, telemetría falsa (`p95`, `tenant_id`), precios tachados, gradientes estridentes o neón.
 - Se muestra producto real (simuladores, maquetas) en lugar de ilustraciones abstractas.
 
 ## Contenido y copy
 
-- Todo el texto del sitio va en **español de Colombia**, en lenguaje claro y sin tecnicismos (atender, ordenar, vender).
-- Los CTAs terminan en WhatsApp (`siteConfig.contact.whatsappUrl`) con mensaje precargado. Los datos de contacto y URLs viven en `lib/site-config.ts`; no los repitas en componentes.
-- Planes y precios (COP) están en `lib/plans.ts` (los muestra `components/pricing-section.tsx`): Start $1.190.000 + $140.000/mes, Sales $1.890.000 + $220.000/mes, Scale $3.490.000 + $290.000/mes. Si cambian, actualiza también FAQ (`lib/faqs.ts`), README y `DESIGN.MD`.
-- Las FAQ viven en `lib/faqs.ts` y alimentan tanto la UI como el JSON-LD.
-- No inventes testimonios, cifras ni descuentos. `TestimonialsSection` devuelve `null` mientras `testimonials` esté vacío.
+- Todo el texto del sitio va en **español de Colombia**, en lenguaje claro y sin tecnicismos (retos y resultados: atender, ordenar, vender). La empresa vende **soluciones**; la plataforma es un producto más, no el centro de la home.
+- Los CTAs terminan en WhatsApp (`siteConfig.contact.whatsappUrl`) con mensaje precargado; el CTA general es el **diagnóstico gratis**. Los datos de contacto y URLs viven en `lib/site-config.ts`; no los repitas en componentes.
+- Planes y precios (COP) de la plataforma están en `lib/plans.ts` (los muestra `components/pricing-section.tsx` en `/plataforma`). Las soluciones a la medida no tienen precio publicado: se cotizan tras el diagnóstico. Start $1.190.000 + $140.000/mes, Sales $1.890.000 + $220.000/mes, Scale $3.490.000 + $290.000/mes. Si cambian, actualiza también FAQ (`lib/faqs.ts`), README y `DESIGN.MD`.
+- Las FAQ viven en `lib/faqs.ts` (`companyFaqs` para la home, `faqs` para la plataforma) y alimentan tanto la UI como el JSON-LD.
+- No inventes testimonios, casos, clientes, equipo, cifras ni descuentos. `CasesSection` y `TeamSection` devuelven `null` mientras `lib/cases.ts` y `lib/team.ts` estén vacíos.
 
 ## Estructura clave
 
-- `app/page.tsx`: orden de las secciones de la landing. `ProductDemo` y `PricingSection` se cargan con `dynamic`.
-- `app/servicios/[slug]`: las 4 páginas de servicio salen de `lib/services.ts` + `components/service-page.tsx`. Para añadir o editar un servicio, cambia solo `lib/services.ts` (y la maqueta en `service-mockups.tsx` si hace falta). Están indexadas y en el sitemap.
+- `app/page.tsx`: home de soluciones (secciones en `components/home/`); numera los eyebrows según las secciones visibles.
+- `app/plataforma`: página de la Plataforma NexoBite (hero, problema, flujo, demo, planes). `ProductDemo` y `PricingSection` se cargan con `dynamic`.
+- `app/soluciones/[slug]`: las 4 páginas de solución salen de `lib/services.ts` + `components/service-page.tsx`. Para añadir o editar una solución, cambia solo `lib/services.ts` (y la maqueta en `service-mockups.tsx` si hace falta). Están indexadas y en el sitemap; `/servicios/*` redirige con 301 desde `next.config.ts`.
 - `app/propuesta-template`: plantilla de propuesta; no indexada.
 - `app/propuestas/[cliente]`: propuestas a medida (hoy `la-guaca`), `noindex` y excluidas en `robots.ts`. **Tienen estilo propio, exento de las reglas de diseño de arriba** (ver `DESIGN.MD`), pero con los colores de marca. El contenido está en `deck.html`; los activos del cliente, en `public/propuestas/`.
 - `app/api/leads/route.ts`: recibe leads → webhook de n8n firmado con HMAC v2 (`lib/hmac.ts`). Requiere `N8N_LEAD_WEBHOOK_URL` y `N8N_LEAD_WEBHOOK_SECRET` en `.env.local` (nunca los subas al repo).
@@ -58,7 +60,7 @@ No hay pruebas automáticas: antes de dar un cambio por terminado, ejecuta `pnpm
 - Alias `@/` para imports. Server Components por defecto; `"use client"` solo cuando haga falta (estado, efectos, eventos).
 - Estilos con Tailwind y `cn()` (`lib/utils.ts`); evita CSS nuevo en `globals.css` salvo tokens o utilidades de identidad reutilizables.
 - Eventos de analítica con el atributo `data-analytics-event` (los recoge `ConversionTracker`).
-- Una sección nueva de la landing sigue el patrón existente: `section` con `id` si se enlaza desde el header, `Container`, eyebrow numerado, h2 con frase final de color y contenido dentro de `AnimatedSection`.
+- Una sección nueva sigue el patrón existente: `section` con `id` si se enlaza desde el header, `Container`, eyebrow numerado, h2 con frase final de color y contenido dentro de `AnimatedSection`.
 - Commits en español con prefijo convencional (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`).
 
 ## Skills del repo

@@ -45,7 +45,7 @@ export const siteConfig: SiteConfig = {
   legalName: "NexoBite",
   url: "https://www.nexobite.com",
   description:
-    "Automatiza tu WhatsApp y página web para responder al instante, saber quién quiere comprar y cerrar más ventas sin pasar el día contestando mensajes.",
+    "Diseñamos y construimos software a la medida, páginas web, automatizaciones e integraciones para que tu empresa venda y opere mejor. Desde Armenia para todo Colombia.",
   contact: {
     // Correo oficial de contacto
     email: "contacto@nexobite.com",

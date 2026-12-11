@@ -4,6 +4,7 @@ import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SchemaMarkup } from "../components/schema-markup";
+import { siteConfig } from "../lib/site-config";
 import { ConversionTracker } from "../components/conversion-tracker";
 import { ChatbotWidget } from "../components/chatbot-widget";
 import "./globals.css";
@@ -25,21 +26,22 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Automatización de WhatsApp y Páginas Web | NexoBite",
+    default: "NexoBite | Software a la medida, páginas web y automatización",
     template: "%s | NexoBite",
   },
   description:
-    "Automatiza tu WhatsApp y página web para responder al instante, saber quién quiere comprar y cerrar más ventas sin pasar el día contestando mensajes.",
+    siteConfig.description,
   metadataBase: new URL("https://www.nexobite.com"),
   alternates: {
     canonical: "https://www.nexobite.com",
   },
   keywords: [
-    "automatizacion whatsapp colombia",
-    "chatbot whatsapp empresas eje cafetero armenia",
-    "desarrollo web conversion pymes",
-    "crm whatsapp colombia",
-    "atencion al cliente automatizada",
+    "desarrollo de software a la medida colombia",
+    "empresa de desarrollo de software armenia",
+    "diseño de páginas web armenia eje cafetero",
+    "automatización de procesos empresas",
+    "integración de sistemas empresas",
+    "chatbot whatsapp empresas",
     "NexoBite",
   ],
   authors: [{ name: "NexoBite", url: "https://www.nexobite.com" }],
@@ -50,15 +52,15 @@ export const metadata: Metadata = {
     locale: "es_CO",
     url: "https://www.nexobite.com",
     siteName: "NexoBite",
-    title: "Automatización de WhatsApp y Páginas Web | NexoBite",
+    title: "NexoBite | Software a la medida, páginas web y automatización",
     description:
-      "Automatiza tu WhatsApp y página web para responder al instante, saber quién quiere comprar y cerrar más ventas sin pasar el día contestando mensajes.",
+      siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Automatización de WhatsApp y Páginas Web | NexoBite",
+    title: "NexoBite | Software a la medida, páginas web y automatización",
     description:
-      "Automatiza tu WhatsApp y página web para responder al instante, saber quién quiere comprar y cerrar más ventas sin pasar el día contestando mensajes.",
+      siteConfig.description,
   },
   robots: {
     index: true,

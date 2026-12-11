@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { signedHeaders } from "@/lib/hmac";
+import { leadSolutionOptions } from "@/lib/services";
 
 interface LeadRequestBody {
   name?: unknown;
@@ -9,6 +10,8 @@ interface LeadRequestBody {
   pageUrl?: unknown;
   source?: unknown;
   business?: unknown;
+  /** Línea de solución elegida en el formulario (opcional). */
+  solution?: unknown;
   /** Honeypot: los usuarios reales lo dejan vacío. */
   website?: unknown;
   attribution?: unknown;
@@ -16,6 +19,7 @@ interface LeadRequestBody {
 
 const WEBHOOK_TIMEOUT_MS = 10_000;
 const ALLOWED_SOURCES = new Set(["nexobite_chatbot_widget", "nexobite_landing_form"]);
+const ALLOWED_SOLUTIONS = new Set(leadSolutionOptions.map((o) => o.value));
 
 // Límite por IP en memoria (por instancia): suficiente para frenar spam básico.
 const RATE_LIMIT_WINDOW_MS = 10 * 60_000;
@@ -132,6 +136,8 @@ export async function POST(request: NextRequest) {
     ? requestedSource
     : "nexobite_chatbot_widget";
   const business = asTrimmedString(body.business, 120);
+  const requestedSolution = asTrimmedString(body.solution, 60);
+  const solution = ALLOWED_SOLUTIONS.has(requestedSolution) ? requestedSolution : null;
 
   const attribution: Record<string, string> = {};
   if (body.attribution && typeof body.attribution === "object") {
@@ -150,6 +156,7 @@ export async function POST(request: NextRequest) {
       email,
       message,
       business: business || null,
+      solution,
     },
     metadata: {
       pageUrl: pageUrl || null,

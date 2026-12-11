@@ -45,7 +45,7 @@ const steps = [
   },
 ];
 
-export function SolutionsSection() {
+export function PlatformFlow() {
   return (
     <section id="como-funciona" className="border-b border-line bg-paper py-20 sm:py-28">
       <Container size="lg">

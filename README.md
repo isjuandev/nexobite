@@ -1,10 +1,10 @@
 # NexoBite
 
-Landing y sitio comercial de **NexoBite**, agencia boutique colombiana de automatización y desarrollo digital para PYMEs. Es la vitrina de **NexoBite SaaS** (panel, bot multi-agente y widget de chat): presenta la oferta, monta el propio chat de NexoBite y lleva al visitante a WhatsApp. Construido con **Next.js 16**, **React 19** y **Tailwind CSS 4**, desplegado en Vercel (`www.nexobite.com`).
+Sitio comercial de **NexoBite**, empresa colombiana de soluciones tecnológicas: software a la medida, páginas web, automatización e IA e integraciones. También presenta su producto propio, la **Plataforma NexoBite** (NexoBite SaaS: panel, bot multi-agente y widget de chat) en `/plataforma`, monta el propio chat de NexoBite y lleva al visitante a un diagnóstico gratuito por WhatsApp. Construido con **Next.js 16**, **React 19** y **Tailwind CSS 4**, desplegado en Vercel (`www.nexobite.com`).
 
 ## Sobre el proyecto
 
-El sitio está orientado a conversión: el visitante pasa de "ver qué hace la agencia" a "iniciar una conversación comercial" en el menor número de pasos. La oferta son **chatbots con IA para WhatsApp**, **páginas web para empresas** y **software a medida**, vendidos como servicio con implementación (no como autoservicio).
+El sitio está orientado a conversión: el visitante pasa de "ver qué hace la agencia" a "iniciar una conversación comercial" en el menor número de pasos. La oferta son **soluciones a la medida** (cotizadas tras un diagnóstico gratuito) y la **Plataforma NexoBite**, con planes publicados e implementación incluida (no es autoservicio).
 
 Todo CTA termina en WhatsApp (`wa.me/+573009459026`, con mensaje precargado según el plan elegido). Como alternativa, el widget de chat del SaaS está montado en todas las páginas y los leads se envían firmados a n8n.
 
@@ -12,8 +12,9 @@ La copy está escrita en lenguaje sin tecnicismos, pensada para dueños de negoc
 
 ## Características
 
-- **Landing one-page** con las secciones: Hero (simulador de WhatsApp), El problema (antes y después), Cómo funciona (solución y pasos), Demo de producto, Planes, Servicios por separado, Testimonios (ocultos hasta tener casos reales validados), FAQ y CTA final.
-- **4 páginas de servicio** optimizadas para SEO, generadas desde una plantilla (`/servicios/[slug]`): `automatizacion-whatsapp`, `paginas-web-para-empresas`, `integracion-de-herramientas` y `software-a-medida`. Cada una tiene Hero con maqueta, problema, qué incluye, proceso, precios o cotización, FAQ, CTA y JSON-LD.
+- **Home de soluciones** (`/`): Hero (método de trabajo), Soluciones, ¿Qué necesitas resolver?, Cómo trabajamos, Casos (ocultos hasta tener casos reales con permiso), Producto propio, Equipo (oculto hasta tener fotos reales), FAQ y contacto.
+- **Plataforma NexoBite** (`/plataforma`): Hero (simulador de WhatsApp), El problema, Cómo funciona, Demo, Planes, FAQ y CTA.
+- **4 páginas de solución** optimizadas para SEO, generadas desde una plantilla (`/soluciones/[slug]`): `software-a-medida`, `paginas-web-para-empresas`, `automatizacion-e-ia` e `integracion-de-herramientas`. Cada una tiene Hero con maqueta, problema, qué incluye, proceso, cotización, FAQ, CTA y JSON-LD. Las URL antiguas `/servicios/*` redirigen con 301.
 - **Planes Start / Sales / Scale**, con implementación y mensualidad en COP y selector de conexión de WhatsApp (económica u oficial de Meta):
 
   | Plan | Implementación | Mensualidad | Entrega |
@@ -49,22 +50,24 @@ La copy está escrita en lenguaje sin tecnicismos, pensada para dueños de negoc
 ```
 app/
 ├── api/leads/route.ts                      # Captura de leads → n8n (firmada con HMAC)
-├── servicios/[slug]/page.tsx               # Plantilla de las 4 páginas de servicio
+├── soluciones/[slug]/page.tsx              # Plantilla de las 4 páginas de solución
+├── plataforma/page.tsx                     # Página de la Plataforma NexoBite (planes y demo)
 ├── condiciones-del-servicio/               # Página legal
 ├── politica-de-privacidad/                 # Página legal
 ├── propuesta-template/                     # Plantilla de propuesta comercial
 ├── propuestas/la-guaca/                    # Propuesta a medida para un cliente (noindex)
 ├── layout.tsx                              # Layout raíz (SEO, fuentes, analytics, widget)
-├── page.tsx                                # Landing principal
+├── page.tsx                                # Home de soluciones
 ├── robots.ts / sitemap.ts                  # robots.txt y sitemap.xml
 components/
 ├── ui/                                     # Botones y cards (shadcn/ui)
-├── hero-section.tsx                        # Hero con simulador de WhatsApp
-├── problem / solutions / services          # El problema, Cómo funciona, Servicios por separado
+├── home/                                   # Secciones de la home (hero, soluciones, retos, método, casos, equipo, plataforma)
+├── platform-hero / platform-problem / platform-flow  # Secciones de /plataforma
+├── hero-chat.tsx / chat-sequence.tsx       # Simulador de WhatsApp y secuencias de mensajes
 ├── product-demo.tsx                        # Demo interactiva (carga diferida)
 ├── pricing-section.tsx                     # Planes y selector de conexión (carga diferida)
-├── service-page.tsx / service-mockups.tsx  # Plantilla y maquetas de las páginas de servicio
-├── faq-section.tsx / testimonials-section.tsx / cta-section.tsx
+├── service-page.tsx / service-mockups.tsx  # Plantilla y maquetas de las páginas de solución
+├── faq-section.tsx / cta-section.tsx / plan-charts.tsx
 ├── chatbot-widget.tsx                      # Widget OmniChat + overrides de Shadow DOM
 ├── conversion-tracker.tsx                  # Eventos de conversión y UTM
 ├── schema-markup.tsx                       # Datos estructurados JSON-LD
@@ -73,13 +76,15 @@ components/
 └── header.tsx / footer.tsx
 lib/
 ├── site-config.ts                          # Datos oficiales de contacto y URLs (NAP)
-├── faqs.ts                                 # Preguntas frecuentes de la landing (UI y JSON-LD)
-├── services.ts                             # Contenido de las 4 páginas de servicio
+├── faqs.ts                                 # Preguntas de la empresa (companyFaqs) y de la plataforma (faqs)
+├── services.ts                             # Contenido de las 4 páginas de solución
+├── cases.ts / team.ts                      # Casos y equipo reales (vacíos = sección oculta)
 ├── plans.ts                                # Planes y precios en COP (fuente única)
 ├── analytics.ts                            # Eventos y atribución UTM
 ├── hmac.ts                                 # Firma HMAC v2 de peticiones a n8n
 └── utils.ts                                # cn() y utilidades
 docs/REPORTE-VINCULACION-SAAS.md            # Análisis de vinculación landing ↔ SaaS
+docs/PLAN-REPOSICIONAMIENTO-SOLUCIONES.md    # Plan de marca, contenido y marketing como empresa de soluciones
 public/                                     # Logomarcas y fuentes (las imágenes OG se generan en app/_og)
 .agents/skills/ · .claude/skills/           # Skills de diseño y UI para agentes (ver abajo)
 ```
@@ -102,10 +107,12 @@ Payload que recibe el webhook (`source` es `nexobite_chatbot_widget` o `nexobite
 {
   "source": "nexobite_chatbot_widget",
   "createdAt": "2026-08-16T12:00:00.000Z",
-  "lead": { "name": "...", "phone": "...", "email": "...", "message": "...", "business": "..." },
+  "lead": { "name": "...", "phone": "...", "email": "...", "message": "...", "business": "...", "solution": "software-a-medida" },
   "metadata": { "pageUrl": "...", "userAgent": "...", "ip": "..." }
 }
 ```
+
+`solution` es opcional: la línea elegida en el formulario de la home (un slug de `lib/services.ts`, `plataforma` o `no-lo-se`; cualquier otro valor llega como `null`).
 
 Los datos de contacto, la URL del sitio y el enlace de inicio de sesión del panel (`appLoginUrl`) viven en `lib/site-config.ts`. Deben coincidir con el Perfil de Google Business para mantener la coherencia NAP del SEO local.
 
@@ -150,4 +157,4 @@ El repo incluye skills de diseño instalados con `npx skills` en `.agents/skills
 
 ## Portfolio
 
-> **NexoBite** — Sitio comercial para una agencia de automatización de ventas para PYMEs colombianas, vitrina de su plataforma SaaS. Next.js 16 y Tailwind CSS 4 con landing one-page, páginas de servicio, planes en COP y SEO completo (sitemap, JSON-LD, Open Graph, FAQ SSR). Integra el widget de chat propio montado en Shadow DOM, captura de leads firmados con HMAC hacia n8n, CTAs a WhatsApp con atribución UTM y analítica de conversiones. Diseño de precisión técnica "Instrumento" en Dark Mode exclusivo con verde señal, acentos de cobre y tipografías Plus Jakarta Sans / JetBrains Mono.
+> **NexoBite** — Sitio comercial de una empresa colombiana de soluciones tecnológicas (software a la medida, web, automatización e integraciones) y de su plataforma SaaS de WhatsApp. Next.js 16 y Tailwind CSS 4 con home de soluciones, páginas de solución, página de producto con planes en COP y SEO completo (sitemap, JSON-LD, Open Graph, FAQ SSR). Integra el widget de chat propio montado en Shadow DOM, captura de leads firmados con HMAC hacia n8n, CTAs a WhatsApp con atribución UTM y analítica de conversiones. Diseño de precisión técnica "Instrumento" en Dark Mode exclusivo con verde señal, acentos de cobre y tipografías Plus Jakarta Sans / JetBrains Mono.

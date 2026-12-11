@@ -4,7 +4,7 @@ import { Container } from "@/components/container";
 import { siteConfig } from "@/lib/site-config";
 import { HeroChat } from "@/components/hero-chat";
 
-export function HeroSection() {
+export function PlatformHero() {
   const whatsappUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
     "Hola. Quiero revisar cómo gestionamos hoy nuestros mensajes en WhatsApp y ver cómo podemos automatizar la atención y el seguimiento."
   )}`;
@@ -18,7 +18,7 @@ export function HeroSection() {
             <div className="mb-4 flex items-center gap-2">
               <span className="eyebrow flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-signal inline-block" />
-                MÁS VENTAS POR WHATSAPP Y TU PÁGINA WEB
+                PLATAFORMA NEXOBITE · WHATSAPP
               </span>
             </div>
 

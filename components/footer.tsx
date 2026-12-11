@@ -17,8 +17,8 @@ export function Footer() {
           <div className="flex flex-col items-center gap-3 md:items-start">
             <BrandLogo markClassName="h-8 w-8" />
             <p className="max-w-md text-center text-xs text-ink-mute md:text-left leading-relaxed">
-              Más ventas por WhatsApp y web: respuestas inmediatas,
-              clientes interesados detectados y ventas ordenadas.
+              Diseñamos y construimos software a la medida, páginas web, automatizaciones e
+              integraciones para que tu empresa venda y opere mejor.
             </p>
 
             {/* Datos de contacto y ubicación visibles solo si están definidos en siteConfig */}
@@ -114,38 +114,41 @@ export function Footer() {
         </div>
 
         <nav
-          aria-label="Servicios"
+          aria-label="Soluciones"
           className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-line pt-6 md:justify-start"
         >
-          <span className="font-mono text-label text-copper">SERVICIOS</span>
+          <span className="font-mono text-label text-copper">SOLUCIONES</span>
           {services.map((service) => (
             <Link
               key={service.slug}
-              href={`/servicios/${service.slug}`}
+              href={`/soluciones/${service.slug}`}
               className="text-xs text-ink-soft transition-colors hover:text-ink"
             >
               {service.shortName}
             </Link>
           ))}
+          <Link href="/plataforma" className="text-xs text-ink-soft transition-colors hover:text-ink">
+            Plataforma NexoBite
+          </Link>
         </nav>
 
         <div className="mt-6 border-t border-line pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs font-mono text-ink-mute text-center md:text-left">
-            © {new Date().getFullYear()} NexoBite · Automatización Comercial y Sistemas Web
+            © {new Date().getFullYear()} NexoBite · Software, web, automatización e integraciones
           </p>
           <div className="flex flex-wrap gap-4 justify-center md:justify-end text-xs font-mono">
             <Link
-              href="/#servicios"
+              href="/#soluciones"
               className="text-ink-mute hover:text-ink transition-colors"
             >
-              Todos los servicios
+              Todas las soluciones
             </Link>
             <span className="text-line-strong hidden md:inline">/</span>
             <Link
-              href="/#precios"
+              href="/plataforma#precios"
               className="text-ink-mute hover:text-ink transition-colors"
             >
-              Planes y Precios
+              Planes de la plataforma
             </Link>
             <span className="text-line-strong hidden md:inline">/</span>
             <Link

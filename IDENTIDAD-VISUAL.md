@@ -1,10 +1,12 @@
 # IDENTIDAD VISUAL — NexoBite (Sistema "Instrumento" v6.1)
 
-> Documento de marca. Describe lo que hoy se ve en el sitio (`www.nexobite.com`), verificado contra el código (`app/globals.css`, `components/`) y la landing en ejecución. El detalle técnico de implementación está en [`DESIGN.MD`](DESIGN.MD).
+> Documento de marca. Describe lo que hoy se ve en el sitio (`www.nexobite.com`), verificado contra el código (`app/globals.css`, `components/`) y el sitio en ejecución. El detalle técnico de implementación está en [`DESIGN.MD`](DESIGN.MD).
 
 ## Concepto visual
 
-**NexoBite** proyecta la estética de un **instrumento**: software de producto sobrio, preciso y claro, pensado para dueños y gerentes de negocio que quieren vender más sin complicarse. La marca se parece al producto que vende, un asistente de WhatsApp y un panel donde el equipo opera.
+**NexoBite** es una empresa de soluciones tecnológicas: entiende el reto de cada empresa y construye la solución (software a la medida, páginas web, automatización e IA, integraciones). Su producto propio, la Plataforma NexoBite, atiende WhatsApp y ordena a los clientes. La marca proyecta la estética de un **instrumento**: sobria, precisa y clara, pensada para dueños y gerentes que quieren vender y operar mejor sin complicarse.
+
+Frase de marca: **"Entendemos tu reto. Construimos la solución."**
 
 Reglas fundamentales:
 
@@ -13,12 +15,15 @@ Reglas fundamentales:
 - **Verde señal** como color de acción y estado operativo.
 - **Cobre** como acento de atención y dato, y como firma de marca en los corchetes `.instrument`.
 - **Producto a la vista:** simuladores y maquetas reales en lugar de ilustraciones abstractas.
-- **Lenguaje sin tecnicismos:** se habla de atender, ordenar y vender.
+- **Lenguaje sin tecnicismos:** se habla de retos y resultados: atender, ordenar, vender, operar mejor.
+- **Vocabulario:** *solución*, *reto*, *diagnóstico gratis*, *a la medida*, *acompañamiento*, *empresa*. Evitamos *paquete*, *chatbot barato*, *revolucionario* y las promesas de cifras que no podemos demostrar.
 
 ### Qué dejamos atrás
-La identidad descarta los clichés de "IA": robots, cerebros digitales, redes neuronales, neón difuso, campos de partículas y telemetría ficticia de servidores. La historia visual es el flujo comercial:
+La identidad descarta los clichés de "IA": robots, cerebros digitales, redes neuronales, neón difuso, campos de partículas y telemetría ficticia de servidores. La historia visual es el método de trabajo:
 
-`Web que capta → Asistente de WhatsApp que atiende y califica → Pantalla donde el equipo opera → Cierre de venta`
+`Tu reto → Diagnóstico gratis → Solución a la medida → Acompañamiento`
+
+En la página de la plataforma, el flujo comercial: `Web que capta → Asistente de WhatsApp que atiende y califica → Pantalla donde el equipo opera → Cierre de venta`.
 
 ---
 
@@ -26,7 +31,7 @@ La identidad descarta los clichés de "IA": robots, cerebros digitales, redes ne
 
 - Marca **Nexobite**: monograma "N" con un punto de cobre y el nombre en Plus Jakarta Sans.
 - Archivos oficiales en `public/`: `logo-mark-dark.svg` (el que usa el sitio, componente `BrandLogo`), `logo-mark-light.svg`, y `nexobite-logo.png`.
-- Imágenes para redes sociales (Open Graph y Twitter): se generan en código, no hay PNG estático. Plantilla en `app/_og/og-template.tsx` (fondo `paper`, logomarca, etiqueta mono en cobre, título con frase final en `signal`); `app/opengraph-image.tsx` (landing), `app/servicios/[slug]/opengraph-image.tsx` (una por servicio, desde `lib/services.ts`) y una por cada página legal. Las fuentes TTF que usa están en `app/_og/fonts/`.
+- Imágenes para redes sociales (Open Graph y Twitter): se generan en código, no hay PNG estático. Plantilla en `app/_og/og-template.tsx` (fondo `paper`, logomarca, etiqueta mono en cobre, título con frase final en `signal`); `app/opengraph-image.tsx` (home), `app/plataforma/opengraph-image.tsx`, `app/soluciones/[slug]/opengraph-image.tsx` (una por solución, desde `lib/services.ts`) y una por cada página legal. Las fuentes TTF que usa están en `app/_og/fonts/`.
 - No recolorear, deformar ni añadir efectos a los logotipos.
 
 ---
@@ -91,12 +96,13 @@ Cada titular de sección cierra con una frase de color: **verde señal** en casi
 Dos corchetes de cobre (esquina superior izquierda e inferior derecha) de **12px de brazo y 2px de grosor** sobre una tarjeta con borde fino.
 
 Úsalos solo en el elemento de mayor jerarquía de cada vista:
-1. El simulador de chat del Hero.
+1. La tarjeta del método de trabajo en el Hero de la home y el simulador de chat del Hero de `/plataforma`.
 2. La tarjeta del plan recomendado (`Plan Sales`).
 3. En páginas internas (propuesta comercial, contacto de condiciones del servicio), el plan u opción destacada.
 
 ### 2. Interfaces de producto (mockups)
-- **Simulador de WhatsApp** (Hero y Demo): cabecera de estado, timestamps, mensaje del cliente en superficie `card`, respuestas del asistente en `signal-soft`, opciones rápidas y pie `TODO CONECTADO / HECHO AUTOMÁTICAMENTE`. Los mensajes llegan en secuencia con puntos de *escribiendo…*, una sola vez.
+- **Tu proyecto con NexoBite** (Hero de la home): las 4 etapas del método se marcan en secuencia, una sola vez.
+- **Simulador de WhatsApp** (Hero y Demo de `/plataforma`, y sección *Producto propio* de la home): cabecera de estado, timestamps, mensaje del cliente en superficie `card`, respuestas del asistente en `signal-soft`, opciones rápidas y pie `TODO CONECTADO / HECHO AUTOMÁTICAMENTE`. Los mensajes llegan en secuencia con puntos de *escribiendo…*, una sola vez.
 - **Franja "Tu pantalla de control"** (Demo): al terminar la conversación aparece el registro que queda en el panel (cliente, cita o seguimiento).
 - Toda maqueta lleva la leyenda "Ejemplo ilustrativo" o "Maqueta ilustrativa".
 
