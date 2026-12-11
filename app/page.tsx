@@ -3,6 +3,7 @@ import { HomeHero } from "@/components/home/home-hero";
 import { SolutionsList } from "@/components/home/solutions-list";
 import { ChallengesSection } from "@/components/home/challenges-section";
 import { HowWeWork } from "@/components/home/how-we-work";
+import { ManualCostCalculator } from "@/components/home/manual-cost-calculator";
 import { CasesSection } from "@/components/home/cases-section";
 import { PlatformTeaser } from "@/components/home/platform-teaser";
 import { TeamSection } from "@/components/home/team-section";
@@ -24,7 +25,7 @@ function numberSections<T extends string>(sections: { key: T; label: string; vis
   for (const s of sections) {
     if (s.visible === false) continue;
     n += 1;
-    result[s.key] = `${String(n).padStart(2, "0")} · ${s.label}`;
+    result[s.key] = `[${String(n).padStart(2, "0")}] ${s.label}`;
   }
   return result;
 }
@@ -33,6 +34,7 @@ export default function Home() {
   const eyebrow = numberSections([
     { key: "solutions", label: "SOLUCIONES" },
     { key: "challenges", label: "¿QUÉ NECESITAS RESOLVER?" },
+    { key: "cost", label: "COSTO DEL TRABAJO MANUAL" },
     { key: "how", label: "CÓMO TRABAJAMOS" },
     { key: "cases", label: "CASOS", visible: cases.length > 0 },
     { key: "platform", label: "PRODUCTO PROPIO" },
@@ -47,6 +49,7 @@ export default function Home() {
       <HomeHero />
       <SolutionsList eyebrow={eyebrow.solutions} />
       <ChallengesSection eyebrow={eyebrow.challenges} />
+      <ManualCostCalculator eyebrow={eyebrow.cost} />
       <HowWeWork eyebrow={eyebrow.how} />
       <CasesSection eyebrow={eyebrow.cases} />
       <PlatformTeaser eyebrow={eyebrow.platform} />

@@ -52,7 +52,7 @@ export function ChallengesSection({ eyebrow }: { eyebrow: string }) {
           <div className="mb-3">
             <span className="eyebrow">{eyebrow}</span>
           </div>
-          <h2 className="mb-4 max-w-3xl text-balance text-3xl font-semibold text-ink sm:text-4xl">
+          <h2 className="mb-4 max-w-3xl text-balance display-2 text-ink">
             Empieza por el problema,{" "}
             <span className="text-copper">no por la tecnología</span>
           </h2>

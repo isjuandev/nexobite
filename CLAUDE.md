@@ -16,7 +16,7 @@ No hay pruebas automáticas: antes de dar un cambio por terminado, ejecuta `pnpm
 
 ## Documentos de referencia (léelos antes de tocar UI)
 
-- `DESIGN.MD`: sistema de diseño "Instrumento" (tokens, tipografía, componentes, prohibiciones). Es la fuente de verdad técnica.
+- `DESIGN.MD`: sistema de diseño "Operaciones" (tokens, tipografía, componentes, prohibiciones). Es la fuente de verdad técnica.
 - `IDENTIDAD-VISUAL.md`: guía de marca.
 - `README.md`: visión general, entorno y estructura.
 - `docs/REPORTE-VINCULACION-SAAS.md`: relación entre esta landing y NexoBite SaaS.
@@ -28,11 +28,13 @@ No hay pruebas automáticas: antes de dar un cambio por terminado, ejecuta `pnpm
 
 - **Solo modo oscuro.** Nada de tema claro ni selector de tema.
 - Usa los tokens de `app/globals.css` (`bg-paper`, `bg-card`, `border-line`, `text-ink`, `text-ink-soft`, `text-ink-mute`, `signal`, `signal-deep`, `copper`, `alert`). No escribas hex sueltos en componentes.
-- Botones con `rounded-sm` (4px), nunca píldora. Variante `signal` para CTAs comerciales.
+- Un solo acento: el naranja de la logomarca (`signal`, `#FF7400`); `copper` es arena (dato secundario), no un segundo acento. Fuentes Geist / Geist Mono.
+- Botones con `rounded-sm` (6px), nunca píldora. Variante `signal` para CTAs comerciales.
 - Bordes de 1px (`border-line`); casi sin sombras.
+- Titulares con `.display-1` (h1 de la home) y `.display-2` (h2 de sección), peso 500 y tracking cerrado; eyebrows `[0N] TEXTO`.
 - Precios y cifras con `.tnum`; precios de planes en `font-display font-extrabold`; etiquetas técnicas en `font-mono` con `text-micro` (10px) o `text-label` (11px).
-- `.instrument` (corchetes de cobre) solo para el elemento principal de una vista (tarjeta del método en el Hero de la home, simulador del Hero de `/plataforma`, plan recomendado).
-- Prohibido: robots/cerebros/circuitos, canvas de partículas, telemetría falsa (`p95`, `tenant_id`), precios tachados, gradientes estridentes o neón.
+- `.instrument` (cruces de registro naranjas) solo para el elemento principal de una vista (franja del método en el Hero de la home, calculadora de costo manual, simulador del Hero de `/plataforma`, plan recomendado).
+- Prohibido: robots/cerebros/circuitos, canvas de partículas, telemetría falsa (`p95`, `tenant_id`), precios tachados, gradientes estridentes o neón (el único degradado es `glow-top` en los heroes).
 - Se muestra producto real (simuladores, maquetas) en lugar de ilustraciones abstractas.
 
 ## Contenido y copy

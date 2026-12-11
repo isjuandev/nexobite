@@ -10,7 +10,7 @@ export function PlatformHero() {
   )}`;
 
   return (
-    <section className="relative flex min-h-[90vh] items-center justify-center overflow-hidden pt-28 pb-16 border-b border-line">
+    <section className="glow-top relative flex min-h-[90vh] items-center justify-center overflow-hidden pt-28 pb-16 border-b border-line">
       <Container className="relative z-10" size="lg">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Columna Izquierda: Copy y CTAs (Renderizado inmediato en SSR para garantizar LCP < 2.5s) */}
@@ -23,7 +23,7 @@ export function PlatformHero() {
             </div>
 
             {/* Elemento LCP: Renderizado de inmediato sin opacity-0 ni retrasos de hidratación JS */}
-            <h1 className="mb-6 text-balance text-3xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[54px]">
+            <h1 className="mb-6 text-balance text-[2.5rem] font-medium leading-[1.02] tracking-[-0.045em] text-ink sm:text-6xl lg:text-[64px]">
               Tu negocio debería vender, no pasar el día{" "}
               <span className="text-signal">respondiendo mensajes</span>.
             </h1>

@@ -13,7 +13,7 @@ export function firstYearCost(plan: { setup: number; monthly: number }) {
 export const plans = [
   {
     id: "start",
-    name: "01 · START",
+    name: "[01] START",
     subtitle: "Respuesta Inmediata a tus Clientes",
     target: "Para negocios locales y profesionales que pierden clientes por responder tarde o fuera de horario.",
     setup: 1190000,
@@ -37,7 +37,7 @@ export const plans = [
   },
   {
     id: "sales",
-    name: "02 · SALES",
+    name: "[02] SALES",
     subtitle: "Ventas y Citas Automáticas",
     target: "Para empresas de servicios que reciben muchas consultas y quieren saber quién sí va a comprar y agendar citas sin esfuerzo.",
     setup: 1890000,
@@ -61,7 +61,7 @@ export const plans = [
   },
   {
     id: "scale",
-    name: "03 · SCALE",
+    name: "[03] SCALE",
     subtitle: "Todo en Uno (Página Web + WhatsApp + Registro de Clientes)",
     target: "Para empresas que quieren todo resuelto: conseguir clientes en la web, atenderlos en WhatsApp y tenerlos ordenados en un solo lugar.",
     setup: 3490000,

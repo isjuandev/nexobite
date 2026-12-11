@@ -57,9 +57,9 @@ export function PlatformProblem() {
       <Container size="lg">
         <AnimatedSection>
           <div className="mb-3">
-            <span className="eyebrow">01 · EL PROBLEMA</span>
+            <span className="eyebrow">[01] EL PROBLEMA</span>
           </div>
-          <h2 className="mb-4 max-w-3xl text-balance text-3xl font-semibold text-ink sm:text-4xl">
+          <h2 className="mb-4 max-w-3xl text-balance display-2 text-ink">
             Dónde se pierden las ventas cuando{" "}
             <span className="text-copper">atiendes a mano</span>
           </h2>

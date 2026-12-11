@@ -18,9 +18,8 @@ export function PlatformTeaser({ eyebrow }: { eyebrow: string }) {
             <div className="mb-3">
               <span className="eyebrow">{eyebrow}</span>
             </div>
-            <h2 className="mb-4 text-balance text-3xl font-semibold text-ink sm:text-4xl">
-              También construimos{" "}
-              <span className="text-signal">y operamos nuestra propia plataforma</span>
+            <h2 className="mb-4 text-balance display-2 text-ink">
+              También tenemos <span className="text-signal">producto propio</span>
             </h2>
             <p className="mb-6 text-pretty text-base text-ink-soft">
               La Plataforma NexoBite atiende tu WhatsApp al instante, agenda citas y ordena a tus clientes en una

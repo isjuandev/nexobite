@@ -60,7 +60,7 @@ const connections: {
 ];
 
 export function PricingSection({
-  eyebrow = "04 · PLANES",
+  eyebrow = "[04] PLANES",
 }: {
   eyebrow?: string;
 }) {
@@ -75,7 +75,7 @@ export function PricingSection({
           <div className="mb-3 text-center">
             <span className="eyebrow">{eyebrow}</span>
           </div>
-          <h2 className="mb-4 text-center text-balance text-3xl font-semibold text-ink sm:text-4xl">
+          <h2 className="mb-4 text-center text-balance display-2 text-ink">
             Planes claros con{" "}
             <span className="text-signal">lo que incluyen y lo que cuestan</span>
           </h2>
@@ -249,11 +249,11 @@ export function PricingSection({
                 <thead className="border-b border-line font-mono uppercase text-ink-mute">
                   <tr>
                     <th className="py-3 px-4 font-medium">Capacidad / Entregable</th>
-                    <th className="py-3 px-4 font-medium text-center">01 · START</th>
+                    <th className="py-3 px-4 font-medium text-center">[01] START</th>
                     <th className="py-3 px-4 font-medium text-center text-signal">
-                      02 · SALES
+                      [02] SALES
                     </th>
-                    <th className="py-3 px-4 font-medium text-center">03 · SCALE</th>
+                    <th className="py-3 px-4 font-medium text-center">[03] SCALE</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line font-mono">

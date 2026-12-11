@@ -38,12 +38,12 @@ function ChatbotWidgetLoader() {
       widgetPath: "/chat",
       launcher: {
         position: "right",
-        primaryColor: "#1C8A76",
-        secondaryColor: "#146356",
-        iconColor: "#FFFFFF",
-        glowColor: "#1C8A76",
-        pulseColor: "#1C8A76",
-        shadowColor: "#0E1013",
+        primaryColor: "#FF7400",
+        secondaryColor: "#E05F00",
+        iconColor: "#0C0A09",
+        glowColor: "#FF7400",
+        pulseColor: "#FF7400",
+        shadowColor: "#0C0A09",
         size: 56,
         iconSize: 24,
         bottomOffset: 24,
@@ -60,7 +60,16 @@ function ChatbotWidgetLoader() {
       if (!shadow.getElementById("nexobite-landing-ocw-overrides")) {
         const style = document.createElement("style");
         style.id = "nexobite-landing-ocw-overrides";
+        // El tenant del SaaS trae sus propios colores de launcher; se fuerzan los de la identidad del sitio.
         style.textContent = `
+          :host, #omnichat-widget-root, .ocw-root, * {
+            --ocw-launcher-primary-color: #FF7400 !important;
+            --ocw-launcher-secondary-color: #E05F00 !important;
+            --ocw-launcher-icon-color: #0C0A09 !important;
+            --ocw-launcher-glow-color: rgba(255, 116, 0, 0.35) !important;
+            --ocw-launcher-pulse-color: rgba(255, 116, 0, 0.2) !important;
+            --ocw-launcher-shadow-color: rgba(12, 10, 9, 0.4) !important;
+          }
           .ocw-panel {
             height: 640px !important;
             max-height: none !important;

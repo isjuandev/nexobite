@@ -20,7 +20,7 @@ interface CtaSectionProps {
 export function CtaSection({
   id,
   showSolutionField = false,
-  eyebrow = "06 · HABLEMOS",
+  eyebrow = "[06] HABLEMOS",
   titleLead = "Revisemos cómo responde tu negocio hoy y dónde",
   titleAccent = "puedes recuperar tiempo y ventas",
   description = "Conversemos por WhatsApp. Revisamos cómo atiendes hoy a tus clientes, vemos dónde se te escapan ventas y te mostramos cómo solucionarlo, antes de que tomes cualquier decisión.",
@@ -39,7 +39,7 @@ export function CtaSection({
         </AnimatedSection>
 
         <AnimatedSection delay={100}>
-          <h2 className="mb-4 text-3xl font-bold text-ink sm:text-4xl text-balance">
+          <h2 className="mb-4 display-2 text-ink text-balance">
             {titleLead}{" "}
             <span className="text-signal">{titleAccent}</span>
           </h2>

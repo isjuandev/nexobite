@@ -145,7 +145,7 @@ export default function CondicionesDelServicio() {
                     <div className="max-w-3xl mx-auto text-center">
                         <AnimatedSection>
                             <div className="mb-3 flex justify-center">
-                                <span className="eyebrow">00 · TÉRMINOS LEGALES</span>
+                                <span className="eyebrow">[00] TÉRMINOS LEGALES</span>
                             </div>
                         </AnimatedSection>
 

@@ -44,12 +44,12 @@ export default function PlatformPage() {
       <ProductDemo />
       <PricingSection />
       <FaqSection
-        eyebrow="05 · TUS DUDAS"
+        eyebrow="[05] TUS DUDAS"
         titleLead="Preguntas frecuentes sobre"
         titleAccent="la plataforma"
         intro="Tu número, los tiempos, los pagos y el soporte."
       />
-      <CtaSection eyebrow="06 · HABLEMOS" />
+      <CtaSection eyebrow="[06] HABLEMOS" />
       <Footer />
       <ServiceSchema name="Plataforma NexoBite" description={description} path="/plataforma" />
       <FaqSchema items={faqs} />

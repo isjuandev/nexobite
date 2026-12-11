@@ -35,7 +35,7 @@ function SectionHeading({
       <div className="mb-3">
         <span className="eyebrow">{eyebrow}</span>
       </div>
-      <h2 className="mb-4 max-w-3xl text-balance text-3xl font-semibold text-ink sm:text-4xl">
+      <h2 className="mb-4 max-w-3xl text-balance display-2 text-ink">
         {lead}{" "}
         <span className={accentTone === "copper" ? "text-copper" : "text-signal"}>{accent}</span>
       </h2>
@@ -47,13 +47,13 @@ function SectionHeading({
 function Hero({ service }: { service: Service }) {
   const { hero } = service;
   return (
-    <section className="relative border-b border-line bg-paper pt-32 pb-16 sm:pt-36 sm:pb-24">
+    <section className="glow-top relative border-b border-line pt-32 pb-16 sm:pt-36 sm:pb-24">
       <Container size="lg" className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <div className="mb-6">
             <span className="eyebrow">{service.category}</span>
           </div>
-          <h1 className="mb-6 text-balance text-3xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[54px]">
+          <h1 className="mb-6 text-balance text-[2.5rem] font-medium leading-[1.02] tracking-[-0.045em] text-ink sm:text-6xl lg:text-[64px]">
             {hero.titleLead} <span className="text-signal">{hero.titleAccent}</span>
           </h1>
           <p className="mb-7 max-w-xl text-pretty text-base leading-relaxed text-ink-soft sm:text-lg">
@@ -102,7 +102,7 @@ function Problem({ service }: { service: Service }) {
     <section className="border-b border-line bg-card/30 py-20 sm:py-28">
       <Container size="lg">
         <SectionHeading
-          eyebrow="01 · EL PROBLEMA"
+          eyebrow="[01] EL PROBLEMA"
           lead={problem.titleLead}
           accent={problem.titleAccent}
           accentTone="copper"
@@ -138,7 +138,7 @@ function Includes({ service }: { service: Service }) {
     <section className="border-b border-line bg-paper py-20 sm:py-28">
       <Container size="lg">
         <SectionHeading
-          eyebrow="02 · LO QUE INCLUYE"
+          eyebrow="[02] LO QUE INCLUYE"
           lead={includes.titleLead}
           accent={includes.titleAccent}
           intro={includes.intro}
@@ -170,7 +170,7 @@ function Process({ service }: { service: Service }) {
     <section id="proceso" className="border-b border-line bg-card/30 py-20 sm:py-28">
       <Container size="lg">
         <SectionHeading
-          eyebrow="03 · CÓMO TRABAJAMOS"
+          eyebrow="[03] CÓMO TRABAJAMOS"
           lead="Cómo lo dejamos funcionando"
           accent="en tu negocio"
           intro={process.intro}
@@ -234,7 +234,7 @@ function Quote({ service }: { service: Service }) {
     <section id="precios" className="border-b border-line bg-paper py-20 sm:py-28">
       <Container size="lg">
         <SectionHeading
-          eyebrow="04 · CÓMO COTIZAMOS"
+          eyebrow="[04] CÓMO COTIZAMOS"
           lead="Un precio claro"
           accent="después de revisar tu caso"
           intro="Cada negocio es distinto, por eso no publicamos un precio único. Antes de empezar sabes exactamente qué recibes y cuánto cuesta. Precios netos en pesos colombianos (COP)."
@@ -312,7 +312,7 @@ function RelatedServices({ current }: { current: Service }) {
       <Container size="lg">
         <AnimatedSection>
           <div className="mb-3">
-            <span className="eyebrow">07 · OTRAS SOLUCIONES</span>
+            <span className="eyebrow">[07] OTRAS SOLUCIONES</span>
           </div>
           <h2 className="mb-10 max-w-3xl text-balance text-2xl font-semibold text-ink sm:text-3xl">
             Puedes sumar más <span className="text-signal">cuando tu empresa crezca</span>
@@ -356,19 +356,19 @@ export function ServicePage({ service }: { service: Service }) {
       <Includes service={service} />
       <Process service={service} />
       {service.pricing === "plans" ? (
-        <PricingSection eyebrow="04 · PLANES" />
+        <PricingSection eyebrow="[04] PLANES" />
       ) : (
         <Quote service={service} />
       )}
       <FaqSection
         items={service.faqs}
-        eyebrow="05 · TUS DUDAS"
+        eyebrow="[05] TUS DUDAS"
         titleLead="Preguntas frecuentes sobre"
         titleAccent="esta solución"
         intro="Lo que más nos preguntan antes de empezar."
       />
       <CtaSection
-        eyebrow="06 · HABLEMOS"
+        eyebrow="[06] HABLEMOS"
         titleLead={service.finalCta.titleLead}
         titleAccent={service.finalCta.titleAccent}
         description={service.finalCta.description}

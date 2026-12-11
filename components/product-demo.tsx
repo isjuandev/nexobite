@@ -219,9 +219,9 @@ export function ProductDemo() {
       <Container size="lg">
         <AnimatedSection>
           <div className="mb-3">
-            <span className="eyebrow">03 · MÍRALO EN ACCIÓN</span>
+            <span className="eyebrow">[03] MÍRALO EN ACCIÓN</span>
           </div>
-          <h2 className="mb-4 max-w-3xl text-balance text-3xl font-semibold text-ink sm:text-4xl">
+          <h2 className="mb-4 max-w-3xl text-balance display-2 text-ink">
             Así te escriben tus clientes y así{" "}
             <span className="text-signal">responde el asistente</span>
           </h2>

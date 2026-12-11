@@ -14,7 +14,7 @@ interface FaqSectionProps {
 
 export function FaqSection({
   items = faqs,
-  eyebrow = "06 · TUS DUDAS",
+  eyebrow = "[06] TUS DUDAS",
   titleLead = "Preguntas frecuentes sobre la",
   titleAccent = "forma de trabajar y el servicio",
   intro = "Todo lo que necesitas saber sobre tu número, los tiempos, los pagos y el soporte.",
@@ -26,7 +26,7 @@ export function FaqSection({
           <div className="mb-3 text-center">
             <span className="eyebrow">{eyebrow}</span>
           </div>
-          <h2 className="mb-4 text-center text-balance text-3xl font-semibold text-ink sm:text-4xl">
+          <h2 className="mb-4 text-center text-balance display-2 text-ink">
             {titleLead}{" "}
             <span className="text-signal">{titleAccent}</span>
           </h2>

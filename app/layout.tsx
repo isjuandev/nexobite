@@ -1,6 +1,6 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SchemaMarkup } from "../components/schema-markup";
@@ -9,15 +9,15 @@ import { ConversionTracker } from "../components/conversion-tracker";
 import { ChatbotWidget } from "../components/chatbot-widget";
 import "./globals.css";
 
-// Tipografía oficial NexoBite optimizada con variable fonts y display swap
-const plusJakartaSans = Plus_Jakarta_Sans({
+// Tipografía de la identidad "Operaciones": Geist (texto y titulares) + Geist Mono (etiquetas y datos)
+const geist = Geist({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
   preload: true,
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
@@ -87,7 +87,7 @@ export default function RootLayout({
   return (
     <html lang="es" className="dark">
       <body
-        className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} font-sans antialiased`}
+        className={`${geist.variable} ${geistMono.variable} font-sans antialiased`}
         style={{ ["--font-display" as string]: "var(--font-sans)" }}
       >
         <SchemaMarkup />

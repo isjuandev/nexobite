@@ -7,27 +7,24 @@ export const ogContentType = "image/png";
 
 // Tokens de app/globals.css (Satori no lee variables CSS).
 const c = {
-  paper: "#0E1013",
-  card: "#16191D",
-  line: "#262B31",
-  ink: "#EDEFF2",
-  inkSoft: "#B4BAC3",
-  inkMute: "#78808C",
-  signal: "#1C8A76",
-  copper: "#D6924E",
+  paper: "#0C0A09",
+  card: "#161310",
+  line: "#29231F",
+  ink: "#F5F0EA",
+  inkSoft: "#B8AEA4",
+  inkMute: "#7D736A",
+  signal: "#FF7400",
 };
 
 const fontsDir = join(process.cwd(), "app/_og/fonts");
 
 async function loadFonts() {
-  const [medium, extraBold, mono] = await Promise.all([
+  const [medium, mono] = await Promise.all([
     readFile(join(fontsDir, "PlusJakartaSans-Medium.ttf")),
-    readFile(join(fontsDir, "PlusJakartaSans-ExtraBold.ttf")),
     readFile(join(fontsDir, "JetBrainsMono-Medium.ttf")),
   ]);
   return [
     { name: "Jakarta", data: medium, weight: 500 as const, style: "normal" as const },
-    { name: "Jakarta", data: extraBold, weight: 800 as const, style: "normal" as const },
     { name: "Mono", data: mono, weight: 500 as const, style: "normal" as const },
   ];
 }
@@ -59,10 +56,10 @@ function LogoMark({ height }: { height: number }) {
 }
 
 interface OgCardProps {
-  /** Etiqueta mono en cobre (categoría o descriptor). */
+  /** Etiqueta mono (categoría o descriptor), precedida por un cuadro naranja. */
   eyebrow: string;
   titleLead: string;
-  /** Frase final en verde señal, como los h2 del sitio. */
+  /** Frase final en naranja, como los titulares del sitio. */
   titleAccent: string;
   /** Texto mono a la derecha del pie. */
   footerNote?: string;
@@ -72,7 +69,7 @@ export async function renderOgImage({
   eyebrow,
   titleLead,
   titleAccent,
-  footerNote = "WhatsApp · Páginas web · Software",
+  footerNote = "Software · Web · Automatización · Integraciones",
 }: OgCardProps) {
   const fonts = await loadFonts();
   const longTitle = titleLead.length + titleAccent.length > 62;
@@ -86,7 +83,8 @@ export async function renderOgImage({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: c.paper,
+          backgroundColor: c.paper,
+          backgroundImage: "radial-gradient(70% 60% at 50% -15%, rgba(255,116,0,0.18), rgba(12,10,9,0) 70%)",
           padding: "64px 72px",
           fontFamily: "Jakarta",
           color: c.ink,
@@ -103,23 +101,26 @@ export async function renderOgImage({
           <div
             style={{
               display: "flex",
+              alignItems: "center",
+              gap: 14,
               fontFamily: "Mono",
               fontSize: 22,
               letterSpacing: 2.5,
-              color: c.copper,
+              color: c.inkSoft,
               marginBottom: 26,
             }}
           >
-            {`[ ${eyebrow.toUpperCase()} ]`}
+            <div style={{ display: "flex", width: 10, height: 10, background: c.signal }} />
+            {eyebrow.toUpperCase()}
           </div>
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              fontSize: longTitle ? 56 : 68,
-              fontWeight: 800,
-              lineHeight: 1.1,
-              letterSpacing: -1.5,
+              fontSize: longTitle ? 60 : 76,
+              fontWeight: 500,
+              lineHeight: 1.02,
+              letterSpacing: -3,
             }}
           >
             <div style={{ display: "flex" }}>{titleLead}</div>

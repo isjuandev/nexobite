@@ -177,7 +177,7 @@ export default function PoliticaDePrivacidad() {
           <div className="max-w-3xl mx-auto text-center">
             <AnimatedSection>
               <div className="mb-3 flex justify-center">
-                <span className="eyebrow">00 · LEGAL Y SEGURIDAD</span>
+                <span className="eyebrow">[00] LEGAL Y SEGURIDAD</span>
               </div>
             </AnimatedSection>
 

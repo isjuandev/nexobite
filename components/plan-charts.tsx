@@ -1,6 +1,6 @@
 import { firstYearCost, formatCOP, plans } from "@/lib/plans";
 
-/** Nombre corto del plan ("01 · START" → "Start"). */
+/** Nombre corto del plan ("[01] START" → "Start"). */
 const shortName = (name: string) => {
   const raw = name.split("·").pop()?.trim() ?? name;
   return raw.charAt(0) + raw.slice(1).toLowerCase();

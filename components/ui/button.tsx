@@ -10,15 +10,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-ink text-paper font-semibold hover:bg-signal-deep hover:text-ink",
+          "bg-ink text-paper font-semibold hover:bg-signal",
         primary:
-          "bg-ink text-paper font-semibold hover:bg-signal-deep hover:text-ink",
+          "bg-ink text-paper font-semibold hover:bg-signal",
         signal:
           "bg-signal text-paper font-semibold hover:bg-signal-deep",
         destructive:
           "bg-alert/80 text-ink hover:bg-alert focus-visible:ring-alert/40",
         outline:
-          "border border-line-strong bg-card text-ink hover:border-ink hover:text-ink shadow-xs",
+          "border border-line-strong bg-transparent text-ink hover:border-ink hover:bg-card",
         secondary:
           "bg-secondary text-ink hover:bg-secondary/80 border border-line",
         ghost:
@@ -28,7 +28,7 @@ const buttonVariants = cva(
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",
         sm: "h-8 rounded-sm gap-1.5 px-3 has-[>svg]:px-2.5",
-        lg: "h-10 rounded-sm px-6 has-[>svg]:px-4",
+        lg: "h-12 rounded-sm px-6 text-[15px] has-[>svg]:px-5",
         icon: "size-9",
         "icon-sm": "size-8",
         "icon-lg": "size-10",
