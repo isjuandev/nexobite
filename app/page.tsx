@@ -1,12 +1,8 @@
 import dynamic from "next/dynamic";
 import { Header } from "@/components/header";
 import { HeroSection } from "@/components/hero-section";
-import { MetricsBar } from "@/components/metrics-bar";
 import { ProblemSection } from "@/components/problem-section";
 import { SolutionsSection } from "@/components/solutions-section";
-import { BeforeAfterSection } from "@/components/before-after-section";
-import { ProcessSection } from "@/components/process-section";
-import { PlatformSection } from "@/components/platform-section";
 import { ServicesSection } from "@/components/services-section";
 import { FaqSection } from "@/components/faq-section";
 import { CtaSection } from "@/components/cta-section";
@@ -29,15 +25,11 @@ export default function Home() {
     <main className="min-h-screen bg-paper text-ink">
       <Header />
       <HeroSection />
-      <MetricsBar />
       <ProblemSection />
       <SolutionsSection />
       <ProductDemo />
-      <PlatformSection />
-      <BeforeAfterSection />
-      <ProcessSection />
-      <ServicesSection />
       <PricingSection />
+      <ServicesSection />
       <TestimonialsSection />
       <FaqSection />
       <CtaSection />

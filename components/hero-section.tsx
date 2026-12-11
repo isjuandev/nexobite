@@ -1,12 +1,13 @@
-import { FaArrowRight, FaWhatsapp, FaCheck } from "react-icons/fa";
+import { FaArrowRight, FaWhatsapp } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/container";
 import { siteConfig } from "@/lib/site-config";
+import { HeroChat } from "@/components/hero-chat";
 
 export function HeroSection() {
-  const whatsappUrl =
-    siteConfig.contact.whatsappUrl ||
-    "https://wa.me/+573009459026?text=Hola.%20Quiero%20revisar%20c%C3%B3mo%20gestionamos%20hoy%20nuestros%20mensajes%20en%20WhatsApp%20y%20ver%20c%C3%B3mo%20podemos%20automatizar%20la%20atenci%C3%B3n%20y%20el%20seguimiento.";
+  const whatsappUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
+    "Hola. Quiero revisar cómo gestionamos hoy nuestros mensajes en WhatsApp y ver cómo podemos automatizar la atención y el seguimiento."
+  )}`;
 
   return (
     <section className="relative flex min-h-[90vh] items-center justify-center overflow-hidden pt-28 pb-16 border-b border-line">
@@ -66,7 +67,7 @@ export function HeroSection() {
                   asChild
                   className="rounded-sm font-medium bg-card hover:border-ink hover:text-ink"
                 >
-                  <a href="#proceso">Ver cómo funciona</a>
+                  <a href="#como-funciona">Ver cómo funciona</a>
                 </Button>
               </div>
               <p className="mt-3 text-xs font-mono text-ink-mute">
@@ -75,94 +76,9 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Columna Derecha: Mockup Visual de Demostración (WhatsApp + Calificación) */}
+          {/* Columna Derecha: simulador de WhatsApp (los mensajes aparecen en secuencia) */}
           <div className="lg:col-span-5">
-            <div className="instrument rounded-md border border-line bg-card shadow-lg overflow-hidden">
-              {/* Header del Mockup */}
-              <div className="flex items-center justify-between px-4 py-3 border-b border-line">
-                <div className="flex items-center gap-2">
-                  <span className="relative flex h-2 w-2">
-                    <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-signal opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-signal" />
-                  </span>
-                  <span className="font-mono text-xs font-medium text-ink">
-                    WhatsApp de tu negocio
-                  </span>
-                </div>
-                <span className="font-mono text-label text-ink-mute px-2 py-0.5 rounded-sm bg-paper border border-line">
-                  ASISTENTE ACTIVO
-                </span>
-              </div>
-
-              {/* Conversación Real Simulada */}
-              <div className="p-4 space-y-3.5 text-xs min-h-[300px] flex flex-col justify-center">
-                {/* Mensaje entrante de cliente */}
-                <div className="flex flex-col items-start gap-1">
-                  <span className="font-mono text-micro text-ink-mute pl-1">
-                    10:42 PM · Cliente nuevo
-                  </span>
-                  <div className="bg-card border border-line rounded-md rounded-tl-none p-3 max-w-[85%] text-ink leading-relaxed">
-                    Hola, quiero cotizar la atención automática para mi empresa.
-                  </div>
-                </div>
-
-                {/* Respuesta del asistente con filtro */}
-                <div className="flex flex-col items-end gap-1">
-                  <span className="font-mono text-micro text-signal pr-1">
-                    10:42 PM · Asistente NexoBite
-                  </span>
-                  <div className="bg-signal-soft border border-signal/30 rounded-md rounded-tr-none p-3 max-w-[90%] text-ink leading-relaxed">
-                    <p className="mb-2">
-                      ¡Hola! Con gusto te oriento. Para recomendarte lo mejor: ¿cuántos mensajes reciben al día?
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 mt-2">
-                      <span className="px-2 py-1 rounded-sm bg-card border border-line text-label text-ink-soft">
-                        1. Menos de 30
-                      </span>
-                      <span className="px-2 py-1 rounded-sm bg-signal/20 border border-signal text-label text-ink font-medium">
-                        2. De 30 a 100 ✓
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Agendamiento automático */}
-                <div className="flex flex-col items-end gap-1">
-                  <span className="font-mono text-micro text-signal pr-1">
-                    10:43 PM · Asistente NexoBite
-                  </span>
-                  <div className="bg-signal-soft border border-signal/30 rounded-md rounded-tr-none p-3 max-w-[90%] text-ink leading-relaxed">
-                    <p className="mb-1.5 font-medium text-ink">
-                      Excelente. Tendrás atención prioritaria.
-                    </p>
-                    <p className="text-ink-soft text-label">
-                      ¿Te reservo una demostración personalizada para mañana?
-                    </p>
-                    <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-card border border-copper/50 text-copper font-mono text-label">
-                      📅 Horario elegido: Mañana 3:30 PM
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Footer de resultados automáticos */}
-              <div className="p-3 border-t border-line bg-card/90 space-y-1.5">
-                <div className="flex items-center justify-between text-label font-mono text-ink-mute">
-                  <span className="text-copper">TODO CONECTADO</span>
-                  <span className="text-signal">HECHO AUTOMÁTICAMENTE</span>
-                </div>
-                <div className="grid grid-cols-2 gap-2 pt-1">
-                  <div className="flex items-center gap-1.5 text-label text-ink-soft bg-paper px-2 py-1 rounded-sm border border-line">
-                    <FaCheck className="h-3 w-3 text-signal shrink-0" />
-                    <span className="truncate">Cliente guardado</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-label text-ink-soft bg-paper px-2 py-1 rounded-sm border border-line">
-                    <FaCheck className="h-3 w-3 text-signal shrink-0" />
-                    <span className="truncate">Cita en tu agenda</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <HeroChat />
           </div>
         </div>
       </Container>

@@ -293,6 +293,23 @@
 .stagger > :nth-child(5), .stagger-enter > :nth-child(5) { animation-delay: 240ms; }
 .stagger > :nth-child(n + 6), .stagger-enter > :nth-child(n + 6) { animation-delay: 300ms; }
 
+/* Gráficos: barras y pistas que se dibujan una vez cuando su AnimatedSection se hace visible */
+.draw-x {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 900ms var(--ease-out) 150ms;
+}
+[data-visible="true"] .draw-x { transform: scaleX(1); }
+
+/* Simuladores de chat: puntos de "escribiendo…" (transitorios, solo mientras llega el siguiente mensaje) */
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+.typing-dots > span { animation: typing 1s ease-in-out infinite; }
+.typing-dots > span:nth-child(2) { animation-delay: 150ms; }
+.typing-dots > span:nth-child(3) { animation-delay: 300ms; }
+
 /* Preguntas frecuentes: el panel se abre con altura + opacidad (Chrome/Safari; en el resto abre sin animar) */
 details::details-content {
   block-size: 0;
@@ -316,4 +333,6 @@ details[open]::details-content {
   details::details-content {
     transition: opacity 150ms linear;
   }
+  .draw-x { transition: none; }
+  .typing-dots > span { animation: none; opacity: 0.6; }
 }

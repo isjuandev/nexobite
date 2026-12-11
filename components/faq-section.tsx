@@ -1,4 +1,5 @@
 import { Container } from "@/components/container";
+import { siteConfig } from "@/lib/site-config";
 import { AnimatedSection } from "@/components/animated-section";
 import { FaChevronDown } from "react-icons/fa";
 import { faqs, type FaqItem } from "@/lib/faqs";
@@ -13,7 +14,7 @@ interface FaqSectionProps {
 
 export function FaqSection({
   items = faqs,
-  eyebrow = "08 · TUS DUDAS",
+  eyebrow = "06 · TUS DUDAS",
   titleLead = "Preguntas frecuentes sobre la",
   titleAccent = "forma de trabajar y el servicio",
   intro = "Todo lo que necesitas saber sobre tu número, los tiempos, los pagos y el soporte.",
@@ -61,7 +62,9 @@ export function FaqSection({
             <p className="text-xs font-mono text-ink-mute">
               ¿Tienes una duda específica sobre tu caso?{" "}
               <a
-                href="https://wa.me/+573009459026?text=Hola,%20tengo%20una%20pregunta%20espec%C3%ADfica%20sobre%20mi%20negocio%20antes%20de%20iniciar."
+                href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
+                  "Hola, tengo una pregunta específica sobre mi negocio antes de iniciar."
+                )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-signal underline underline-offset-4"

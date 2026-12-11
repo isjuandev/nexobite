@@ -1,105 +1,140 @@
 import { Container } from "@/components/container";
 import { AnimatedSection } from "@/components/animated-section";
-import { Button } from "@/components/ui/button";
-import { FaGlobe, FaWhatsapp, FaDatabase, FaArrowRight } from "react-icons/fa";
+import {
+  FaGlobe,
+  FaInstagram,
+  FaWhatsapp,
+  FaUserTie,
+  FaRedo,
+  FaDesktop,
+  FaArrowRight,
+  FaArrowDown,
+} from "react-icons/fa";
 
-const solutionPillars = [
+const channels = [
+  { icon: FaGlobe, label: "Tu página web" },
+  { icon: FaInstagram, label: "Instagram" },
+  { icon: FaWhatsapp, label: "WhatsApp" },
+];
+
+/** Flecha entre etapas del diagrama: horizontal en escritorio, vertical en móvil. */
+function Connector() {
+  return (
+    <li className="flex items-center justify-center text-ink-soft lg:w-12 lg:px-1" aria-hidden="true">
+      <FaArrowDown className="h-3.5 w-3.5 lg:hidden" />
+      <div className="hidden w-full items-center lg:flex">
+        <span className="draw-x h-px flex-1 bg-ink-mute" />
+        <FaArrowRight className="h-3 w-3 shrink-0" />
+      </div>
+    </li>
+  );
+}
+
+const steps = [
   {
-    step: "01",
-    icon: FaGlobe,
-    title: "1. Una web que te trae clientes por WhatsApp",
-    description:
-      "Creamos páginas web rápidas y claras que resuelven dudas y llevan al cliente directo a tu WhatsApp, ya sabiendo qué quiere cotizar.",
-    highlight: "Sin formularios largos",
+    title: "Entendemos tu negocio",
+    description: "Escribimos contigo lo que dirá el asistente.",
   },
   {
-    step: "02",
-    icon: FaWhatsapp,
-    title: "2. Atención automática en WhatsApp",
-    description:
-      "Un asistente contesta al instante, envía catálogos o precios y averigua si el cliente realmente quiere comprar antes de pasar el chat a tu equipo.",
-    highlight: "Respuesta automática sin esperar turno",
+    title: "Lo armamos y lo probamos",
+    description: "Lo conectamos a tu WhatsApp y a tu web.",
   },
   {
-    step: "03",
-    icon: FaDatabase,
-    title: "3. Tus clientes ordenados en un solo lugar",
-    description:
-      "Cada contacto queda guardado en un solo lugar. Ningún cliente se queda perdido en el celular de un asesor y siempre sabes en qué punto va cada venta.",
-    highlight: "Historial y seguimiento al día",
+    title: "Lo activamos contigo",
+    description: "Capacitamos a tu equipo y lo vigilamos.",
   },
 ];
 
 export function SolutionsSection() {
   return (
-    <section id="solucion" className="border-b border-line bg-paper py-20 sm:py-28">
+    <section id="como-funciona" className="border-b border-line bg-paper py-20 sm:py-28">
       <Container size="lg">
         <AnimatedSection>
           <div className="mb-3">
-            <span className="eyebrow">02 · CÓMO TE AYUDAMOS</span>
+            <span className="eyebrow">02 · CÓMO FUNCIONA</span>
           </div>
           <h2 className="mb-4 max-w-3xl text-balance text-3xl font-semibold text-ink sm:text-4xl">
             Todo conectado para{" "}
             <span className="text-signal">conseguir, atender y no perder clientes</span>
           </h2>
-          <p className="mb-14 max-w-2xl text-pretty text-base text-ink-soft">
-            Armamos todo lo que tu negocio necesita para atender rápido y con orden, sin tareas repetitivas.
+          <p className="mb-12 max-w-2xl text-pretty text-base text-ink-soft">
+            Contratas todo junto o solo la parte que necesitas. Nosotros nos encargamos de dejarlo funcionando.
           </p>
         </AnimatedSection>
 
-        {/* Pipeline visual conectado */}
         <AnimatedSection delay={150}>
-          <div className="stagger grid gap-6 md:grid-cols-3">
-            {solutionPillars.map((pillar) => (
-              <div
-                key={pillar.step}
-                className="relative rounded-md border border-line bg-card p-6 flex flex-col justify-between hover:border-signal/50 transition-colors"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-signal-soft border border-signal/30 text-signal">
-                      <pillar.icon className="h-4 w-4" />
-                    </div>
-                    <span className="font-mono text-xs text-ink-mute">
-                      FASE {pillar.step}
-                    </span>
-                  </div>
-                  <h3 className="mb-3 text-lg font-semibold text-ink">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm text-ink-soft leading-relaxed mb-6">
-                    {pillar.description}
-                  </p>
+          <figure aria-label="Recorrido de un cliente con NexoBite">
+            <ol className="stagger flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-0">
+              <li className="rounded-md border border-line bg-card p-5 lg:w-[22%]">
+                <span className="mb-3 block font-mono text-xs text-ink-mute">1 · LLEGA EL CLIENTE</span>
+                <ul className="space-y-2">
+                  {channels.map((c) => (
+                    <li
+                      key={c.label}
+                      className="flex items-center gap-2 rounded-sm border border-line bg-paper px-2.5 py-1.5 text-sm text-ink"
+                    >
+                      <c.icon className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
+                      {c.label}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+              <Connector />
+              <li className="rounded-md border border-signal/40 bg-signal-soft p-5 lg:flex-1">
+                <span className="mb-3 block font-mono text-xs text-signal">2 · RESPONDE EL ASISTENTE</span>
+                <p className="flex items-start gap-2 text-sm text-ink">
+                  <FaWhatsapp className="mt-0.5 h-4 w-4 shrink-0 text-signal" aria-hidden="true" />
+                  Contesta al instante, envía precios y catálogos y pregunta qué necesita.
+                </p>
+              </li>
+              <Connector />
+              <li className="flex flex-col justify-center rounded-md border border-copper/50 bg-card p-5 text-center lg:w-[16%]">
+                <span className="mb-2 block font-mono text-xs text-copper">3 · FILTRA</span>
+                <p className="text-base font-semibold text-ink">¿Quiere comprar?</p>
+              </li>
+              <Connector />
+              <li className="grid gap-3 lg:w-[28%]">
+                <div className="rounded-md border border-signal/40 bg-card p-4">
+                  <span className="mb-1 flex items-center gap-2 font-mono text-xs text-signal">
+                    <FaUserTie className="h-3 w-3" aria-hidden="true" />
+                    SÍ
+                  </span>
+                  <p className="text-sm text-ink">Pasa a tu asesor y la cita queda en tu agenda.</p>
                 </div>
-                <div className="pt-4 border-t border-line flex items-center justify-between text-xs font-mono">
-                  <span className="text-copper">{pillar.highlight}</span>
-                  <span className="text-signal">✓ ACTIVO</span>
+                <div className="rounded-md border border-line bg-card p-4">
+                  <span className="mb-1 flex items-center gap-2 font-mono text-xs text-copper">
+                    <FaRedo className="h-3 w-3" aria-hidden="true" />
+                    AÚN NO
+                  </span>
+                  <p className="text-sm text-ink">Queda guardado y recibe seguimiento automático.</p>
                 </div>
-              </div>
-            ))}
-          </div>
+              </li>
+            </ol>
+            <div className="mt-3 flex items-center gap-3 rounded-md border border-line bg-card px-5 py-3 text-sm text-ink-soft">
+              <FaDesktop className="h-4 w-4 shrink-0 text-signal" aria-hidden="true" />
+              <span>
+                <span className="font-medium text-ink">Todo queda en tu pantalla de control:</span> chats, agenda,
+                clientes y resultados en un solo lugar.
+              </span>
+            </div>
+          </figure>
         </AnimatedSection>
 
         <AnimatedSection delay={250}>
-          <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-md border border-line bg-card/60 p-6">
-            <div>
-              <p className="text-sm font-semibold text-ink">
-                ¿Quieres ver cómo funcionaría en tu negocio?
-              </p>
-              <p className="text-xs text-ink-soft">
-                Lo adaptamos a tus canales y servicios actuales.
-              </p>
-            </div>
-            <Button variant="signal" size="sm" asChild className="rounded-sm shrink-0">
-              <a
-                href="https://wa.me/+573009459026?text=Hola,%20quiero%20ver%20c%C3%B3mo%20funcionar%C3%ADa%20esto%20en%20mi%20negocio."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Quiero verlo en mi negocio
-                <FaArrowRight className="ml-1.5 h-3 w-3" />
-              </a>
-            </Button>
+          <div className="mt-12">
+            <h3 className="mb-5 font-mono text-xs uppercase text-ink-mute">
+              Lo dejamos funcionando en 3 pasos ·{" "}
+              <span className="text-copper tnum">de 5 a 25 días hábiles según el plan</span>
+            </h3>
+            <ol className="grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-3">
+              {steps.map((s, index) => (
+                <li key={s.title} className="bg-card p-5">
+                  <span className="mb-2 block font-mono text-xs text-ink-mute">PASO 0{index + 1}</span>
+                  <p className="font-semibold text-ink">{s.title}</p>
+                  <p className="mt-1 text-sm text-ink-soft">{s.description}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </AnimatedSection>
       </Container>

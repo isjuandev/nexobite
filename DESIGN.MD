@@ -171,14 +171,14 @@ Escala observada:
 | Badge | mono 11px · 500 | `.badge` |
 | Micro / label | mono 10px (`text-micro`) y 11px (`text-label`) | Chips de plan, `CUELLO 01`, `FASE 01`, `PASO 01`, timestamps. Tokens `--text-micro` y `--text-label` en `@theme` |
 
-**Números:** usa `.tnum` (`tabular-nums`) en precios, plazos y porcentajes. Los precios de los planes se renderizan en **Plus Jakarta Sans extrabold** (`font-display font-extrabold tnum`); la mensualidad y los plazos que los acompañan van en `font-mono`. Las cifras de la `MetricsBar` usan `font-display font-bold`.
+**Números:** usa `.tnum` (`tabular-nums`) en precios, plazos y porcentajes. Los precios de los planes se renderizan en **Plus Jakarta Sans extrabold** (`font-display font-extrabold tnum`); la mensualidad y los plazos que los acompañan van en `font-mono`. 
 
 ---
 
 ## 4. Layout y espaciado
 
 - **Contenedor:** `max-w-7xl` (1280px) con gutter `px-4 sm:px-6 lg:px-8` (`components/container.tsx`; también `max-w-3xl`, `5xl`, `1400px`).
-- **Secciones:** `py-28` (112px) arriba y abajo; el Hero usa 112px arriba y 64px abajo y `MetricsBar` 40px. Las secciones con `id` tienen `scroll-margin-top: 100px` y la página `scroll-behavior: smooth`.
+- **Secciones:** `py-28` (112px) arriba y abajo; el Hero usa 112px arriba y 64px abajo, y la franja de Servicios 80px. Las secciones con `id` tienen `scroll-margin-top: 100px` y la página `scroll-behavior: smooth`.
 - **Tarjetas:** `p-6` (24px) a `p-8`, `rounded-md` (8px), borde `line`, fondo `card`.
 - **Header:** fijo, `px-4 pt-4`, barra flotante `max-w-7xl` de 56px de alto con `backdrop-blur-sm` y borde fino.
 - **Responsive:** móvil a 375px sin scroll horizontal; el Hero apila texto y simulador, los botones pasan a ancho completo y la navegación se reduce a un botón de menú.
@@ -190,7 +190,7 @@ Radios (`--radius-sm/md/lg`): 4px, 8px, 12px. `--radius` base de shadcn: 4px.
 ## 5. Componentes y patrones
 
 ### Header (`header.tsx`)
-Barra flotante con logo (`BrandLogo`, `logo-mark-dark.svg`), navegación (`Qué hacemos · Míralo · Tu pantalla · Cómo Funciona · Servicios · Planes · Preguntas`), enlace `Iniciar sesión` (a `siteConfig.appLoginUrl`) y CTA `Revisión Gratis`. El enlace activo lleva subrayado de 2px en `signal`, que sigue la sección visible. En móvil, menú desplegable.
+Barra flotante con logo (`BrandLogo`, `logo-mark-dark.svg`), navegación (`Cómo funciona · Demo · Planes · Preguntas`), enlace `Iniciar sesión` (a `siteConfig.appLoginUrl`) y CTA `Revisión Gratis`. El enlace activo lleva subrayado de 2px en `signal`, que sigue la sección visible. En móvil, menú desplegable.
 
 ### Botones (`components/ui/button.tsx`)
 Base: `rounded-sm`, `text-sm font-medium`, anillo de foco `ring-ring/50` de 3px. Tamaños: `default h-9`, `sm h-8`, `lg h-10`, `icon`.
@@ -220,7 +220,7 @@ Uso real en la landing:
 También se aplica en `/propuesta-template` (`<Card instrument>` en los planes y opciones destacados) y en el contenedor de contacto de `/condiciones-del-servicio`. Reserva el marco para el elemento de mayor jerarquía de cada vista; no lo uses en tarjetas genéricas.
 
 ### Eyebrow (`.eyebrow`)
-Mono 11px, `signal`, con línea de 14px antes del texto. Numerado: `01 · LO QUE CUESTA ATENDER A MANO`, `04 · ANTES Y DESPUÉS`, `07 · INVERSIÓN TRANSPARENTE Y PLANES`, `09 · HABLEMOS`. En el Hero va precedido de un punto de estado.
+Mono 11px, `signal`, con línea de 14px antes del texto. Numerado: `01 · EL PROBLEMA`, `02 · CÓMO FUNCIONA`, `04 · PLANES`, `07 · HABLEMOS`. En el Hero va precedido de un punto de estado.
 
 ### Badges (`.badge`)
 Mono 11px (`--text-label`), `rounded-sm`, borde del color del estado, punto de 6px. Solo existen los estados usados: activo, completado y en espera.
@@ -234,20 +234,16 @@ Mono 11px (`--text-label`), `rounded-sm`, borde del color del estado, punto de 6
 Los puntos no tienen animación de pulso.
 
 ### Secciones de la landing (orden en `app/page.tsx`)
-1. **Hero** — h1 con frase en `signal`, párrafo, tres badges, CTA `signal` + `outline` y nota "Sin costo · En 15 minutos…". A la derecha, simulador de WhatsApp con `.instrument`: burbuja del cliente (`card`/`paper`), burbujas del asistente en `signal-soft`, opciones rápidas, pie `TODO CONECTADO / HECHO AUTOMÁTICAMENTE`.
-2. **MetricsBar** — 4 cifras separadas por líneas de 1px: `Automática`, `Fuera de horario`, `2 opciones`, `0 hrs`.
-3. **Problemas** (`#problemas`) — 4 tarjetas `CUELLO 01–04` con icono en caja de `copper-soft`.
-4. **Solución** (`#solucion`) — 3 tarjetas `FASE 01–03` con línea de estado en mono y `✓ ACTIVO`; barra de CTA inferior.
-5. **Demo** (`#demo`, carga diferida) — pestañas (`Pedir un precio`, `Reservar una cita`, `Resolver dudas`) y simulador `Canal WhatsApp Verificado · Simulación Interactiva`.
-6. **Plataforma** (`#plataforma`) — pestañas (`Chats`, `Agenda`, `Clientes`, `Resultados`) con maqueta del panel y la leyenda "Maqueta ilustrativa"; CTA `Ver la pantalla en una demo` y `Ya soy cliente: iniciar sesión`.
-7. **Antes/Después** — tabla de 3 columnas (`ASPECTO OPERATIVO · ATENDIENDO A MANO · CON NEXOBITE`) con `×` en `copper`/`alert` y `✓` en `signal`.
-8. **Proceso** (`#proceso`) — 3 pasos con chip de plazo (`Día 1 a 3`, `Día 4 a 10`, `Día 11+`) y bloque `ENTREGABLE`.
-9. **Servicios** (`#servicios`) — 4 tarjetas (`Páginas Web`, `Asistente para WhatsApp e Instagram`, orden y automatización, a la medida) con etiqueta mono en la esquina, lista con checks y enlace `Ver el servicio` a su página.
-10. **Precios** (`#precios`, carga diferida) — selector de conexión (económica u oficial) con su panel de pros y contras, y 3 planes: `01 · START`, `02 · SALES` (recomendado, `.instrument`, elevado en escritorio), `03 · SCALE`. Cada plan muestra implementación (precio `tnum`), mensualidad en mono, plazo, lista `QUÉ INCLUYE` y un CTA que abre WhatsApp con mensaje precargado. Matriz de comparación colapsable.
-11. **Testimonios** — oculta hasta tener casos reales validados.
-12. **FAQ** (`#faq`) — acordeón renderizado en servidor desde `lib/faqs.ts`.
-13. **CTA** — eyebrow `09 · HABLEMOS`, botón `Hablar por WhatsApp` y formulario alterno (`LeadForm` → `/api/leads`).
-14. **Footer** — logo, datos de contacto, redes, fila `SERVICIOS` con enlaces a las 4 páginas de servicio y enlaces legales.
+1. **Hero** — h1 con frase en `signal`, párrafo, tres badges, CTA `signal` + `outline` y nota "Sin costo · En 15 minutos…". A la derecha, simulador de WhatsApp con `.instrument`: burbuja del cliente (`card`/`paper`), burbujas del asistente en `signal-soft`, opciones rápidas, pie `TODO CONECTADO / HECHO AUTOMÁTICAMENTE`. Los mensajes aparecen en secuencia (`HeroChat`) y al final se marcan los checks del pie.
+2. **`01 · EL PROBLEMA`** (`#problemas`) — **línea de tiempo de una venta** (ejemplo: un cliente escribe a las `10:42 PM`): dos pistas proporcionales al tiempo, *Atendiendo a mano* (pista discontinua en `alert`, `10 h 33 min sin respuesta`) y *Con NexoBite* (tramo corto en `signal`, `Resuelto en 2 minutos`), con sus eventos y el resultado; eje con marcas en su posición real. Debajo, 2 tarjetas *antes / después* (preguntas de siempre, seguimiento).
+3. **`02 · CÓMO FUNCIONA`** (`#como-funciona`) — **diagrama de flujo**: `1 · LLEGA EL CLIENTE` (web, Instagram, WhatsApp) → `2 · RESPONDE EL ASISTENTE` (`signal-soft`) → `3 · FILTRA` `¿Quiere comprar?` (borde `copper`) → `SÍ` (asesor y agenda) / `AÚN NO` (seguimiento), con barra inferior *Todo queda en tu pantalla de control*. Horizontal en `lg`, vertical con flechas hacia abajo en móvil. Debajo una franja de 3 pasos (`PASO 01–03`) con el plazo real de `lib/plans.ts` (`de 5 a 25 días hábiles según el plan`).
+4. **`03 · MÍRALO EN ACCIÓN`** (`#demo`, carga diferida) — pestañas (`Pedir un precio`, `Reservar una cita`, `Resolver dudas`), simulador `WhatsApp de tu negocio · Ejemplo ilustrativo` cuyos mensajes llegan en secuencia (puntos de *escribiendo…* antes de cada respuesta) y, al terminar, el registro aparece en la franja *Tu pantalla de control* (pestaña `Chats`, `Agenda` o `Clientes` resaltada). Cambiar de pestaña reinicia la secuencia.
+5. **`04 · PLANES`** (`#precios`, carga diferida) — selector de conexión (económica u oficial) con su panel de pros y contras, y 3 planes: `01 · START`, `02 · SALES` (recomendado, `.instrument`, elevado en escritorio), `03 · SCALE`. Cada plan muestra implementación (precio `tnum`), mensualidad en mono, plazo, lista `QUÉ INCLUYE` y un CTA que abre WhatsApp con mensaje precargado. Debajo, `PlanCharts`: barras apiladas de *Costo del primer año* (pago único en `signal` + 12 mensualidades en `copper`, total en mono al lado, tooltip por segmento y tabla `sr-only`) y barras de rango de *Tiempo para dejarlo listo* (eje 0–25 días hábiles). Los números salen de los campos `setup`, `monthly` y `days` de `lib/plans.ts`; los textos de precio se derivan de ellos con `formatCOP`. Matriz de comparación colapsable. Cada plan lista como máximo 5 puntos.
+6. **`05 · SERVICIOS POR SEPARADO`** (`#servicios`) — franja de 4 tarjetas-enlace compactas (icono, nombre, una línea, `Ver el servicio`) hacia las páginas de servicio.
+7. **Testimonios** — oculta hasta tener casos reales validados.
+8. **`06 · TUS DUDAS`** (`#faq`) — acordeón renderizado en servidor desde `lib/faqs.ts`.
+9. **`07 · HABLEMOS`** — botón `Hablar por WhatsApp` y formulario alterno (`LeadForm` → `/api/leads`) plegado en un `<details>` "¿Prefieres que te escribamos nosotros?".
+10. **Footer** — logo, datos de contacto, redes, fila `SERVICIOS` con enlaces a las 4 páginas de servicio y enlaces legales.
 
 ### Pricing
 - Tres planes con implementación única y mensualidad separadas, siempre en COP: Start `$1.190.000` + `$140.000`/mes; Sales `$1.890.000` + `$220.000`/mes; Scale `$3.490.000` + `$290.000`/mes.
@@ -257,7 +253,7 @@ Los puntos no tienen animación de pulso.
 Botón flotante circular de 56px en la esquina inferior derecha (`signal`, icono blanco, offset 24px, pulso activado). El panel se carga desde `app.nexobite.com` dentro de un Shadow DOM; la landing inyecta overrides (altura 640px, sin marco doble, escala 0.88/0.8 en pantallas bajas). Los colores del panel se configuran en el canal webchat del SaaS.
 
 ### Páginas de servicio (`app/servicios/[slug]`)
-Cuatro páginas generadas desde una sola plantilla (`components/service-page.tsx`) y un archivo de contenido (`lib/services.ts`): `automatizacion-whatsapp`, `paginas-web-para-empresas`, `integracion-de-herramientas` y `software-a-medida`. Están indexadas, en el sitemap y enlazadas desde el footer y las tarjetas de la sección Servicios.
+Cuatro páginas generadas desde una sola plantilla (`components/service-page.tsx`) y un archivo de contenido (`lib/services.ts`): `automatizacion-whatsapp`, `paginas-web-para-empresas`, `integracion-de-herramientas` y `software-a-medida`. Están indexadas, en el sitemap y enlazadas desde el footer y la franja `Servicios por separado`.
 
 Estructura fija (mismos patrones que la landing):
 1. **Hero** en dos columnas: eyebrow con la categoría, h1 con frase en `signal`, párrafo, tres badges, CTA `signal` a WhatsApp + `outline` a `#proceso`, y una **maqueta de producto** con `.instrument` (`components/service-mockups.tsx`, siempre con la leyenda "Maqueta ilustrativa").
@@ -284,7 +280,9 @@ Son presentaciones a pantalla completa, `noindex`, con **estilo propio** que no 
 - **Feedback de pulsación**: los botones se hunden a `scale(0.97)` al presionar (150ms, `ease-out`).
 - **Menú móvil**: entra con fade + 8px desde arriba en 200ms. **FAQ**: el panel abre con altura + opacidad en 250ms (`details::details-content`; en navegadores sin soporte abre sin animar).
 - Con `prefers-reduced-motion` las cascadas pasan a solo opacidad. Rechazado a propósito: contadores animados en métricas, hover con elevación en tarjetas y movimiento en el header (datos que se leen o elementos de uso frecuente).
-- Transiciones de color y borde en botones y tarjetas (`transition-colors`). Fuera de las propuestas a medida (`gd-*`), no hay animaciones decorativas continuas ni keyframes propios.
+- **Simuladores de chat** (`components/chat-sequence.tsx`): al entrar en pantalla, los mensajes aparecen uno a uno (opacidad + 4px, 300ms, cada 850–1000ms) y antes de cada respuesta del asistente se ven 3 puntos de *escribiendo…* (`.typing-dots`, keyframe `typing`). Se reproduce **una sola vez**, sin bucle; cada mensaje ocupa su lugar desde el inicio para no mover el layout. Con `prefers-reduced-motion` todo se muestra de inmediato.
+- **Gráficos y pistas** (`.draw-x`): las barras se dibujan de izquierda a derecha una vez (900ms, `--ease-out`) cuando su `AnimatedSection` se hace visible; sin transición con movimiento reducido. Lo mismo para las flechas del diagrama de *Cómo funciona*.
+- Transiciones de color y borde en botones y tarjetas (`transition-colors`). Fuera de las propuestas a medida (`gd-*`), no hay animaciones decorativas continuas: los únicos keyframes propios son `rise`, `fade` y el transitorio `typing`.
 
 ---
 

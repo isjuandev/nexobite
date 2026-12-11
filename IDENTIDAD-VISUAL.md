@@ -96,33 +96,34 @@ Dos corchetes de cobre (esquina superior izquierda e inferior derecha) de **12px
 3. En páginas internas (propuesta comercial, contacto de condiciones del servicio), el plan u opción destacada.
 
 ### 2. Interfaces de producto (mockups)
-- **Simulador de WhatsApp** (Hero y Demo): cabecera de estado, timestamps, mensaje del cliente en superficie `card`, respuestas del asistente en `signal-soft`, opciones rápidas y pie `TODO CONECTADO / HECHO AUTOMÁTICAMENTE`.
-- **Panel de la plataforma** (sección "Tu pantalla"): pestañas Chats, Agenda, Clientes y Resultados, siempre con la leyenda "Maqueta ilustrativa".
+- **Simulador de WhatsApp** (Hero y Demo): cabecera de estado, timestamps, mensaje del cliente en superficie `card`, respuestas del asistente en `signal-soft`, opciones rápidas y pie `TODO CONECTADO / HECHO AUTOMÁTICAMENTE`. Los mensajes llegan en secuencia con puntos de *escribiendo…*, una sola vez.
+- **Franja "Tu pantalla de control"** (Demo): al terminar la conversación aparece el registro que queda en el panel (cliente, cita o seguimiento).
+- Toda maqueta lleva la leyenda "Ejemplo ilustrativo" o "Maqueta ilustrativa".
 
-### 3. Barra de métricas (`MetricsBar`)
-Cuatro mensajes de valor separados por líneas de 1px: `Automática`, `Fuera de horario`, `2 opciones`, `0 hrs`.
+### 3. Gráficos explicativos
+- **Línea de tiempo de una venta** (sección "El problema"): el mismo mensaje atendido a mano (pista discontinua en rojo alerta) y con NexoBite (tramo corto en verde señal), con un eje proporcional al tiempo.
+- **Diagrama de flujo** (sección "Cómo funciona"): cajas con borde de 1px unidas por flechas finas; la etapa del asistente en `signal-soft` y la decisión con borde cobre.
+- **Gráficos de planes**: barras finas con extremos de 4px, verde señal para el pago único y cobre para las mensualidades, cifras en mono y siempre con datos reales de `lib/plans.ts`.
+- Se usan solo datos reales o ejemplos marcados como tales; nunca estadísticas inventadas.
 
-### 4. Tabla Antes/Después
-Tres columnas: *Aspecto operativo*, *Atendiendo a mano* (cruces `×`) y *Con NexoBite* (checks `✓` en verde señal).
-
-### 5. Badges de estado (`.badge`)
+### 4. Badges de estado (`.badge`)
 Pequeñas etiquetas mono con punto de color:
 - `b-active` / `b-completed`: verde señal (`Contesta de noche y fines de semana`, `Detecta quién sí quiere comprar`).
 - `b-waiting`: neutro (`Funciona con tu número actual`).
 
-### 6. Eyebrows (`.eyebrow`)
-Prefijo de sección en mono, verde señal, con una línea de 14px y numeración: `01 · LO QUE CUESTA ATENDER A MANO`, `04 · ANTES Y DESPUÉS`, `07 · INVERSIÓN TRANSPARENTE Y PLANES`, `09 · HABLEMOS`.
+### 5. Eyebrows (`.eyebrow`)
+Prefijo de sección en mono, verde señal, con una línea de 14px y numeración: `01 · EL PROBLEMA`, `02 · CÓMO FUNCIONA`, `04 · PLANES`, `07 · HABLEMOS`.
 
-### 7. Etiquetas de proceso
-Tarjetas numeradas en mono: `CUELLO 01–04` (cobre), `FASE 01–03`, `PASO 01–03` con chip de plazo y bloque `ENTREGABLE`.
+### 6. Etiquetas de proceso
+Pasos numerados en mono (`PASO 01–03`) en una franja de 3 columnas, con el plazo real de los planes.
 
-### 8. Botones
+### 7. Botones
 - **Radio:** 4px (`rounded-sm`); nunca píldora.
 - **`signal`:** fondo `#1C8A76`, texto `#0E1013` semibold, hover `#146E5E`; icono `FaWhatsapp` o `FaArrowRight`.
 - **`outline`:** fondo `card`, borde `#383E46`, texto `#EDEFF2`; hover con borde `#EDEFF2`.
 - **`default`:** fondo `#EDEFF2` con texto `#0E1013`; hover a verde profundo.
 
-### 9. Header y chat
+### 8. Header y chat
 - Header flotante de barra fina con logo, navegación, `Iniciar sesión` y el CTA `Revisión Gratis`.
 - Botón de chat circular de 56px en la esquina inferior derecha, en verde señal con icono blanco.
 

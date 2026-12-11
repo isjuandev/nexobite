@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { FaCheck, FaArrowRight, FaTimes } from "react-icons/fa";
 
 import { plans, featureComparison } from "@/lib/plans";
+import { siteConfig } from "@/lib/site-config";
+import { PlanCharts } from "@/components/plan-charts";
 
 
 type ConnectionId = "economica" | "oficial";
@@ -58,7 +60,7 @@ const connections: {
 ];
 
 export function PricingSection({
-  eyebrow = "07 · INVERSIÓN TRANSPARENTE Y PLANES",
+  eyebrow = "04 · PLANES",
 }: {
   eyebrow?: string;
 }) {
@@ -78,7 +80,7 @@ export function PricingSection({
             <span className="text-signal">lo que incluyen y lo que cuestan</span>
           </h2>
           <p className="mx-auto mb-14 max-w-2xl text-center text-pretty text-base text-ink-soft">
-            Precios netos en pesos colombianos (COP). Sin costos ocultos. Te separamos claramente lo que pagas una sola vez para dejarlo listo y lo que pagas cada mes para mantenerlo funcionando.
+            Precios en pesos colombianos (COP), sin costos ocultos: un pago único para dejarlo listo y una mensualidad para mantenerlo funcionando.
           </p>
         </AnimatedSection>
 
@@ -203,7 +205,7 @@ export function PricingSection({
                     asChild
                   >
                     <a
-                      href={`https://wa.me/+573009459026?text=${encodeURIComponent(
+                      href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
                         `${p.whatsappMessage} ${connection.whatsappText}`
                       )}`}
                       target="_blank"
@@ -217,6 +219,13 @@ export function PricingSection({
                 </div>
               </div>
             ))}
+          </div>
+        </AnimatedSection>
+
+        {/* Comparación visual: costo del primer año y tiempo de entrega */}
+        <AnimatedSection delay={100}>
+          <div className="mt-12">
+            <PlanCharts />
           </div>
         </AnimatedSection>
 

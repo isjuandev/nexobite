@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/lib/site-config";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Container } from "@/components/container";
@@ -192,7 +193,9 @@ export default function CondicionesDelServicio() {
 
                                     <div className="flex flex-col sm:flex-row gap-3 justify-center items-center pt-4">
                                         <a
-                                            href="https://wa.me/+573009459026?text=Hola!%20Tengo%20una%20duda%20sobre%20las%20condiciones%20del%20servicio%20de%20NexoBite."
+                                            href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
+                  "Hola! Tengo una duda sobre las condiciones del servicio de NexoBite."
+                )}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="px-5 py-2.5 rounded-sm bg-signal text-paper font-medium text-xs hover:bg-signal-deep transition-colors flex items-center gap-2"

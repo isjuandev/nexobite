@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/lib/site-config";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Container } from "@/components/container";
@@ -150,7 +151,9 @@ export default function PoliticaDePrivacidad() {
               <p className="text-xs text-ink-mute">Estamos disponibles para responder cualquier duda técnica o legal.</p>
             </div>
             <a
-              href="https://wa.me/+573009459026?text=Hola!%20Tengo%20una%20duda%20sobre%20la%20pol%C3%ADtica%20de%20privacidad%20de%20NexoBite."
+              href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
+                  "Hola! Tengo una duda sobre la política de privacidad de NexoBite."
+                )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2 rounded-sm bg-signal text-paper font-medium text-xs hover:bg-signal-deep transition-colors flex items-center gap-2 whitespace-nowrap"

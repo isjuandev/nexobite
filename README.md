@@ -12,7 +12,7 @@ La copy está escrita en lenguaje sin tecnicismos, pensada para dueños de negoc
 
 ## Características
 
-- **Landing one-page** con las secciones: Hero (simulador de WhatsApp), Métricas, Problema, Soluciones, Demo de producto, Plataforma, Antes/Después, Proceso, Servicios, Planes, Testimonios (ocultos hasta tener casos reales validados), FAQ y CTA final.
+- **Landing one-page** con las secciones: Hero (simulador de WhatsApp), El problema (antes y después), Cómo funciona (solución y pasos), Demo de producto, Planes, Servicios por separado, Testimonios (ocultos hasta tener casos reales validados), FAQ y CTA final.
 - **4 páginas de servicio** optimizadas para SEO, generadas desde una plantilla (`/servicios/[slug]`): `automatizacion-whatsapp`, `paginas-web-para-empresas`, `integracion-de-herramientas` y `software-a-medida`. Cada una tiene Hero con maqueta, problema, qué incluye, proceso, precios o cotización, FAQ, CTA y JSON-LD.
 - **Planes Start / Sales / Scale**, con implementación y mensualidad en COP y selector de conexión de WhatsApp (económica u oficial de Meta):
 
@@ -60,9 +60,8 @@ app/
 components/
 ├── ui/                                     # Botones y cards (shadcn/ui)
 ├── hero-section.tsx                        # Hero con simulador de WhatsApp
-├── metrics-bar / problem / solutions / before-after / process / services
+├── problem / solutions / services          # El problema, Cómo funciona, Servicios por separado
 ├── product-demo.tsx                        # Demo interactiva (carga diferida)
-├── platform-section.tsx                    # Presentación del panel NexoBite
 ├── pricing-section.tsx                     # Planes y selector de conexión (carga diferida)
 ├── service-page.tsx / service-mockups.tsx  # Plantilla y maquetas de las páginas de servicio
 ├── faq-section.tsx / testimonials-section.tsx / cta-section.tsx

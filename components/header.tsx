@@ -9,11 +9,8 @@ import { BrandLogo } from "@/components/brand-logo";
 import { siteConfig } from "@/lib/site-config";
 
 const HOME_NAV_ITEMS = [
-  { id: "solucion", label: "Qué hacemos" },
-  { id: "demo", label: "Míralo" },
-  { id: "plataforma", label: "Tu pantalla" },
-  { id: "proceso", label: "Cómo Funciona" },
-  { id: "servicios", label: "Servicios" },
+  { id: "como-funciona", label: "Cómo funciona" },
+  { id: "demo", label: "Demo" },
   { id: "precios", label: "Planes" },
   { id: "faq", label: "Preguntas" },
 ] as const;
@@ -207,7 +204,9 @@ export function Header() {
               className="rounded-sm font-medium text-xs px-3.5"
             >
               <a
-                href="https://wa.me/+573009459026?text=Hola,%20quiero%20revisar%20c%C3%B3mo%20gestiono%20mis%20mensajes%20y%20agendar%20un%20diagn%C3%B3stico."
+                href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
+                  "Hola, quiero revisar cómo gestiono mis mensajes y agendar un diagnóstico."
+                )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-analytics-event="whatsapp_click"
@@ -277,7 +276,9 @@ export function Header() {
 
               <Button variant="signal" asChild className="w-full rounded-sm mt-2">
                 <a
-                  href="https://wa.me/+573009459026?text=Hola,%20quiero%20entender%20c%C3%B3mo%20puedo%20mejorar%20la%20atenci%C3%B3n%20de%20mi%20negocio."
+                  href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
+                  "Hola, quiero entender cómo puedo mejorar la atención de mi negocio."
+                )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-analytics-event="whatsapp_click"

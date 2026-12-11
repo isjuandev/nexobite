@@ -1,4 +1,4 @@
-import { FaArrowRight, FaWhatsapp } from "react-icons/fa";
+import { FaArrowRight, FaChevronDown, FaWhatsapp } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { AnimatedSection } from "@/components/animated-section";
 import { Container } from "@/components/container";
@@ -14,7 +14,7 @@ interface CtaSectionProps {
 }
 
 export function CtaSection({
-  eyebrow = "09 · HABLEMOS",
+  eyebrow = "07 · HABLEMOS",
   titleLead = "Revisemos cómo responde tu negocio hoy y dónde",
   titleAccent = "puedes recuperar tiempo y ventas",
   description = "Conversemos por WhatsApp. Revisamos cómo atiendes hoy a tus clientes, vemos dónde se te escapan ventas y te mostramos cómo solucionarlo, antes de que tomes cualquier decisión.",
@@ -69,15 +69,18 @@ export function CtaSection({
         </AnimatedSection>
 
         <AnimatedSection delay={400}>
-          <div className="mx-auto mt-12 max-w-xl border-t border-line pt-10 text-left">
-            <h3 className="mb-1 text-center text-lg font-semibold text-ink">
+          <details className="group mx-auto mt-10 max-w-xl border-t border-line pt-6 text-left">
+            <summary className="flex cursor-pointer list-none items-center justify-center gap-2 text-sm font-medium text-ink-soft transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
               ¿Prefieres que te escribamos nosotros?
-            </h3>
-            <p className="mb-6 text-center text-sm text-ink-soft">
-              Déjanos tus datos y te contactamos el siguiente día hábil.
-            </p>
-            <LeadForm />
-          </div>
+              <FaChevronDown className="h-3 w-3 transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <div className="pt-6">
+              <p className="mb-6 text-center text-sm text-ink-soft">
+                Déjanos tus datos y te contactamos el siguiente día hábil.
+              </p>
+              <LeadForm />
+            </div>
+          </details>
         </AnimatedSection>
       </Container>
     </section>
