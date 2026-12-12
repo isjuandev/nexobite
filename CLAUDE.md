@@ -68,3 +68,5 @@ No hay pruebas automáticas: antes de dar un cambio por terminado, ejecuta `pnpm
 ## Skills del repo
 
 Instalados con `npx skills` en `.agents/skills/` (enlazados desde `.claude/skills/`): `ui-ux-pro-max`, `frontend-design` y la colección de `emilkowalski/skills` (animación, `emil-design-eng`, `break-ui`, `mobile-native`, etc.). Úsalos para diseñar secciones y animaciones, respetando siempre las reglas de `DESIGN.MD`: si un skill sugiere algo que las contradice (tema claro, gradientes, partículas), gana `DESIGN.MD`.
+
+Skill propia: `clone-website` (`.agents/skills/clone-website/`) clona **solo el aspecto visual** de una web de referencia (elemento, componente, sección, página o sitio entero) y lo aplica sobre el sitio actual, sin tocar textos, datos, enlaces, CTAs, formularios, SEO ni analítica. Antes de construir lista los conflictos con `DESIGN.MD` y pide decidir entre traducir la referencia al sistema o adoptarla y actualizar `DESIGN.MD` en el mismo commit. Brief y línea base de contenido en `docs/clones/<slug>/`.
