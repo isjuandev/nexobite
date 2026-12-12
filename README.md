@@ -62,12 +62,12 @@ app/
 components/
 ├── ui/                                     # Botones y cards (shadcn/ui)
 ├── home/                                   # Secciones de la home (hero, soluciones, retos, método, casos, equipo, plataforma)
-├── platform-hero / platform-problem / platform-flow  # Secciones de /plataforma
+├── platform-hero / platform-benefits / platform-steps  # Secciones de /plataforma
 ├── hero-chat.tsx / chat-sequence.tsx       # Simulador de WhatsApp y secuencias de mensajes
 ├── product-demo.tsx                        # Demo interactiva (carga diferida)
-├── pricing-section.tsx                     # Planes y selector de conexión (carga diferida)
+├── pricing-section.tsx                     # Planes y tipos de conexión (carga diferida)
 ├── service-page.tsx / service-mockups.tsx  # Plantilla y maquetas de las páginas de solución
-├── faq-section.tsx / cta-section.tsx / plan-charts.tsx
+├── faq-section.tsx / cta-section.tsx
 ├── chatbot-widget.tsx                      # Widget OmniChat + overrides de Shadow DOM
 ├── conversion-tracker.tsx                  # Eventos de conversión y UTM
 ├── schema-markup.tsx                       # Datos estructurados JSON-LD

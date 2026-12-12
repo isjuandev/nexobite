@@ -265,12 +265,15 @@ Los eyebrows se numeran solo con las secciones visibles.
 11. **Footer** (negro, `footerFondo`) — logo, párrafo grande y contacto; enlaces de soluciones grandes en Clash mayúsculas con `.roll`; redes en botones redondos; enlaces legales y la palabra "Nexobite" gigante (`aria-hidden`, blanco al 6 %).
 
 ### Plataforma NexoBite (`app/plataforma`)
-1. **Hero** (`platform-hero.tsx`, `glow-top`, `100svh`) — h1 Clash con frase en `signal`, badges, CTA `signal` + píldora blanca, simulador `.instrument`.
-2. **`[01] EL PROBLEMA`** (blanco) — línea de tiempo de una venta en una tarjeta `card` (pistas *a mano* en `alert` y *con NexoBite* en `signal`, resultado positivo en tarjeta negra); debajo, 2 tarjetas *antes / después* con título Clash.
-3. **`[02] CÓMO FUNCIONA`** (negro) — diagrama de flujo con tarjetas sin borde; la etapa del asistente es una tarjeta naranja con texto negro; 3 pasos en tarjetas.
-4. **`[03] MÍRALO EN ACCIÓN`** (blanco) — pestañas en píldora (activa negra) y simulador.
-5. **`[04] PLANES`** (negro, `planesFondo` o `bg-sheen`) — selector de conexión en píldora sobre `.glass`; 3 planes en `.glass` (el recomendado con anillo `signal` y etiqueta naranja); `PlanCharts` y matriz en `.glass`. Precios de `lib/plans.ts`.
-6. **`[05] TUS DUDAS`** y **`[06] HABLEMOS`**: igual que en la home.
+Simplificada el 2026-12-11: cinco bloques que alternan negro y blanco, con una idea cada uno.
+1. **Hero** (`platform-hero.tsx`, negro, `glow-top`) — h1 *Tu WhatsApp responde solo.* **Tu equipo vende.** (en `signal`), párrafo corto, 3 badges, CTA `signal` a WhatsApp + píldora blanca *Ver planes y precios* (`#precios`) y simulador `HeroChat` (`.instrument`, burbujas sin borde y chips en píldora).
+2. **`[01] QUÉ HACE POR TI`** (`platform-benefits.tsx`, `#como-funciona`, blanco) — 3 tarjetas: *Contesta al instante*, *Detecta quién quiere comprar*, *Ordena todo en una pantalla*. Cada una con icono negro redondo, una frase y el contraste *Antes* (`bg-paper`) / *Con NexoBite* (`bg-ink`). Debajo, franja con los canales (WhatsApp, web, Instagram).
+3. **`[02] MÍRALO EN ACCIÓN`** (`product-demo.tsx`, `#demo`, negro, carga diferida) — pestañas en píldora y simulador con el registro final en *Tu pantalla de control*.
+4. **`[03] CÓMO EMPEZAMOS`** (`platform-steps.tsx`, blanco) — 3 pasos y el plazo (5 a 25 días hábiles).
+5. **`[04] PLANES`** (`pricing-section.tsx`, `#precios`, negro con `planesFondo`/`bg-sheen`, carga diferida) — 3 planes en `.glass` (nombre corto, precio único en Clash 44px, mensualidad, plazo, lo que incluye y CTA; el recomendado con anillo `signal`). Debajo, *Dos formas de conectar tu WhatsApp* (oficial y económica, informativo, no cambia el precio) y la comparación punto por punto plegada.
+6. **`[05] TUS DUDAS`** (`FaqSection tone="light"`) y **`[06] HABLEMOS`** (`CtaSection`).
+
+Se quitaron la línea de tiempo de una venta (`platform-problem.tsx`), el diagrama de flujo (`platform-flow.tsx`) y los gráficos de planes (`plan-charts.tsx`): repetían lo que ya dicen los beneficios y los precios.
 
 ### Pricing
 Start `$1.190.000` + `$140.000`/mes; Sales `$1.890.000` + `$220.000`/mes; Scale `$3.490.000` + `$290.000`/mes. Sin precios tachados, descuentos ni escasez ficticia.
@@ -329,6 +332,7 @@ Presentaciones a pantalla completa, `noindex`, con **estilo propio** que no sigu
 | --- | --- |
 | 2026-10-15 | Auditoría v6.1: eliminados `ParticleField`, componentes huérfanos, utilidades y badges sin uso; tamaños mono a `text-micro`/`text-label`. |
 | 2026-12-11 | v7.0 "Operaciones": negro cálido, naranja del logo, arena, Geist / Geist Mono, radios 6/10/16, cruces de registro. |
+| 2026-12-11 | `/plataforma` simplificada: 5 bloques (beneficios con antes/después, demo, pasos, planes, dudas); se eliminan `platform-problem`, `platform-flow` y `plan-charts`; `FaqSection` acepta `tone="light"`. |
 | 2026-12-11 | **v8.0 "Estudio"** (clon visual de operatorx.framer.website, rama `feat/clon-visual-operatorx`): secciones negro/blanco con `.tone-light`; Clash Grotesk + Inter + Geist Mono; radio único de 4px; botones píldora; tarjetas sin borde; `.glass`; titulares en dos tonos (`.accent-dim`); `.instrument` sin cruces; header de 72px con números y `.roll`; tarjetas apiladas en soluciones; footer con palabra gigante; espacios de foto (`PhotoSlot`). Se eliminan las reglas "solo modo oscuro" y "sin píldoras". Contenido, enlaces, eventos de analítica y SEO verificados idénticos contra `docs/clones/operatorx/contenido-antes/`. |
 
 **Pendiente:** las fotos de `lib/visual-assets.ts` (lista en `docs/clones/operatorx/IMAGENES-PENDIENTES.md`). Las imágenes OG (`app/_og`) siguen con la paleta y tipografía anteriores (Satori necesita TTF; Clash Grotesk se descargó solo en woff2). El panel abierto del chat sigue con los colores del canal webchat del SaaS.
