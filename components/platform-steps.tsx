@@ -1,20 +1,24 @@
 import { Container } from "@/components/container";
 import { AnimatedSection } from "@/components/animated-section";
+import { PhotoSlot } from "@/components/photo-slot";
 
 const steps = [
   {
+    asset: "plataformaDiagnostico",
     title: "Entendemos tu negocio",
     description: "Hablamos contigo y escribimos juntos lo que dirá el asistente.",
   },
   {
+    asset: "plataformaPruebas",
     title: "Lo armamos y lo probamos",
     description: "Lo conectamos a tu WhatsApp y a tu web, y lo probamos antes de activarlo.",
   },
   {
+    asset: "plataformaActivacion",
     title: "Lo activamos contigo",
     description: "Capacitamos a tu equipo y vigilamos que todo funcione.",
   },
-];
+] as const;
 
 /** Cómo se pone en marcha la plataforma: 3 pasos y el plazo real de lib/plans.ts. */
 export function PlatformSteps() {
@@ -37,10 +41,18 @@ export function PlatformSteps() {
         <AnimatedSection delay={150}>
           <ol className="stagger grid gap-3 md:grid-cols-3">
             {steps.map((s, index) => (
-              <li key={s.title} className="flex min-h-[240px] flex-col rounded-md bg-card p-6 sm:p-8">
-                <span className="mb-auto font-mono text-xs text-ink-mute">Paso 0{index + 1}</span>
-                <h3 className="mt-10 mb-3 text-2xl leading-none text-ink">{s.title}</h3>
-                <p className="text-sm leading-relaxed text-ink-soft">{s.description}</p>
+              <li key={s.title} className="flex flex-col overflow-hidden rounded-md bg-card">
+                <div className="relative aspect-3/2">
+                  <PhotoSlot
+                    asset={s.asset}
+                    sizes="(min-width: 1440px) 432px, (min-width: 768px) 31vw, 100vw"
+                  />
+                </div>
+                <div className="p-6 xl:p-8">
+                  <span className="font-mono text-xs text-ink-mute">Paso 0{index + 1}</span>
+                  <h3 className="mt-5 mb-3 text-2xl leading-none text-ink">{s.title}</h3>
+                  <p className="text-sm leading-relaxed text-ink-soft">{s.description}</p>
+                </div>
               </li>
             ))}
           </ol>

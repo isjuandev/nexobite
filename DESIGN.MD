@@ -266,12 +266,12 @@ Los eyebrows se numeran solo con las secciones visibles.
 
 ### Plataforma NexoBite (`app/plataforma`)
 Simplificada el 2026-12-11: cinco bloques que alternan negro y blanco, con una idea cada uno.
-1. **Hero** (`platform-hero.tsx`, negro, `glow-top`) — h1 *Asistente de WhatsApp* **para ventas** (en `signal`), párrafo corto, 3 badges, CTA `signal` a WhatsApp + píldora blanca *Ver planes y precios* (`#precios`) y simulador `HeroChat` (`.instrument`, burbujas sin borde y chips en píldora).
+1. **Hero** (`platform-hero.tsx`, foto a sangre `plataformaHero` con velos negros) — h1 *Asistente de WhatsApp* **para ventas** (en `signal`), párrafo corto, 3 badges, CTA `signal` a WhatsApp + píldora blanca *Ver planes y precios* (`#precios`) y simulador `HeroChat` (`.instrument`, burbujas sin borde y chips en píldora).
 2. **`[01] QUÉ HACE POR TI`** (`platform-benefits.tsx`, `#como-funciona`, blanco) — 3 tarjetas: *Contesta al instante*, *Detecta quién quiere comprar*, *Ordena todo en una pantalla*. Cada una con icono negro redondo, una frase y el contraste *Antes* (`bg-paper`) / *Con NexoBite* (`bg-ink`). Debajo, franja con los canales (WhatsApp, web, Instagram).
 3. **`[02] MÍRALO EN ACCIÓN`** (`product-demo.tsx`, `#demo`, negro, carga diferida) — pestañas en píldora y simulador con el registro final en *Tu pantalla de control*.
-4. **`[03] CÓMO EMPEZAMOS`** (`platform-steps.tsx`, blanco) — 3 pasos y el plazo (5 a 25 días hábiles).
+4. **`[03] CÓMO EMPEZAMOS`** (`platform-steps.tsx`, blanco) — 3 tarjetas con fotos 3:2 del diagnóstico, las pruebas y la activación. Plazo de 5 a 25 días hábiles.
 5. **`[04] PLANES`** (`pricing-section.tsx`, `#precios`, negro con `planesFondo` bajo un velo `bg-black/70` (`bg-sheen` sin foto), carga diferida) — 3 planes en `.glass` (nombre corto, precio único en Clash 44px, mensualidad, plazo, lo que incluye y CTA; el recomendado con anillo `signal`). Debajo, *Dos formas de conectar tu WhatsApp* (oficial y económica, informativo, no cambia el precio) y la comparación punto por punto plegada.
-6. **`[05] TUS DUDAS`** (`FaqSection tone="light"`) y **`[06] HABLEMOS`** (`CtaSection`).
+6. **`[05] TUS DUDAS`** (`FaqSection tone="light"`) y **`[06] HABLEMOS`** (`CtaSection` sobre `plataformaCierre`).
 
 Se quitaron la línea de tiempo de una venta (`platform-problem.tsx`), el diagrama de flujo (`platform-flow.tsx`) y los gráficos de planes (`plan-charts.tsx`): repetían lo que ya dicen los beneficios y los precios.
 
@@ -336,6 +336,7 @@ Cuando el navegador tiene JavaScript desactivado, las secciones y listas se mues
 | 2026-10-15 | Auditoría v6.1: eliminados `ParticleField`, componentes huérfanos, utilidades y badges sin uso; tamaños mono a `text-micro`/`text-label`. |
 | 2026-12-11 | v7.0 "Operaciones": negro cálido, naranja del logo, arena, Geist / Geist Mono, radios 6/10/16, cruces de registro. |
 | 2026-12-11 | Páginas de solución simplificadas: *Cómo trabajamos* y *Cómo cotizamos* se unen en una sola sección; *Lo que incluye* pasa a lista en dos columnas; sin la etiqueta "CUELLO"; numeración `[01]`–`[06]`. |
+| 2026-12-11 | Fotos de portada, implementación y cierre en `/plataforma`. Portada y cierre con variantes verticales. |
 | 2026-12-11 | `/plataforma` simplificada: 5 bloques (beneficios con antes/después, demo, pasos, planes, dudas); se eliminan `platform-problem`, `platform-flow` y `plan-charts`; `FaqSection` acepta `tone="light"`. |
 | 2026-12-11 | Seis variantes verticales WebP para los fondos de Estudio y selección nativa en PhotoSlot. |
 | 2026-12-11 | Retos en dos columnas con diagnóstico destacado sobre foto. |

@@ -39,7 +39,7 @@ export default function PlatformPage() {
         titleAccent="la plataforma"
         intro="Tu número, los tiempos, los pagos y el soporte."
       />
-      <CtaSection eyebrow="[06] HABLEMOS" />
+      <CtaSection asset="plataformaCierre" eyebrow="[06] HABLEMOS" />
       <Footer />
       <ServiceSchema name="Plataforma NexoBite" description={description} path="/plataforma" />
       <FaqSchema items={faqs} />

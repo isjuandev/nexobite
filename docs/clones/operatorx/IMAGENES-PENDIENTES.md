@@ -34,6 +34,10 @@ Al sustituir una imagen, revisa su recorte a 375 y 1440 px. Las cuatro tarjetas 
 
 Las 24 fotos de las cuatro soluciones están activas en `public/images/estudio/soluciones/`. Cada página usa dos versiones de la portada, de *El reto* y del cierre de contacto. Los encuadres y las instrucciones para renovar la serie están en [PROMPTS-SOLUCIONES.md](PROMPTS-SOLUCIONES.md).
 
+## Plataforma
+
+Las siete fotos de `public/images/estudio/plataforma/` ilustran la atención por WhatsApp en un taller de cerámica ficticio. La portada y el cierre usan archivos de 2160 × 1440 px con variantes `-movil.webp` de 1008 × 1792 px por debajo de 768 px. Las tres tarjetas de implementación mantienen el encuadre 3:2 de 1080 × 720 px en todos los tamaños. Planes y pie conservan sus fondos.
+
 ## Opcional
 
 - **Imágenes Open Graph:** hoy se generan en código con el estilo anterior. Para pasarlas a "Estudio" hace falta Clash Grotesk en **TTF** (Fontshare lo ofrece en el mismo paquete) en `app/_og/fonts/`.

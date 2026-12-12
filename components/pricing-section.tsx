@@ -69,7 +69,7 @@ export function PricingSection({ eyebrow = "[04] PLANES" }: { eyebrow?: string }
 
           {/* Planes */}
           <AnimatedSection delay={150}>
-            <div className="stagger grid items-stretch gap-3 lg:grid-cols-3">
+            <div className="stagger grid grid-cols-1 items-stretch gap-3 lg:grid-cols-3">
               {plans.map((p) => (
                 <article
                   key={p.id}
@@ -97,7 +97,7 @@ export function PricingSection({ eyebrow = "[04] PLANES" }: { eyebrow?: string }
                   <p className="mt-3 text-sm leading-relaxed text-ink-soft">{p.target}</p>
 
                   <div className="my-8 border-y border-white/10 py-6">
-                    <div className="font-display text-[44px] font-bold leading-none tracking-[0.01em] text-ink tnum">
+                    <div className="font-display text-[clamp(2.25rem,12vw,2.75rem)] font-bold leading-none tracking-[0.01em] text-ink tnum">
                       {p.setupPrice}
                     </div>
                     <p className="mt-2 font-mono text-xs text-ink-mute">Pago único para dejarlo listo · COP</p>

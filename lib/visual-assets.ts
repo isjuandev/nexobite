@@ -54,6 +54,29 @@ export const visualAssets = {
     mobileSrc: "/images/estudio/calculadora-fondo-movil.webp",
     alt: "",
   },
+  plataformaHero: {
+    src: "/images/estudio/plataforma/hero.webp",
+    mobileSrc: "/images/estudio/plataforma/hero-movil.webp",
+    alt: "",
+    position: "60% top",
+  },
+  plataformaDiagnostico: {
+    src: "/images/estudio/plataforma/diagnostico.webp",
+    alt: "Dos personas conversan y toman notas en un taller de cerámica",
+  },
+  plataformaPruebas: {
+    src: "/images/estudio/plataforma/pruebas.webp",
+    alt: "Una persona revisa una conversación en el celular junto al computador",
+  },
+  plataformaActivacion: {
+    src: "/images/estudio/plataforma/activacion.webp",
+    alt: "Dos personas del taller revisan juntas el portátil",
+  },
+  plataformaCierre: {
+    src: "/images/estudio/plataforma/cierre.webp",
+    mobileSrc: "/images/estudio/plataforma/cierre-movil.webp",
+    alt: "",
+  },
   planesFondo: {
     src: "/images/estudio/planes-fondo.webp",
     mobileSrc: "/images/estudio/planes-fondo-movil.webp",

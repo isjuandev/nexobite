@@ -167,7 +167,7 @@ function DemoChat({ useCase }: { useCase: UseCase }) {
 
       {/* Lo que queda registrado en la pantalla de control */}
       <div className="border-t border-line bg-paper p-4">
-        <div className="mb-3 flex items-center justify-between">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-1">
           <span className="font-mono text-label uppercase text-ink-mute">Tu pantalla de control</span>
           <div className="flex gap-1" aria-hidden="true">
             {panelViews.map((v) => (
@@ -263,7 +263,7 @@ export function ProductDemo() {
                 {currentCase.description}
               </p>
               <div className="pt-2">
-                <Button size="sm" variant="signal" asChild>
+                <Button size="sm" variant="signal" className="h-auto min-h-9 whitespace-normal py-2 text-center" asChild>
                   <a
                     href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
                       "Hola NexoBite. Quiero probar una demostración de este flujo por WhatsApp."
