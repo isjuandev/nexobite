@@ -32,6 +32,7 @@ export function CtaSection({
     <section id={id} className="relative overflow-hidden bg-black py-24 sm:py-36">
       <PhotoSlot
         asset="contactoFondo"
+        className="max-lg:[&_img]:object-center!"
         fallbackClassName="bg-gradient-to-b from-neutral-600 via-neutral-800 to-black"
       />
       <Container className="relative z-10" size="lg">
@@ -46,7 +47,7 @@ export function CtaSection({
           </AnimatedSection>
 
           <AnimatedSection delay={100}>
-            <h2 className="mb-6 text-balance font-display text-4xl font-semibold uppercase leading-none tracking-[0.01em] text-ink sm:text-5xl">
+            <h2 className="mb-6 text-balance font-display text-[min(8vw,2.25rem)] font-semibold uppercase leading-none tracking-[0.01em] text-ink sm:text-5xl">
               {titleLead}{" "}
               <span className="accent-dim">{titleAccent}</span>
             </h2>

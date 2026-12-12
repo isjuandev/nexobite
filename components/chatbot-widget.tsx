@@ -30,7 +30,46 @@ declare global {
 const WIDGET_BASE_URL = "https://app.nexobite.com";
 const WIDGET_SRC = `${WIDGET_BASE_URL}/widget.js`;
 
+// Observa solo el rectángulo del lanzador. El panel abierto mantiene sus controles.
+function protectMobileControls() {
+  const mobile = window.matchMedia("(max-width: 767px)");
+  let observer: IntersectionObserver | undefined;
+
+  function update() {
+    observer?.disconnect();
+    const host = document.getElementById("omnichat-widget-root");
+    const launcher = window.OmniChat?.launcher;
+    if (!host || !launcher) return;
+    host.removeAttribute("data-overlap");
+    if (!mobile.matches) return;
+
+    const { size, bottomOffset, sideOffset } = launcher;
+    const top = Math.max(0, window.innerHeight - bottomOffset - size - 8);
+    const left = Math.max(0, window.innerWidth - sideOffset - size - 8);
+    const overlaps = new Set<Element>();
+    observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) overlaps.add(entry.target);
+        else overlaps.delete(entry.target);
+      }
+      host.toggleAttribute("data-overlap", overlaps.size > 0);
+    }, { rootMargin: `-${top}px -${sideOffset - 8}px -${bottomOffset - 8}px -${left}px` });
+    document.querySelectorAll("main :is(a, button, summary, form, input, select, textarea)").forEach(
+      (control) => observer?.observe(control)
+    );
+  }
+
+  update();
+  window.addEventListener("resize", update);
+  return () => {
+    observer?.disconnect();
+    window.removeEventListener("resize", update);
+    document.getElementById("omnichat-widget-root")?.removeAttribute("data-overlap");
+  };
+}
+
 function ChatbotWidgetLoader() {
+  const pathname = usePathname();
   useEffect(() => {
     window.OmniChat = {
       tenantSlug: "nexobite",
@@ -52,6 +91,7 @@ function ChatbotWidgetLoader() {
       },
     };
 
+    let stopProtection: (() => void) | undefined;
     const injectShadowOverrides = () => {
       const host = document.getElementById("omnichat-widget-root");
       const shadow = host?.shadowRoot;
@@ -69,6 +109,15 @@ function ChatbotWidgetLoader() {
             --ocw-launcher-glow-color: rgba(255, 116, 0, 0.35) !important;
             --ocw-launcher-pulse-color: rgba(255, 116, 0, 0.2) !important;
             --ocw-launcher-shadow-color: rgba(12, 10, 9, 0.4) !important;
+          }
+          :host([data-overlap]) .ocw-container:not(:has(.ocw-panel.open)) {
+            visibility: hidden !important;
+            pointer-events: none !important;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .ocw-button, .ocw-button::before, .ocw-button::after {
+              animation: none !important;
+            }
           }
           .ocw-panel {
             height: 640px !important;
@@ -101,6 +150,7 @@ function ChatbotWidgetLoader() {
         `;
         shadow.appendChild(style);
       }
+      stopProtection ??= protectMobileControls();
       return true;
     };
 
@@ -125,25 +175,19 @@ function ChatbotWidgetLoader() {
         const script = document.createElement("script");
         script.src = WIDGET_SRC;
         script.async = true;
-        script.addEventListener("load", () => {
-          injectShadowOverrides();
-        });
         document.body.appendChild(script);
       }
     };
 
-    if (typeof window !== "undefined") {
-      if ("requestIdleCallback" in window) {
-        (window as unknown as { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(loadScript);
-      } else {
-        setTimeout(loadScript, 2500);
-      }
-    }
-
+    const supportsIdle = typeof window.requestIdleCallback === "function";
+    const id = supportsIdle ? window.requestIdleCallback(loadScript) : window.setTimeout(loadScript, 2500);
     return () => {
+      if (supportsIdle) window.cancelIdleCallback(id);
+      else window.clearTimeout(id);
       observer?.disconnect();
+      stopProtection?.();
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

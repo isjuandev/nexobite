@@ -69,13 +69,13 @@ export function ChallengesSection({ eyebrow }: { eyebrow: string }) {
               <li key={c.text}>
                 <Link
                   href={c.href}
-                  className="group flex h-full min-h-[280px] flex-col rounded-md bg-card p-6 transition-colors hover:bg-line sm:p-8"
+                  className="group grid h-full grid-cols-[auto_1fr] gap-x-4 rounded-md bg-card p-5 transition-colors hover:bg-line sm:flex sm:min-h-[280px] sm:flex-col sm:p-8"
                 >
-                  <span className="mb-10 flex h-11 w-11 items-center justify-center rounded-full bg-ink text-paper transition-colors group-hover:bg-signal group-hover:text-on-signal">
+                  <span className="row-span-2 flex h-10 w-10 sm:mb-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-ink text-paper transition-colors group-hover:bg-signal group-hover:text-on-signal">
                     <c.icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <span className="flex-1 text-xl font-medium leading-snug text-ink">&ldquo;{c.text}&rdquo;</span>
-                  <span className="mt-8 inline-flex items-center gap-2 font-mono text-label uppercase tracking-[0.05em] text-ink">
+                  <span className="flex-1 text-base sm:text-xl font-medium leading-snug text-ink">&ldquo;{c.text}&rdquo;</span>
+                  <span className="mt-3 sm:mt-8 inline-flex items-center gap-2 font-mono text-label uppercase tracking-[0.05em] text-ink">
                     {c.cta}
                     <FaArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>

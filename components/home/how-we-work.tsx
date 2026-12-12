@@ -47,9 +47,14 @@ export function HowWeWork({ eyebrow }: { eyebrow: string }) {
           <ol className="stagger flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-0">
             {steps.flatMap((step, index) => {
               const item = (
-                <li key={step.title} className="flex min-h-[260px] flex-col rounded-md bg-card p-6 sm:p-8 lg:flex-1">
-                  <span className="mb-auto block pb-10 font-mono text-label tracking-[0.05em] text-ink-mute">PASO 0{index + 1}</span>
-                  <p className="mb-3 font-display text-2xl font-semibold uppercase leading-none tracking-[0.01em] text-ink">
+                <li key={step.title} className="relative flex min-w-0 flex-col overflow-hidden rounded-md bg-card p-6 sm:min-h-[260px] sm:p-8 lg:flex-1 lg:p-4 xl:p-6">
+                  <span
+                    aria-hidden="true"
+                    className="draw-x absolute inset-x-0 top-0 h-0.5 bg-signal"
+                    style={{ transitionDelay: `${index * 180}ms` }}
+                  />
+                  <span className="mb-auto block pb-5 sm:pb-10 font-mono text-label tracking-[0.05em] text-ink-mute">PASO 0{index + 1}</span>
+                  <p className="mb-3 font-display text-xl font-semibold lg:text-[clamp(1rem,1.48vw,1.375rem)] uppercase leading-none tracking-[0.01em] text-ink">
                     {step.title}
                   </p>
                   <p className="text-sm text-ink-soft">{step.description}</p>

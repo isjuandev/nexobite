@@ -193,10 +193,6 @@
     position: relative;
     isolation: isolate;
   }
-
-  section[id] {
-    scroll-margin-top: 100px;
-  }
 }
 
 /* ── Utilidades de identidad "Estudio" ── */
@@ -222,7 +218,7 @@
   /* Titular principal (h1 de la home): enorme, mayúsculas, interlineado 0.95 */
   .display-1 {
     font-family: var(--font-display);
-    font-size: clamp(2.75rem, 0.5rem + 6.6vw, 6.5rem);
+    font-size: clamp(min(11.6vw, 2.75rem), 6.9vw, 6.5rem);
     line-height: 0.95;
     letter-spacing: 0.01em;
     font-weight: 600;
@@ -262,7 +258,7 @@
 
   /* Velo para leer texto blanco sobre una foto */
   .photo-veil {
-    background: linear-gradient(180deg, rgb(0 0 0 / 0.35) 0%, rgb(0 0 0 / 0.05) 40%, rgb(0 0 0 / 0.65) 100%);
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.15) 25%, rgb(0 0 0 / 0.5) 55%, rgb(0 0 0 / 0.75) 100%);
   }
 
   /* Tarjeta de vidrio sobre fondos oscuros (planes, paneles sobre foto) */
@@ -393,12 +389,12 @@
   from { opacity: 0; }
 }
 @keyframes rise-lg {
-  from { opacity: 0; transform: translateY(32px); }
+  from { opacity: 0; transform: translateY(16px); }
 }
 
 /* Entrada al cargar (heroes): texto secundario y botones suben en cascada; el h1 no se anima (LCP) */
 .intro > * {
-  animation: rise-lg 700ms var(--ease-out) backwards;
+  animation: rise-lg 500ms var(--ease-out) backwards;
 }
 .intro > :nth-child(2) { animation-delay: 120ms; }
 .intro > :nth-child(3) { animation-delay: 240ms; }
@@ -415,13 +411,12 @@
 .roll > span {
   display: inline-block;
   text-shadow: 0 1lh 0 currentColor;
-  transition: transform 450ms var(--ease-roll);
+  transition: transform 260ms var(--ease-roll);
 }
-a:hover .roll > span,
-button:hover .roll > span,
-a:focus-visible .roll > span,
-.roll:hover > span {
-  transform: translateY(-1lh);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(a, button):hover .roll > span,
+  .roll:hover > span { transform: translateY(-1lh); }
+  .group:hover .zoom-media > * { transform: scale(1.04); }
 }
 
 /* Grupos de tarjetas: entran en cascada cuando su AnimatedSection se hace visible */
@@ -449,8 +444,7 @@ a:focus-visible .roll > span,
 
 /* Imágenes de tarjeta: zoom lento al pasar el cursor (proyectos y servicios de OperatorX) */
 .zoom-media { overflow: hidden; }
-.zoom-media > * { transition: transform 900ms var(--ease-out); }
-.group:hover .zoom-media > * { transform: scale(1.04); }
+.zoom-media > * { transition: transform 600ms var(--ease-out); }
 
 /* Simuladores de chat: puntos de "escribiendo…" */
 @keyframes typing {
@@ -488,9 +482,10 @@ details[open]::details-content {
   .draw-x { transition: none; }
   .roll > span,
   .zoom-media > * { transition: none; }
-  a:hover .roll > span,
-  button:hover .roll > span,
-  .roll:hover > span,
-  .group:hover .zoom-media > * { transform: none; }
+  html { scroll-behavior: auto; }
+  .intro > *, [data-visible="true"] .stagger > *, .stagger-enter > * {
+    animation-duration: 150ms;
+    animation-delay: 0ms;
+  }
   .typing-dots > span { animation: none; opacity: 0.6; }
 }

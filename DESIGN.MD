@@ -36,7 +36,7 @@ colors:
 typography:
   display-1:
     fontFamily: "Clash Grotesk, sans-serif"
-    fontSize: "clamp(2.75rem, 0.5rem + 6.6vw, 6.5rem)"
+    fontSize: "clamp(min(11.6vw, 2.75rem), 6.9vw, 6.5rem)"
     fontWeight: 600
     lineHeight: 0.95
     textTransform: uppercase
@@ -181,7 +181,7 @@ Fuentes en `app/layout.tsx`:
 
 | Rol | Tamaño / peso | Notas |
 | --- | --- | --- |
-| h1 home | `.display-1`: clamp 44→104px · 600 · mayúsculas | "solución." en `signal` |
+| h1 home | `.display-1`: 6.9vw hasta 104px, mínimo adaptable hasta 44px · 600 · mayúsculas | "solución." en `signal` |
 | h1 internos | 42→76px · 600 · lh 0.95 · mayúsculas | Frase final en `signal` (plataforma, soluciones) o `.accent-dim` (legales) |
 | h2 sección | `.display-2`: clamp 36→60px · 600 · mayúsculas | Frase final en `.accent-dim` |
 | h3 tarjeta | 20–28px · Clash 600 · mayúsculas | |
@@ -196,10 +196,10 @@ Fuentes en `app/layout.tsx`:
 ## 4. Layout y espaciado
 
 - **Contenedor:** `max-w-[1440px]` con gutter `px-5 sm:px-8 lg:px-[60px]` (`components/container.tsx`; tamaños `sm`, `md`, `lg`, `xl` = 1600px).
-- **Secciones:** `py-24 sm:py-32`. Los heroes ocupan `min-h-[100svh]` (home, plataforma) o `90svh` (soluciones). Secciones con `id`: `scroll-margin-top: 100px`.
+- **Secciones:** `py-24 sm:py-32`. Los heroes ocupan `min-h-[100svh]` (home, plataforma) o `90svh` (soluciones). Las anclas usan `scroll-padding-top: 100px` en el documento.
 - **Rejilla editorial:** eyebrow y h2 alineados a la izquierda; párrafo introductorio en la columna derecha (`lg:col-start-8/9`) en una rejilla de 12.
 - **Tarjetas:** `p-6` a `p-10`, `rounded-md` (4px), `bg-card`, sin borde; separación `gap-3`.
-- **Header:** fijo, 72px, transparente sobre el hero y `bg-black/80` con desenfoque al hacer scroll.
+- **Header:** menú compacto por debajo de 900px, fijo, 72px, transparente sobre el hero y `bg-black/80` con desenfoque al hacer scroll.
 - **Responsive:** sin scroll horizontal a 375px; los heroes apilan contenido y los botones pasan a ancho completo.
 
 Radios: 4px en todo (`--radius-sm/md/lg`). Píldora (`rounded-full`) en botones, chips, pestañas, selectores e iconos circulares.
@@ -228,7 +228,7 @@ Base: `rounded-full`, `text-sm font-semibold`, anillo de foco naranja. Tamaños:
 `bg-card`, `rounded-md`, sin borde ni sombra. La prop `instrument` aplica `.instrument`.
 
 ### `.instrument`
-Ya no lleva cruces de registro: es una tarjeta `card` con brillo interior de 1px (`inset`) para el elemento principal de cada vista (simuladores de chat, maquetas de solución, `ProjectTrack`).
+Ya no lleva cruces de registro: es una tarjeta `card` con brillo interior de 1px (`inset`) para el elemento principal de cada vista (simuladores de chat y maquetas de solución).
 
 ### `.glass`
 `rgb(255 255 255 / 0.08)`, `backdrop-filter: blur(30px)`, `--shadow-glass` (sombra difusa en capas), radio 4px. Uso: calculadora de costo manual, planes, gráficos y matriz de `/plataforma`, recuadros de *Cómo cotizamos* en soluciones, contenedor del chat en *Producto propio*.
@@ -247,22 +247,22 @@ Mono 12px en mayúsculas, `ink-mute`, numerado entre corchetes: `[01] SOLUCIONES
 Píldoras mono de 12px con punto de color: `.b-active` / `.b-completed` (naranja), `.b-waiting` (neutro).
 
 ### Espacios de imagen (`PhotoSlot` + `lib/visual-assets.ts`)
-Cada foto del diseño es una entrada de `visualAssets` (`heroHome`, `introFondo`, `servicioSoftware`, `servicioWeb`, `servicioAutomatizacion`, `servicioIntegracion`, `calculadoraFondo`, `planesFondo`, `contactoFondo`, `footerFondo`). Con `src: null` se dibuja el fondo de respaldo; con una ruta, `next/image` con `fill` y `object-cover`. La lista de fotos pendientes está en `docs/clones/operatorx/IMAGENES-PENDIENTES.md`.
+Cada foto del diseño es una entrada de `visualAssets` (`heroHome`, `introFondo`, `servicioSoftware`, `servicioWeb`, `servicioAutomatizacion`, `servicioIntegracion`, `calculadoraFondo`, `planesFondo`, `contactoFondo`, `footerFondo`). Con `src: null` se dibuja el fondo de respaldo; con una ruta, `next/image` con `fill` y `object-cover`. En formato vertical se solicita una imagen de portada de 150svh de ancho para conservar la nitidez del recorte. En contacto se centra el vidrio en pantallas de menos de 1024px. El inventario de las diez imágenes ilustrativas generadas con IA está en `docs/clones/operatorx/IMAGENES-PENDIENTES.md`.
 
 ### Home de soluciones (orden en `app/page.tsx`)
 Los eyebrows se numeran solo con las secciones visibles.
 
-1. **Hero** (`home-hero.tsx`, negro, `heroHome` + `photo-veil`) — contenido abajo: chip `DIAGNÓSTICO GRATIS` y ubicación; h1 `.display-1` a todo el ancho; CTAs `signal` + píldora blanca a la izquierda; párrafo y chips a la derecha. Debajo, `ProjectTrack`: 4 tarjetas `.instrument` con barra naranja que se dibuja, icono redondo y check.
-2. **`[01] SOLUCIONES`** (`#soluciones`) — tarjeta blanca (`tone-light`) sobre la foto `introFondo` con el h2; después, una tarjeta por solución que se **apila al hacer scroll** (`lg:sticky`, `top` escalonado 28px): `.0N /`, nombre en Clash grande, resumen, flecha redonda y foto (`zoom-media`) con el icono como respaldo.
-3. **`[02] ¿QUÉ NECESITAS RESOLVER?`** (`#retos`, blanco) — 6 tarjetas-enlace con icono negro redondo (naranja al hover) y el reto entre comillas.
+1. **Hero** (`home-hero.tsx`, negro, `heroHome` + `photo-veil`) — ubicación y h1 fijo a la izquierda. A la derecha van el párrafo y los dos botones. En móvil se apilan sobre la foto. El hero da paso directo a Soluciones.
+2. **`[01] SOLUCIONES`** (`#soluciones`) — tarjeta blanca (`tone-light`) sobre la foto `introFondo` con el h2; después, una tarjeta por solución que se **apila al hacer scroll** (desde 1024 × 700 px, `top` de 90px escalonado cada 22px): `.0N /`, nombre en Clash grande, resumen, flecha redonda y foto (`zoom-media`) con el icono como respaldo.
+3. **`[02] ¿QUÉ NECESITAS RESOLVER?`** (`#retos`, blanco) — 6 tarjetas-enlace con icono negro redondo (naranja al hover) y el reto entre comillas. En móvil se compactan en filas.
 4. **`[03] COSTO DEL TRABAJO MANUAL`** (`#costo`, negro con `calculadoraFondo` bajo un velo `bg-black/60`) — texto a la izquierda; calculadora en `.glass` a la derecha con resultados en tarjetas negras y cifras Clash. Las cifras las pone el visitante.
-5. **`[04] CÓMO TRABAJAMOS`** (`#como-trabajamos`, blanco) — 4 tarjetas de paso y franja negra *Pago en dos partes*.
+5. **`[04] CÓMO TRABAJAMOS`** (`#como-trabajamos`, blanco) — 4 tarjetas con una barra naranja que se dibuja en secuencia y franja negra *Pago en dos partes*.
 6. **Casos** (`#casos`) — oculta mientras `lib/cases.ts` esté vacío.
-7. **`[05] PRODUCTO PROPIO`** (`#plataforma`, `bg-sheen`) — checklist con divisores, CTA `signal`, `HeroChat` dentro de `.glass`.
+7. **`[05] PRODUCTO PROPIO`** (`#plataforma`, `bg-sheen`) — checklist con divisores, CTA `signal`, `HeroChat` dentro de `.glass` con el mensaje del cliente visible desde el inicio.
 8. **Equipo** — oculta mientras `lib/team.ts` esté vacío.
 9. **`[06] PREGUNTAS`** (`#faq`, negro) — rejilla 5/7: título fijo a la izquierda, lista de preguntas con divisores y `+` redondo que gira.
 10. **`[07] HABLEMOS`** (`#contacto`) — tarjeta blanca sobre `contactoFondo` con WhatsApp (botón `signal` a todo el ancho) y `LeadForm` plegado (campos `bg-card` sin borde, envío en píldora negra).
-11. **Footer** (negro, `footerFondo`) — logo, párrafo grande y contacto; enlaces de soluciones grandes en Clash mayúsculas con `.roll`; redes en botones redondos; enlaces legales y la palabra "Nexobite" gigante (`aria-hidden`, blanco al 6 %).
+11. **Footer** (negro, `footerFondo` al 35 % de opacidad) — logo, párrafo grande y contacto; enlaces de soluciones grandes en Clash mayúsculas con `.roll`; redes en botones redondos; enlaces legales y la palabra "Nexobite" gigante (`aria-hidden`, blanco al 6 %).
 
 ### Plataforma NexoBite (`app/plataforma`)
 Simplificada el 2026-12-11: cinco bloques que alternan negro y blanco, con una idea cada uno.
@@ -279,7 +279,7 @@ Se quitaron la línea de tiempo de una venta (`platform-problem.tsx`), el diagra
 Start `$1.190.000` + `$140.000`/mes; Sales `$1.890.000` + `$220.000`/mes; Scale `$3.490.000` + `$290.000`/mes. Sin precios tachados, descuentos ni escasez ficticia.
 
 ### Widget de chat (`chatbot-widget.tsx`)
-Botón flotante circular de 56px (`signal`). Sin cambios con la v8.
+Botón flotante circular de 56px (`signal`). En móvil se oculta cuando coincide con un enlace, control o formulario. Si el chat está abierto conserva sus controles.
 
 ### Páginas de solución (`app/soluciones/[slug]`)
 Plantilla `components/service-page.tsx` + contenido en `lib/services.ts` (cambia solo `lib/services.ts` para editar una solución). Simplificada el 2026-12-11; alterna negro y blanco:
@@ -301,12 +301,12 @@ Presentaciones a pantalla completa, `noindex`, con **estilo propio** que no sigu
 - Estructura: `deck.html`, `guaca-deck.css` (bajo `.gdeck`, keyframes `gd-*`) y `guaca-deck.tsx`. El widget de chat no se carga aquí.
 
 ### Movimiento
-- **Entrada del hero** (`.intro`): los hijos suben 24px con opacidad (`rise-lg`, 900ms, `--ease-out`, 120ms entre uno y otro). El h1 no se anima porque es el elemento LCP.
-- **Letras que ruedan** (`.roll`): al pasar el cursor por enlaces del header y del footer, el texto sube y entra su copia (`text-shadow`, 400ms, `--ease-roll`).
+- **Entrada del hero** (`.intro`): los hijos suben 16px con opacidad (`rise-lg`, 500ms, `--ease-out`, 120ms entre uno y otro). El h1 no se anima porque es el elemento LCP.
+- **Letras que ruedan** (`.roll`): al pasar el cursor por enlaces del header y del footer, el texto sube y entra su copia (`text-shadow`, 260ms, `--ease-roll`).
 - **Tarjetas apiladas** de soluciones: `position: sticky` con `top` escalonado; sin JavaScript.
-- **Zoom de imagen** (`.zoom-media`): la foto escala a 1.04 al pasar el cursor por su tarjeta (900ms).
-- `AnimatedSection` (fade + 24px, 500ms), `.stagger` (cascada de 70ms), `.stagger-enter` (cambio de pestaña), `.draw-x` (barras y flechas), simuladores de chat con `.typing-dots`, FAQ con altura + opacidad y el `+` que gira 45°.
-- Con `prefers-reduced-motion` las entradas pasan a solo opacidad o se muestran de inmediato, y `.roll` y `.zoom-media` se desactivan.
+- **Zoom de imagen** (`.zoom-media`): la foto escala a 1.04 al pasar el cursor por su tarjeta (600ms).
+- `AnimatedSection` (fade + 12px, 500ms), `.stagger` (cascada de 70ms), `.stagger-enter` (cambio de pestaña), `.draw-x` (barras y flechas), simuladores de chat con `.typing-dots`, FAQ con altura + opacidad y el `+` que gira 45°.
+- Con `prefers-reduced-motion` las entradas pasan a solo opacidad o se muestran de inmediato, y se desactivan el desplazamiento suave, el escalado al pulsar, `.roll` y `.zoom-media`. Los dos últimos requieren un puntero preciso con hover.
 - Rechazado a propósito: los contadores animados de la referencia (no hay cifras reales que mostrar).
 
 ---
@@ -333,9 +333,10 @@ Presentaciones a pantalla completa, `noindex`, con **estilo propio** que no sigu
 | 2026-12-11 | v7.0 "Operaciones": negro cálido, naranja del logo, arena, Geist / Geist Mono, radios 6/10/16, cruces de registro. |
 | 2026-12-11 | Páginas de solución simplificadas: *Cómo trabajamos* y *Cómo cotizamos* se unen en una sola sección; *Lo que incluye* pasa a lista en dos columnas; sin la etiqueta "CUELLO"; numeración `[01]`–`[06]`. |
 | 2026-12-11 | `/plataforma` simplificada: 5 bloques (beneficios con antes/después, demo, pasos, planes, dudas); se eliminan `platform-problem`, `platform-flow` y `plan-charts`; `FaqSection` acepta `tone="light"`. |
+| 2026-12-11 | Ajuste de portada, método único, tarjetas adaptables, navegación móvil, chat y movimiento reducido. |
 | 2026-12-11 | **v8.0 "Estudio"** (clon visual de operatorx.framer.website, rama `feat/clon-visual-operatorx`): secciones negro/blanco con `.tone-light`; Clash Grotesk + Inter + Geist Mono; radio único de 4px; botones píldora; tarjetas sin borde; `.glass`; titulares en dos tonos (`.accent-dim`); `.instrument` sin cruces; header de 72px con números y `.roll`; tarjetas apiladas en soluciones; footer con palabra gigante; espacios de foto (`PhotoSlot`). Se eliminan las reglas "solo modo oscuro" y "sin píldoras". Contenido, enlaces, eventos de analítica y SEO verificados idénticos contra `docs/clones/operatorx/contenido-antes/`. |
 
-**Pendiente:** las fotos de `lib/visual-assets.ts` (lista en `docs/clones/operatorx/IMAGENES-PENDIENTES.md`). Las imágenes OG (`app/_og`) siguen con la paleta y tipografía anteriores (Satori necesita TTF; Clash Grotesk se descargó solo en woff2). El panel abierto del chat sigue con los colores del canal webchat del SaaS.
+**Pendiente:** las imágenes OG (`app/_og`) siguen con la paleta y tipografía anteriores (Satori necesita TTF; Clash Grotesk se descargó solo en woff2). El panel abierto del chat sigue con los colores del canal webchat del SaaS.
 
 ---
 

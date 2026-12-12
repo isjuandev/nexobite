@@ -29,13 +29,14 @@ export function AnimatedSection({
     const currentRef = ref.current;
     if (!currentRef) return;
 
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           if (delay > 0) {
-            const timer = setTimeout(() => setIsVisible(true), delay);
+            timer = setTimeout(() => setIsVisible(true), delay);
             observer.unobserve(entry.target);
-            return () => clearTimeout(timer);
+            return;
           }
           setIsVisible(true);
           observer.unobserve(entry.target);
@@ -47,7 +48,7 @@ export function AnimatedSection({
     observer.observe(currentRef);
 
     return () => {
-      observer.unobserve(currentRef);
+      clearTimeout(timer);
       observer.disconnect();
     };
   }, [delay]);
@@ -56,8 +57,8 @@ export function AnimatedSection({
     <div
       ref={ref}
       data-visible={isVisible}
-      className={`transition-all duration-500 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${
-        isVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+      className={`transition-[opacity,translate] duration-500 ease-[var(--ease-out)] motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${
+        isVisible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
       } ${className}`}
     >
       {children}

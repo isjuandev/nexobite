@@ -93,7 +93,7 @@ Clash Grotesk es de Fontshare (licencia libre de uso comercial) y vive en `publi
 
 ## Componentes y signos de identidad
 
-1. **Hero fotográfico** a pantalla completa con el titular abajo, a todo el ancho.
+1. **Hero fotográfico** a pantalla completa con el titular abajo a la izquierda y las acciones a la derecha. En móvil van en una sola columna.
 2. **Tarjeta blanca sobre foto** (intro de soluciones y contacto).
 3. **Tarjetas apiladas** de soluciones que se superponen al hacer scroll, con número `.0N /`, nombre grande y foto.
 4. **Vidrio** (`.glass`): paneles translúcidos con desenfoque sobre fondos oscuros (calculadora, planes).

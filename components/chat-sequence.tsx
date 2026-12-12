@@ -85,7 +85,7 @@ export function RevealSlot({
       )}
       <div
         className={cn(
-          "transition-[opacity,transform] duration-300 ease-[var(--ease-out)] motion-reduce:transition-none",
+          "transition-[opacity,translate] duration-300 ease-[var(--ease-out)] motion-reduce:transition-none motion-reduce:translate-y-0",
           visible ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
         )}
       >

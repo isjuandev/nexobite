@@ -17,7 +17,7 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-black pt-20 sm:pt-28">
-      <PhotoSlot asset="footerFondo" fallbackClassName="bg-sheen" />
+      <PhotoSlot asset="footerFondo" className="opacity-35" fallbackClassName="bg-sheen" />
       <Container className="relative">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="flex flex-col gap-6 lg:col-span-5">
@@ -118,7 +118,7 @@ export function Footer() {
             )}
           </div>
 
-          <nav aria-label="Soluciones" className="flex flex-col gap-1 lg:col-span-4">
+          <nav aria-label="Soluciones" className="flex flex-col gap-4 sm:gap-1 lg:col-span-4">
             <span className="mb-3 font-mono text-label tracking-[0.05em] text-ink-mute">SOLUCIONES</span>
             {services.map((service) => (
               <Link
@@ -146,7 +146,7 @@ export function Footer() {
           <p className="font-mono text-label text-ink-mute">
             © {new Date().getFullYear()} NexoBite · Software, web, automatización e integraciones
           </p>
-          <div className="flex flex-wrap gap-x-4 gap-y-2 font-mono text-label">
+          <div className="flex flex-wrap gap-x-4 gap-y-5 sm:gap-y-2 font-mono text-label">
             <Link
               href="/#soluciones"
               className="text-ink-mute transition-colors hover:text-ink"
