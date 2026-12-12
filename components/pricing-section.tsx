@@ -52,6 +52,7 @@ export function PricingSection({ eyebrow = "[04] PLANES" }: { eyebrow?: string }
   return (
     <section id="precios" className="relative overflow-hidden bg-black py-24 sm:py-32">
       <PhotoSlot asset="planesFondo" fallbackClassName="bg-sheen" />
+      <div className="absolute inset-0 bg-black/70" aria-hidden="true" />
       <div className="relative">
         <Container size="lg">
           <AnimatedSection>

@@ -255,7 +255,7 @@ Los eyebrows se numeran solo con las secciones visibles.
 1. **Hero** (`home-hero.tsx`, negro, `heroHome` + `photo-veil`) — contenido abajo: chip `DIAGNÓSTICO GRATIS` y ubicación; h1 `.display-1` a todo el ancho; CTAs `signal` + píldora blanca a la izquierda; párrafo y chips a la derecha. Debajo, `ProjectTrack`: 4 tarjetas `.instrument` con barra naranja que se dibuja, icono redondo y check.
 2. **`[01] SOLUCIONES`** (`#soluciones`) — tarjeta blanca (`tone-light`) sobre la foto `introFondo` con el h2; después, una tarjeta por solución que se **apila al hacer scroll** (`lg:sticky`, `top` escalonado 28px): `.0N /`, nombre en Clash grande, resumen, flecha redonda y foto (`zoom-media`) con el icono como respaldo.
 3. **`[02] ¿QUÉ NECESITAS RESOLVER?`** (`#retos`, blanco) — 6 tarjetas-enlace con icono negro redondo (naranja al hover) y el reto entre comillas.
-4. **`[03] COSTO DEL TRABAJO MANUAL`** (`#costo`, negro con `calculadoraFondo`) — texto a la izquierda; calculadora en `.glass` a la derecha con resultados en tarjetas negras y cifras Clash. Las cifras las pone el visitante.
+4. **`[03] COSTO DEL TRABAJO MANUAL`** (`#costo`, negro con `calculadoraFondo` bajo un velo `bg-black/60`) — texto a la izquierda; calculadora en `.glass` a la derecha con resultados en tarjetas negras y cifras Clash. Las cifras las pone el visitante.
 5. **`[04] CÓMO TRABAJAMOS`** (`#como-trabajamos`, blanco) — 4 tarjetas de paso y franja negra *Pago en dos partes*.
 6. **Casos** (`#casos`) — oculta mientras `lib/cases.ts` esté vacío.
 7. **`[05] PRODUCTO PROPIO`** (`#plataforma`, `bg-sheen`) — checklist con divisores, CTA `signal`, `HeroChat` dentro de `.glass`.
@@ -270,7 +270,7 @@ Simplificada el 2026-12-11: cinco bloques que alternan negro y blanco, con una i
 2. **`[01] QUÉ HACE POR TI`** (`platform-benefits.tsx`, `#como-funciona`, blanco) — 3 tarjetas: *Contesta al instante*, *Detecta quién quiere comprar*, *Ordena todo en una pantalla*. Cada una con icono negro redondo, una frase y el contraste *Antes* (`bg-paper`) / *Con NexoBite* (`bg-ink`). Debajo, franja con los canales (WhatsApp, web, Instagram).
 3. **`[02] MÍRALO EN ACCIÓN`** (`product-demo.tsx`, `#demo`, negro, carga diferida) — pestañas en píldora y simulador con el registro final en *Tu pantalla de control*.
 4. **`[03] CÓMO EMPEZAMOS`** (`platform-steps.tsx`, blanco) — 3 pasos y el plazo (5 a 25 días hábiles).
-5. **`[04] PLANES`** (`pricing-section.tsx`, `#precios`, negro con `planesFondo`/`bg-sheen`, carga diferida) — 3 planes en `.glass` (nombre corto, precio único en Clash 44px, mensualidad, plazo, lo que incluye y CTA; el recomendado con anillo `signal`). Debajo, *Dos formas de conectar tu WhatsApp* (oficial y económica, informativo, no cambia el precio) y la comparación punto por punto plegada.
+5. **`[04] PLANES`** (`pricing-section.tsx`, `#precios`, negro con `planesFondo` bajo un velo `bg-black/70` (`bg-sheen` sin foto), carga diferida) — 3 planes en `.glass` (nombre corto, precio único en Clash 44px, mensualidad, plazo, lo que incluye y CTA; el recomendado con anillo `signal`). Debajo, *Dos formas de conectar tu WhatsApp* (oficial y económica, informativo, no cambia el precio) y la comparación punto por punto plegada.
 6. **`[05] TUS DUDAS`** (`FaqSection tone="light"`) y **`[06] HABLEMOS`** (`CtaSection`).
 
 Se quitaron la línea de tiempo de una venta (`platform-problem.tsx`), el diagrama de flujo (`platform-flow.tsx`) y los gráficos de planes (`plan-charts.tsx`): repetían lo que ya dicen los beneficios y los precios.
