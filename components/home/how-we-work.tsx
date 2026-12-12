@@ -1,33 +1,45 @@
-import { FaArrowRight, FaArrowDown } from "react-icons/fa";
 import { Container } from "@/components/container";
 import { AnimatedSection } from "@/components/animated-section";
+import { HowWeWorkSteps, type WorkStep } from "@/components/home/how-we-work-steps";
 
-const steps = [
+const steps: WorkStep[] = [
   {
     title: "Diagnóstico",
     description: "Nos muestras una tarea que te quita tiempo y revisamos cómo simplificarla.",
+    result: "Gratis y sin compromiso",
   },
   {
     title: "Propuesta por escrito",
     description: "Definimos qué incluye la primera entrega y qué puede esperar.",
+    result: "Funciones, plazo y precio",
   },
   {
     title: "Construcción",
     description: "Construimos la solución y la revisas con nosotros antes de activarla.",
+    result: "Revisión antes de activar",
   },
   {
     title: "Acompañamiento",
     description: "Capacitamos a tu equipo y damos soporte y mejoras después de entregar.",
+    result: "Capacitación y soporte",
   },
 ];
 
-/** Método de trabajo (sección blanca, tarjetas grises de OperatorX unidas por flechas). */
+const payment = [
+  { label: "Anticipo", description: "al empezar el proyecto." },
+  { label: "Saldo", description: "cuando recibes todo funcionando y lo has revisado." },
+];
+
+/**
+ * Método de trabajo (sección blanca): línea de tiempo con nodos numerados (ver `HowWeWorkSteps`)
+ * y franja negra de pago.
+ */
 export function HowWeWork({ eyebrow }: { eyebrow: string }) {
   return (
     <section id="como-trabajamos" className="tone-light py-24 sm:py-32">
       <Container size="lg">
         <AnimatedSection>
-          <div className="mb-14 grid gap-6 lg:grid-cols-12">
+          <div className="mb-14 grid gap-6 lg:mb-16 lg:grid-cols-12">
             <div className="lg:col-span-3">
               <span className="eyebrow">{eyebrow}</span>
             </div>
@@ -44,43 +56,27 @@ export function HowWeWork({ eyebrow }: { eyebrow: string }) {
         </AnimatedSection>
 
         <AnimatedSection delay={150}>
-          <ol className="stagger flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-0">
-            {steps.flatMap((step, index) => {
-              const item = (
-                <li key={step.title} className="relative flex min-w-0 flex-col overflow-hidden rounded-md bg-card p-6 sm:min-h-[260px] sm:p-8 lg:flex-1 lg:p-4 xl:p-6">
-                  <span
-                    aria-hidden="true"
-                    className="draw-x absolute inset-x-0 top-0 h-0.5 bg-signal"
-                    style={{ transitionDelay: `${index * 180}ms` }}
-                  />
-                  <span className="mb-auto block pb-5 sm:pb-10 font-mono text-label tracking-[0.05em] text-ink-mute">PASO 0{index + 1}</span>
-                  <h3 className="mb-3 font-display text-xl font-semibold lg:text-[clamp(1rem,1.48vw,1.375rem)] uppercase leading-none tracking-[0.01em] text-ink">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm text-ink-soft">{step.description}</p>
-                </li>
-              );
-              if (index === steps.length - 1) return [item];
-              return [
-                item,
-                <li
-                  key={`${step.title}-flecha`}
-                  className="flex items-center justify-center text-ink-mute lg:w-10 lg:px-1"
-                  aria-hidden="true"
-                >
-                  <FaArrowDown className="h-3.5 w-3.5 lg:hidden" />
-                  <div className="hidden w-full items-center lg:flex">
-                    <span className="draw-x h-px flex-1 bg-ink-mute" />
-                    <FaArrowRight className="h-3 w-3 shrink-0" />
-                  </div>
-                </li>,
-              ];
-            })}
-          </ol>
-          <p className="mt-3 rounded-md bg-ink px-6 py-5 text-sm text-paper/70">
-            <span className="font-semibold text-paper">Pago en dos partes:</span> un anticipo al empezar y el saldo
-            cuando recibes todo funcionando y lo has revisado.
-          </p>
+          <HowWeWorkSteps steps={steps} />
+
+          <div className="mt-3 grid overflow-hidden rounded-md bg-ink text-paper md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1fr)]">
+            <div className="px-6 py-6 sm:px-7">
+              <span className="mb-2 block font-mono text-label uppercase tracking-[0.05em] text-paper/50">Pago</span>
+              <p className="font-display text-lg font-semibold uppercase leading-tight tracking-[0.01em]">
+                En dos partes
+              </p>
+            </div>
+            {payment.map((part, index) => (
+              <div
+                key={part.label}
+                className="flex items-start gap-4 border-t border-paper/15 px-6 py-6 sm:px-7 md:border-t-0 md:border-l"
+              >
+                <span className="tnum font-mono text-label text-paper/50">0{index + 1}</span>
+                <p className="text-sm text-paper/70">
+                  <span className="font-semibold text-paper">{part.label}</span> {part.description}
+                </p>
+              </div>
+            ))}
+          </div>
         </AnimatedSection>
       </Container>
     </section>
