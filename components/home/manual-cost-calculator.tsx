@@ -145,19 +145,19 @@ export function ManualCostCalculator({ eyebrow }: { eyebrow: string }) {
                 />
               </div>
 
-              <dl className="mt-10 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-md bg-black/50 p-5">
+              <dl className="mt-10 grid gap-3">
+                <div className="@container min-w-0 rounded-md bg-black/50 p-5">
                   <dt className="font-mono text-micro uppercase tracking-[0.05em] text-ink-mute">Horas al año</dt>
-                  <dd className="mt-2 font-display text-3xl font-semibold tracking-[0.01em] text-ink tnum sm:text-4xl 2xl:text-5xl" aria-live="polite">
+                  <dd className="mt-2 font-display text-[min(10cqi,3rem)] font-semibold leading-tight tracking-[0.01em] text-ink tnum" aria-live="polite">
                     {hoursYear.toLocaleString("es-CO")}
                   </dd>
                   <dd className="mt-1 font-mono text-micro text-ink-mute tnum">
                     ≈ {workDays.toLocaleString("es-CO")} jornadas de 8 h
                   </dd>
                 </div>
-                <div className="rounded-md bg-black/50 p-5">
+                <div className="@container min-w-0 rounded-md bg-black/50 p-5">
                   <dt className="font-mono text-micro uppercase tracking-[0.05em] text-ink-mute">Costo al año (COP)</dt>
-                  <dd className="mt-2 font-display text-3xl font-semibold tracking-[0.01em] text-signal tnum sm:text-4xl 2xl:text-5xl" aria-live="polite">
+                  <dd className="mt-2 font-display text-[min(10cqi,3rem)] font-semibold leading-tight tracking-[0.01em] text-signal tnum" aria-live="polite">
                     {formatCOP(costYear)}
                   </dd>
                   <dd className="mt-1 font-mono text-micro text-ink-mute">en tiempo de tu equipo</dd>
