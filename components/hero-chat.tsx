@@ -9,8 +9,9 @@ import { cn } from "@/lib/utils";
  * `instrument` solo cuando es el elemento principal de la vista (hero de /plataforma).
  */
 export function HeroChat({ instrument = true }: { instrument?: boolean }) {
-  // 3 mensajes + el pie de resultados
-  const { ref, shown } = useRevealSequence(4, 1000);
+  // El mensaje del cliente ya está visible. Entran dos respuestas y el pie.
+  const { ref, shown: replies } = useRevealSequence(3, 1000);
+  const shown = replies + 1;
   const isVisible = (i: number) => shown > i;
 
   return (
@@ -32,7 +33,7 @@ export function HeroChat({ instrument = true }: { instrument?: boolean }) {
       </div>
 
       <div className="flex min-h-[300px] flex-col justify-center space-y-3.5 p-4 text-xs">
-        <RevealSlot visible={isVisible(0)} align="start">
+        <RevealSlot visible align="start">
           <div className="flex flex-col items-start gap-1">
             <span className="pl-1 font-mono text-micro text-ink-mute">10:42 PM · Cliente nuevo</span>
             <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white/[0.06] px-3.5 py-3 leading-relaxed text-ink">
@@ -79,7 +80,7 @@ export function HeroChat({ instrument = true }: { instrument?: boolean }) {
           <span>TODO CONECTADO</span>
           <span className="text-signal">HECHO AUTOMÁTICAMENTE</span>
         </div>
-        <div className="grid grid-cols-2 gap-2 pt-1">
+        <div className="grid gap-2 pt-1 min-[440px]:grid-cols-2">
           {["Cliente guardado", "Cita en tu agenda"].map((label) => (
             <div
               key={label}
@@ -91,7 +92,7 @@ export function HeroChat({ instrument = true }: { instrument?: boolean }) {
                   isVisible(3) ? "text-signal opacity-100" : "text-ink-mute opacity-30"
                 )}
               />
-              <span className="truncate">{label}</span>
+              <span className="text-pretty">{label}</span>
             </div>
           ))}
         </div>

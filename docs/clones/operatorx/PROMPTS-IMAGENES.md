@@ -43,7 +43,7 @@ Estos tamaños reemplazan las medidas aproximadas que tenía la lista: son los m
 Cada bloque JSON es el cuerpo de la petición. Con `curl`:
 
 ```bash
-curl https://api.openai.com/v1/images/generations -H "Content-Type: application/json" -H "Authorization: Bearer $OPENAI_API_KEY" -d @peticion.json | jq -r '.data[0].b64_json' | base64 --decode > public/images/hero-home.webp
+curl https://api.openai.com/v1/images/generations -H "Content-Type: application/json" -H "Authorization: Bearer $OPENAI_API_KEY" -d @peticion.json | jq -r '.data[0].b64_json' | base64 --decode > public/images/estudio/hero-home.webp
 ```
 
 Guarda el JSON en `peticion.json`, cambia el nombre del archivo de salida y repite con cada imagen. La API devuelve la imagen en base64 (`data[0].b64_json`). Si quieres varias opciones para elegir, sube `n` (de 1 a 10).

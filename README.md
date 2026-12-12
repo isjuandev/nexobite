@@ -12,7 +12,7 @@ La copy está escrita en lenguaje sin tecnicismos, pensada para dueños de negoc
 
 ## Características
 
-- **Home de soluciones** (`/`): Hero (método de trabajo), Soluciones, ¿Qué necesitas resolver?, Cómo trabajamos, Casos (ocultos hasta tener casos reales con permiso), Producto propio, Equipo (oculto hasta tener fotos reales), FAQ y contacto.
+- **Home de soluciones** (`/`): Hero fotográfico, Soluciones, ¿Qué necesitas resolver?, Calculadora del trabajo manual, Cómo trabajamos, Casos (ocultos hasta tener casos reales con permiso), Producto propio, Equipo (oculto hasta tener fotos reales), FAQ y contacto.
 - **Plataforma NexoBite** (`/plataforma`): Hero (simulador de WhatsApp), El problema, Cómo funciona, Demo, Planes, FAQ y CTA.
 - **4 páginas de solución** optimizadas para SEO, generadas desde una plantilla (`/soluciones/[slug]`): `software-a-medida`, `paginas-web-para-empresas`, `automatizacion-e-ia` e `integracion-de-herramientas`. Cada una tiene Hero con maqueta, problema, qué incluye, proceso, cotización, FAQ, CTA y JSON-LD. Las URL antiguas `/servicios/*` redirigen con 301.
 - **Planes Start / Sales / Scale**, con implementación y mensualidad en COP y selector de conexión de WhatsApp (económica u oficial de Meta):

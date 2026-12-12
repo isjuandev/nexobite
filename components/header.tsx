@@ -77,7 +77,7 @@ export function Header() {
         const headerHeight = headerEl ? headerEl.offsetHeight : 72;
         const targetY =
           el.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
-        window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
+        window.scrollTo({ top: Math.max(0, targetY) });
       }
     },
     [isOnBase]
@@ -177,9 +177,9 @@ export function Header() {
           </Link>
 
           {/* Navegación Desktop: enlaces con número en superíndice y texto que rueda al pasar el cursor */}
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-5 min-[900px]:flex xl:gap-8">
             <nav
-              className="flex items-center gap-5 lg:gap-7"
+              className="flex items-center gap-4 xl:gap-7"
               aria-label="Navegación principal"
             >
               {navItems.map((item, index) => {
@@ -191,7 +191,7 @@ export function Header() {
                     href={hrefFor(item)}
                     onClick={(e) => handleNavClick(e, item)}
                     aria-current={isActive ? (item.id ? "location" : "page") : undefined}
-                    className={`relative inline-flex items-start gap-1 whitespace-nowrap text-sm lg:text-[15px] font-medium transition-colors ${
+                    className={`relative inline-flex items-start gap-1 whitespace-nowrap text-sm xl:text-[15px] font-medium transition-colors ${
                       isActive ? "text-white" : "text-white/80 hover:text-white"
                     }`}
                   >
@@ -215,7 +215,7 @@ export function Header() {
             <div className="flex items-center gap-5">
               <a
                 href={siteConfig.appLoginUrl}
-                className="hidden whitespace-nowrap text-sm lg:text-[15px] font-medium text-white/80 transition-colors hover:text-white lg:inline-flex"
+                className="hidden whitespace-nowrap text-sm xl:text-[15px] font-medium text-white/80 transition-colors hover:text-white lg:inline-flex"
                 data-analytics-event="login_click"
               >
                 <span className="roll">
@@ -242,7 +242,7 @@ export function Header() {
           </div>
 
           {/* Botón Menú Móvil */}
-          <div className="md:hidden">
+          <div className="min-[900px]:hidden">
             <button
               type="button"
               className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10"
@@ -264,7 +264,7 @@ export function Header() {
         {isMenuOpen && (
           <div
             id="mobile-nav-menu"
-            className="border-t border-white/10 md:hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2 motion-safe:duration-200"
+            className="border-t border-white/10 min-[900px]:hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2 motion-safe:duration-200"
           >
             <nav
               className="flex flex-col gap-1 px-5 pb-6 pt-4 sm:px-8"
