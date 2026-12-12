@@ -206,7 +206,7 @@ Campos: nombre, empresa, correo, WhatsApp, **solución de interés** (las 4 lín
 | --- | --- | --- |
 | **Retos de negocio** | Atraer a quien tiene el problema pero aún no busca proveedor | "5 señales de que tu empresa ya necesita un sistema propio", "Cuánto tiempo pierde tu equipo copiando datos" |
 | **Cómo lo hicimos** | Probar capacidad con proyectos reales | Casos, antes y después, decisiones técnicas explicadas en simple |
-| **Guías prácticas** | Generar confianza y búsquedas orgánicas | "Cómo preparar un brief para tu página web", "WhatsApp oficial o económico: qué elegir" |
+| **Guías prácticas** | Generar confianza y búsquedas orgánicas | "Cómo preparar un brief para tu página web", "Cómo verificar tu negocio para usar WhatsApp oficial" |
 | **Detrás de cámaras** | Humanizar la marca y mostrar al equipo | Un día en el equipo, cómo hacemos un diagnóstico, aprendizajes de un proyecto |
 
 ### Embudo

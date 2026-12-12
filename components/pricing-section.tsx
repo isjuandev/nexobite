@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Container } from "@/components/container";
 import { AnimatedSection } from "@/components/animated-section";
 import { Button } from "@/components/ui/button";
-import { FaCheck, FaArrowRight, FaTimes, FaChevronDown } from "react-icons/fa";
+import { FaCheck, FaArrowRight, FaInfoCircle, FaChevronDown } from "react-icons/fa";
 
 import { plans, featureComparison } from "@/lib/plans";
 import { siteConfig } from "@/lib/site-config";
@@ -18,32 +18,15 @@ const shortName = (name: string) => {
 };
 
 /**
- * Las dos formas de conectar WhatsApp. Sirven con cualquier plan y el precio del plan no cambia;
- * lo que cambia es la seguridad del número y lo que cobra WhatsApp.
+ * Conexión de WhatsApp: siempre por la plataforma oficial de Meta, con cualquier plan.
+ * `ok: false` marca lo que el cliente debe tener en cuenta (cargos y verificación).
  */
-const connections = [
-  {
-    label: "Conexión oficial de WhatsApp",
-    tag: "Recomendada si vendes por WhatsApp",
-    summary: "Conecta tu número a través de Meta para atender a tus clientes.",
-    points: [
-      { ok: true, text: "Conexión mediante la plataforma oficial de Meta" },
-      { ok: true, text: "Botones, listas y mensajes oficiales de WhatsApp" },
-      { ok: false, text: "Los cargos de Meta se pagan aparte en tu cuenta" },
-      { ok: false, text: "Hay que verificar tu negocio ante WhatsApp" },
-    ],
-  },
-  {
-    label: "Conexión económica",
-    tag: "Bajo costo",
-    summary: "Conectas tu número escaneando un código, sin trámites con WhatsApp.",
-    points: [
-      { ok: true, text: "Sin cobros extra de WhatsApp por mensajes" },
-      { ok: true, text: "Listo rápido, sin verificar tu empresa" },
-      { ok: false, text: "No es la vía oficial: WhatsApp podría limitar o bloquear tu número" },
-      { ok: false, text: "Sin botones ni mensajes preaprobados de WhatsApp" },
-    ],
-  },
+const connectionPoints = [
+  { ok: true, text: "Conexión por la plataforma oficial de Meta" },
+  { ok: true, text: "Cumple las políticas de WhatsApp Business" },
+  { ok: true, text: "Botones, listas y mensajes aprobados por WhatsApp" },
+  { ok: false, text: "Los cargos de Meta por los mensajes se pagan aparte en tu cuenta" },
+  { ok: false, text: "Hay que verificar tu negocio ante Meta; te acompañamos en el trámite" },
 ];
 
 export function PricingSection({ eyebrow = "[04] PLANES" }: { eyebrow?: string }) {
@@ -62,7 +45,7 @@ export function PricingSection({ eyebrow = "[04] PLANES" }: { eyebrow?: string }
                 Planes y precios <span className="accent-dim">en pesos colombianos</span>
               </h2>
               <p className="max-w-md text-pretty text-base text-ink-soft lg:col-span-4 lg:col-start-9">
-                Pagas la implementación una sola vez y el mantenimiento cada mes. Si eliges la conexión oficial, los cargos de Meta se pagan aparte.
+                Pagas la implementación una sola vez y el mantenimiento cada mes. Los cargos de Meta por los mensajes de WhatsApp se pagan aparte.
               </p>
             </div>
           </AnimatedSection>
@@ -135,43 +118,33 @@ export function PricingSection({ eyebrow = "[04] PLANES" }: { eyebrow?: string }
             </div>
           </AnimatedSection>
 
-          {/* Tipo de conexión: informativo, aplica a cualquier plan */}
+          {/* Conexión oficial: informativa, aplica a cualquier plan */}
           <AnimatedSection delay={100}>
-            <div className="mt-16">
-              <div className="mb-8 grid gap-4 lg:grid-cols-12 lg:items-end">
-                <h3 className="text-3xl leading-none text-ink sm:text-4xl lg:col-span-7">
-                  Dos formas de conectar tu WhatsApp
-                </h3>
-                <p className="max-w-md text-sm text-ink-soft lg:col-span-4 lg:col-start-9">
-                  Funcionan con cualquier plan y el precio del plan no cambia. Te ayudamos a elegir la que te conviene.
+            <div className="glass mt-16 grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:gap-6">
+              <div className="lg:col-span-5">
+                <span className="mb-4 inline-block rounded-full bg-white/10 px-3 py-1 font-mono text-micro font-semibold uppercase text-ink">
+                  Con cualquier plan
+                </span>
+                <h3 className="mb-3 text-3xl leading-none text-ink sm:text-4xl">Conexión oficial de WhatsApp</h3>
+                <p className="max-w-md text-sm text-ink-soft">
+                  Conectamos tu número a través de Meta, la empresa dueña de WhatsApp, para que atiendas a tus clientes por la vía aprobada.
                 </p>
               </div>
-              <div className="grid gap-3 md:grid-cols-2">
-                {connections.map((c) => (
-                  <div key={c.label} className="glass p-6 sm:p-8">
-                    <span className="mb-4 inline-block rounded-full bg-white/10 px-3 py-1 font-mono text-micro font-semibold uppercase text-ink">
-                      {c.tag}
+              <ul className="space-y-3 lg:col-span-6 lg:col-start-7 lg:self-center">
+                {connectionPoints.map((pt) => (
+                  <li key={pt.text} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                    {pt.ok ? (
+                      <FaCheck className="mt-1 h-3 w-3 shrink-0 text-signal" aria-hidden="true" />
+                    ) : (
+                      <FaInfoCircle className="mt-1 h-3 w-3 shrink-0 text-ink-mute" aria-hidden="true" />
+                    )}
+                    <span>
+                      <span className="sr-only">{pt.ok ? "Incluye: " : "A tener en cuenta: "}</span>
+                      {pt.text}
                     </span>
-                    <h4 className="mb-2 text-xl leading-tight text-ink">{c.label}</h4>
-                    <p className="mb-5 text-sm text-ink-soft">{c.summary}</p>
-                    <ul className="space-y-2.5">
-                      {c.points.map((pt) => (
-                        <li key={pt.text} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                          {pt.ok ? (
-                            <FaCheck className="mt-1 h-3 w-3 shrink-0 text-signal" aria-hidden="true" />
-                          ) : (
-                            <FaTimes className="mt-1 h-3 w-3 shrink-0 text-ink-mute" aria-hidden="true" />
-                          )}
-                          <span>
-                            <span className="sr-only">{pt.ok ? "Ventaja: " : "A tener en cuenta: "}</span>
-                            {pt.text}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </AnimatedSection>
 

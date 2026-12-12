@@ -15,7 +15,7 @@ La copy está escrita en lenguaje sin tecnicismos, pensada para dueños de negoc
 - **Home de soluciones** (`/`): Hero fotográfico, Soluciones, ¿Qué necesitas resolver?, Calculadora del trabajo manual, Cómo trabajamos, Casos (ocultos hasta tener casos reales con permiso), Producto propio, Equipo (oculto hasta tener fotos reales), FAQ y contacto.
 - **Plataforma NexoBite** (`/plataforma`): Hero (simulador de WhatsApp), El problema, Cómo funciona, Demo, Planes, FAQ y CTA.
 - **4 páginas de solución** optimizadas para SEO, generadas desde una plantilla (`/soluciones/[slug]`): `software-a-medida`, `paginas-web-para-empresas`, `automatizacion-e-ia` e `integracion-de-herramientas`. Cada una tiene Hero fotográfico, problema, qué incluye, proceso, cotización, FAQ, CTA y JSON-LD. Las URL antiguas `/servicios/*` redirigen de forma permanente.
-- **Planes Start / Sales / Scale**, con implementación y mensualidad en COP y selector de conexión de WhatsApp (económica u oficial de Meta):
+- **Planes Start / Sales / Scale**, con implementación y mensualidad en COP y conexión oficial de WhatsApp a través de Meta:
 
   | Plan | Implementación | Mensualidad | Entrega |
   | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ components/
 ├── platform-hero / platform-benefits / platform-steps  # Secciones de /plataforma
 ├── hero-chat.tsx / chat-sequence.tsx       # Simulador de WhatsApp y secuencias de mensajes
 ├── product-demo.tsx                        # Demo interactiva (carga diferida)
-├── pricing-section.tsx                     # Planes y tipos de conexión (carga diferida)
+├── pricing-section.tsx                     # Planes y conexión oficial de WhatsApp (carga diferida)
 ├── service-page.tsx / service-mockups.tsx  # Plantilla y maquetas de las páginas de solución
 ├── faq-section.tsx / cta-section.tsx
 ├── chatbot-widget.tsx                      # Widget OmniChat + overrides de Shadow DOM

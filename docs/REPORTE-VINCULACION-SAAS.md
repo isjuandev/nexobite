@@ -149,6 +149,7 @@ Recomiendo **A con vista a C**: la landing deja de decir "automatizamos tus conv
 ## 8. Decisiones tomadas (2026-10-12)
 - **Posicionamiento:** agencia con plataforma propia (opción A).
 - **Dos niveles de conexión:** económica (Evolution) y premium (API oficial de Meta). La oferta, los claims y el precio deben distinguirlos.
+  - **Actualización 2026-12-11:** se elimina la conexión económica de la oferta pública. La plataforma solo se vende con la conexión oficial de Meta.
 - **Pilotos y testimonios:** pendientes; la sección sigue oculta.
 - **Panel:** se puede mencionar públicamente.
 - **Auditoría:** re-auditoría con evidencia de producción hecha (sección 3). Falta medir latencia/disponibilidad y probar duplicados y reintentos.

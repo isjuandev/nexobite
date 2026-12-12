@@ -15,12 +15,12 @@ const { addressLocality, addressRegion } = siteConfig.contact.address;
 export const faqs: FaqItem[] = [
   {
     q: "¿Cuánto cuesta automatizar WhatsApp con NexoBite?",
-    a: `El plan Start cuesta ${start.setupPrice} de implementación y ${start.monthlyPrice} al mes, en pesos colombianos. Incluye un número, hasta 15 respuestas frecuentes y el paso a un asesor. Los cargos de Meta por la conexión oficial se pagan aparte.`,
+    a: `El plan Start cuesta ${start.setupPrice} de implementación y ${start.monthlyPrice} al mes, en pesos colombianos. Incluye un número, hasta 15 respuestas frecuentes y el paso a un asesor. Los cargos de Meta por los mensajes de WhatsApp se pagan aparte.`,
     link: { href: "#precios", label: "Comparar Start, Sales y Scale" },
   },
   {
     q: "¿Puedo seguir usando mi número de WhatsApp?",
-    a: "Sí. Revisamos contigo cómo conectar tu número. Recomendamos la conexión oficial de Meta si tus ventas dependen del chat. La alternativa por código QR que ofrecemos es una conexión no oficial y WhatsApp podría limitar o bloquear el número.",
+    a: "Sí. Conectamos tu número por la plataforma oficial de Meta, siguiendo las políticas de WhatsApp Business. Antes de empezar revisamos contigo los requisitos y te acompañamos en la verificación de tu negocio.",
   },
   {
     q: "¿Cuándo pasa la conversación a una persona?",

@@ -25,7 +25,7 @@ export const plans = [
     highlighted: false,
     badge: null,
     features: [
-      "1 número de WhatsApp (conexión oficial o económica)",
+      "1 número de WhatsApp con conexión oficial de Meta",
       "Saludo, menú y hasta 15 respuestas a las preguntas más comunes",
       "Pide los datos básicos y pasa el chat a tu asesor",
       "1 hora de capacitación para tu equipo",
@@ -86,7 +86,7 @@ export const plans = [
 ];
 
 export const featureComparison = [
-  { name: "Conexión de WhatsApp (oficial o económica)", start: "✓ (1 línea)", sales: "✓ (1 línea)", scale: "✓ (1 línea)" },
+  { name: "Conexión oficial de WhatsApp (Meta)", start: "✓ (1 línea)", sales: "✓ (1 línea)", scale: "✓ (1 línea)" },
   { name: "Respuestas automáticas fuera de horario", start: "✓", sales: "✓", scale: "✓" },
   { name: "Respuestas a dudas y catálogos", start: "Hasta 15", sales: "Ilimitadas", scale: "Ilimitadas" },
   { name: "Detecta quién sí quiere comprar", start: "—", sales: "✓", scale: "✓" },
