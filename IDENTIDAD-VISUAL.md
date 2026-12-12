@@ -100,7 +100,7 @@ Clash Grotesk es de Fontshare (licencia libre de uso comercial) y vive en `publi
 5. **Menú numerado** `01–04` en superíndice y letras que ruedan al pasar el cursor.
 6. **Iconos en círculo** negro sobre tarjetas claras (naranja al pasar el cursor).
 7. **Simuladores y maquetas** con leyenda "Ejemplo ilustrativo" / "Maqueta ilustrativa".
-8. **Gráficos** con datos reales de `lib/plans.ts`.
+8. **Antes / Con NexoBite**: el contraste entre la operación a mano y con la plataforma, en tarjetas claras y negras (página de la plataforma).
 9. **Footer editorial**: enlaces grandes en mayúsculas y la palabra "Nexobite" gigante.
 10. **Botones píldora**: naranja con texto negro (WhatsApp), blanco o negro (acciones generales), contorno que se invierte.
 

@@ -12,7 +12,7 @@ import { FaWhatsapp, FaArrowRight, FaCalendarCheck, FaFilter, FaListAlt, FaCheck
 const useCases = [
   {
     id: "cotizacion",
-    tab: "1. Pedir un precio",
+    tab: "Pedir un precio",
     icon: FaFilter,
     title: "Precios claros y clientes interesados",
     description:
@@ -44,7 +44,7 @@ const useCases = [
   },
   {
     id: "citas",
-    tab: "2. Reservar una cita",
+    tab: "Reservar una cita",
     icon: FaCalendarCheck,
     title: "Citas reservadas y confirmadas solas",
     description:
@@ -76,7 +76,7 @@ const useCases = [
   },
   {
     id: "catalogo",
-    tab: "3. Resolver dudas",
+    tab: "Resolver dudas",
     icon: FaListAlt,
     title: "Respuestas al instante a las dudas de siempre",
     description:
@@ -116,7 +116,7 @@ function DemoChat({ useCase }: { useCase: UseCase }) {
   const { ref, shown, done } = useRevealSequence(useCase.chat.length + 1, 850);
 
   return (
-    <div ref={ref} className="overflow-hidden rounded-md bg-paper ring-1 ring-line">
+    <div ref={ref} className="overflow-hidden rounded-md bg-paper">
       <div className="flex items-center justify-between border-b border-line bg-card px-4 py-2.5 font-mono text-xs text-ink-mute">
         <span className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-signal" />
@@ -139,10 +139,10 @@ function DemoChat({ useCase }: { useCase: UseCase }) {
                 <span className="mb-1 px-1 font-mono text-micro text-ink-mute">{msg.time}</span>
                 <div
                   className={cn(
-                    "max-w-[85%] rounded-md p-3 leading-relaxed text-ink",
+                    "max-w-[85%] rounded-2xl px-3.5 py-3 leading-relaxed text-ink",
                     isUser
-                      ? "rounded-tl-none border border-line bg-card"
-                      : "rounded-tr-none border border-signal/30 bg-signal-soft"
+                      ? "rounded-tl-sm bg-white/[0.06]"
+                      : "rounded-tr-sm bg-signal-soft"
                   )}
                 >
                   <p>{msg.text}</p>
@@ -151,7 +151,7 @@ function DemoChat({ useCase }: { useCase: UseCase }) {
                       {msg.chips.map((chip) => (
                         <span
                           key={chip}
-                          className="rounded-sm border border-line bg-card px-2 py-1 font-mono text-label text-ink-soft"
+                          className="rounded-full bg-white/[0.06] px-2.5 py-1 font-mono text-label text-ink-soft"
                         >
                           {chip}
                         </span>
@@ -174,8 +174,8 @@ function DemoChat({ useCase }: { useCase: UseCase }) {
               <span
                 key={v}
                 className={cn(
-                  "rounded-sm px-2 py-0.5 font-mono text-micro transition-colors duration-300",
-                  done && v === useCase.panel.view ? "bg-signal-soft text-signal" : "text-ink-mute"
+                  "rounded-full px-2.5 py-0.5 font-mono text-micro transition-colors duration-300",
+                  done && v === useCase.panel.view ? "bg-signal text-on-signal" : "text-ink-mute"
                 )}
               >
                 {v}
@@ -185,13 +185,13 @@ function DemoChat({ useCase }: { useCase: UseCase }) {
         </div>
         <div className="relative min-h-[58px]">
           {!done && (
-            <p className="absolute inset-0 flex items-center rounded-sm border border-dashed border-line px-3 font-mono text-label text-ink-mute">
+            <p className="absolute inset-0 flex items-center rounded-md border border-dashed border-line px-3 font-mono text-label text-ink-mute">
               Esperando la conversación…
             </p>
           )}
           <div
             className={cn(
-              "flex items-center gap-3 rounded-sm border border-signal/40 bg-card p-3 transition-[opacity,transform] duration-300 ease-[var(--ease-out)] motion-reduce:transition-none",
+              "flex items-center gap-3 rounded-md bg-card p-3 transition-[opacity,transform] duration-300 ease-[var(--ease-out)] motion-reduce:transition-none",
               done ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
             )}
           >
@@ -200,7 +200,7 @@ function DemoChat({ useCase }: { useCase: UseCase }) {
               <p className="text-sm font-medium text-ink">{useCase.panel.title}</p>
               <p className="truncate font-mono text-label text-ink-mute">{useCase.panel.meta}</p>
             </div>
-            <span className="shrink-0 rounded-sm bg-signal-soft px-1.5 py-0.5 font-mono text-micro text-signal">
+            <span className="shrink-0 rounded-full bg-signal px-2 py-0.5 font-mono text-micro font-semibold text-on-signal">
               {useCase.panel.status}
             </span>
           </div>
@@ -215,19 +215,18 @@ export function ProductDemo() {
   const currentCase = useCases.find((c) => c.id === activeTab) || useCases[0];
 
   return (
-    <section id="demo" className="tone-light py-24 sm:py-32">
+    <section id="demo" className="bg-black py-24 sm:py-32">
       <Container size="lg">
         <AnimatedSection>
-          <div className="mb-6">
-            <span className="eyebrow">[03] MÍRALO EN ACCIÓN</span>
+          <span className="eyebrow mb-6 block">[02] Míralo en acción</span>
+          <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
+            <h2 className="text-balance display-2 text-ink lg:col-span-7">
+              Así responde <span className="accent-dim">el asistente</span>
+            </h2>
+            <p className="max-w-md text-pretty text-base text-ink-soft lg:col-span-4 lg:col-start-9">
+              Elige una situación y mira la conversación completa, y lo que queda guardado al final.
+            </p>
           </div>
-          <h2 className="mb-6 max-w-4xl text-balance display-2 text-ink">
-            Así te escriben tus clientes y así{" "}
-            <span className="accent-dim">responde el asistente</span>
-          </h2>
-          <p className="mb-10 max-w-2xl text-pretty text-base text-ink-soft">
-            Mira tres situaciones comunes: pedir un precio, reservar una cita y resolver dudas.
-          </p>
         </AnimatedSection>
 
         {/* Selector de Casos de Uso */}
@@ -242,7 +241,7 @@ export function ProductDemo() {
                 className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-mono transition-colors ${
                   activeTab === c.id
                     ? "bg-ink text-paper font-semibold"
-                    : "bg-card text-ink-soft hover:text-ink hover:bg-line"
+                    : "bg-white/[0.06] text-ink-soft hover:text-ink hover:bg-white/10"
                 }`}
               >
                 <c.icon className="h-3.5 w-3.5" />
@@ -257,9 +256,6 @@ export function ProductDemo() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-md bg-card p-6 sm:p-10">
             {/* Descripción del flujo */}
             <div className="lg:col-span-5 space-y-4">
-              <span className="font-mono text-xs text-ink-soft px-3 py-1 rounded-full bg-paper">
-                EJEMPLO
-              </span>
               <h3 className="text-3xl leading-none text-ink sm:text-4xl">
                 {currentCase.title}
               </h3>
