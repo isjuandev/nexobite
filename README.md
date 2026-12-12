@@ -28,7 +28,7 @@ La copy está escrita en lenguaje sin tecnicismos, pensada para dueños de negoc
 - **Analítica de conversiones**: `ConversionTracker` registra los eventos `data-analytics-event` en Vercel Analytics y propaga los UTM a los mensajes de WhatsApp. Además se usa Vercel Speed Insights.
 - **SEO técnico**: `sitemap.xml`, `robots.txt`, JSON-LD (schema markup), Open Graph y Twitter, FAQ renderizado en servidor, cabeceras de seguridad y optimizaciones de LCP móvil.
 - **Plantilla de propuestas comerciales** (`/propuesta-template`, no indexada) y páginas legales (privacidad y condiciones del servicio).
-- **Identidad "Operaciones"** en Dark Mode exclusivo: negro cálido `#0C0A09`, un solo acento naranja `#FF7400` (el del logo), arena `#D9C4A6`, Geist y Geist Mono.
+- **Identidad "Estudio"** (adaptada de la plantilla OperatorX): secciones que alternan negro y blanco, un solo acento naranja `#FF7400` (el del logo), botones píldora, titulares en Clash Grotesk mayúsculas, Inter y Geist Mono.
 
 ## Stack tecnológico
 
@@ -151,10 +151,10 @@ El repo incluye skills de diseño instalados con `npx skills` en `.agents/skills
 
 ## Documentación de diseño
 
-- [`IDENTIDAD-VISUAL.md`](IDENTIDAD-VISUAL.md): identidad de marca "Operaciones" (v7.0), sincronizada con el código.
+- [`IDENTIDAD-VISUAL.md`](IDENTIDAD-VISUAL.md): identidad de marca "Estudio" (v8.0), sincronizada con el código.
 - [`DESIGN.MD`](DESIGN.MD): sistema de diseño y arquitectura comercial.
 - [`docs/REPORTE-VINCULACION-SAAS.md`](docs/REPORTE-VINCULACION-SAAS.md): cómo se relacionan la landing y NexoBite SaaS.
 
 ## Portfolio
 
-> **NexoBite** — Sitio comercial de una empresa colombiana de soluciones tecnológicas (software a la medida, web, automatización e integraciones) y de su plataforma SaaS de WhatsApp. Next.js 16 y Tailwind CSS 4 con home de soluciones, páginas de solución, página de producto con planes en COP y SEO completo (sitemap, JSON-LD, Open Graph, FAQ SSR). Integra el widget de chat propio montado en Shadow DOM, captura de leads firmados con HMAC hacia n8n, CTAs a WhatsApp con atribución UTM y analítica de conversiones. Identidad "Operaciones" en Dark Mode exclusivo: negro cálido, un solo acento naranja, titulares grandes en Geist / Geist Mono y una calculadora del costo del trabajo manual.
+> **NexoBite** — Sitio comercial de una empresa colombiana de soluciones tecnológicas (software a la medida, web, automatización e integraciones) y de su plataforma SaaS de WhatsApp. Next.js 16 y Tailwind CSS 4 con home de soluciones, páginas de solución, página de producto con planes en COP y SEO completo (sitemap, JSON-LD, Open Graph, FAQ SSR). Integra el widget de chat propio montado en Shadow DOM, captura de leads firmados con HMAC hacia n8n, CTAs a WhatsApp con atribución UTM y analítica de conversiones. Identidad "Estudio": secciones en blanco y negro, un solo acento naranja, titulares en Clash Grotesk mayúsculas, botones píldora y una calculadora del costo del trabajo manual.

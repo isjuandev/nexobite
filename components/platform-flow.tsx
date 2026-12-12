@@ -47,17 +47,17 @@ const steps = [
 
 export function PlatformFlow() {
   return (
-    <section id="como-funciona" className="border-b border-line bg-paper py-20 sm:py-28">
+    <section id="como-funciona" className="bg-black py-24 sm:py-32">
       <Container size="lg">
         <AnimatedSection>
-          <div className="mb-3">
+          <div className="mb-6">
             <span className="eyebrow">[02] CÓMO FUNCIONA</span>
           </div>
-          <h2 className="mb-4 max-w-3xl text-balance display-2 text-ink">
+          <h2 className="mb-6 max-w-5xl text-balance display-2 text-ink">
             Todo conectado para{" "}
-            <span className="text-signal">conseguir, atender y no perder clientes</span>
+            <span className="accent-dim">conseguir, atender y no perder clientes</span>
           </h2>
-          <p className="mb-12 max-w-2xl text-pretty text-base text-ink-soft">
+          <p className="mb-14 max-w-2xl text-pretty text-base text-ink-soft">
             Contratas todo junto o solo la parte que necesitas. Nosotros nos encargamos de dejarlo funcionando.
           </p>
         </AnimatedSection>
@@ -65,13 +65,13 @@ export function PlatformFlow() {
         <AnimatedSection delay={150}>
           <figure aria-label="Recorrido de un cliente con NexoBite">
             <ol className="stagger flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-0">
-              <li className="rounded-md border border-line bg-card p-5 lg:w-[22%]">
+              <li className="rounded-md bg-card p-6 lg:w-[22%]">
                 <span className="mb-3 block font-mono text-xs text-ink-mute">1 · LLEGA EL CLIENTE</span>
                 <ul className="space-y-2">
                   {channels.map((c) => (
                     <li
                       key={c.label}
-                      className="flex items-center gap-2 rounded-sm border border-line bg-paper px-2.5 py-1.5 text-sm text-ink"
+                      className="flex items-center gap-2 rounded-full bg-white/5 px-3 py-1.5 text-sm text-ink"
                     >
                       <c.icon className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
                       {c.label}
@@ -80,28 +80,28 @@ export function PlatformFlow() {
                 </ul>
               </li>
               <Connector />
-              <li className="rounded-md border border-signal/40 bg-signal-soft p-5 lg:flex-1">
-                <span className="mb-3 block font-mono text-xs text-signal">2 · RESPONDE EL ASISTENTE</span>
-                <p className="flex items-start gap-2 text-sm text-ink">
-                  <FaWhatsapp className="mt-0.5 h-4 w-4 shrink-0 text-signal" aria-hidden="true" />
+              <li className="rounded-md bg-signal p-6 text-on-signal lg:flex-1">
+                <span className="mb-3 block font-mono text-xs text-on-signal/70">2 · RESPONDE EL ASISTENTE</span>
+                <p className="flex items-start gap-2 text-base font-medium text-on-signal">
+                  <FaWhatsapp className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   Contesta al instante, envía precios y catálogos y pregunta qué necesita.
                 </p>
               </li>
               <Connector />
-              <li className="flex flex-col justify-center rounded-md border border-copper/50 bg-card p-5 text-center lg:w-[16%]">
+              <li className="flex flex-col justify-center rounded-md bg-card p-6 text-center lg:w-[16%]">
                 <span className="mb-2 block font-mono text-xs text-copper">3 · FILTRA</span>
-                <p className="text-base font-semibold text-ink">¿Quiere comprar?</p>
+                <p className="font-display text-xl font-semibold uppercase leading-none tracking-[0.01em] text-ink">¿Quiere comprar?</p>
               </li>
               <Connector />
               <li className="grid gap-3 lg:w-[28%]">
-                <div className="rounded-md border border-signal/40 bg-card p-4">
+                <div className="rounded-md bg-card p-5 ring-1 ring-signal/40">
                   <span className="mb-1 flex items-center gap-2 font-mono text-xs text-signal">
                     <FaUserTie className="h-3 w-3" aria-hidden="true" />
                     SÍ
                   </span>
                   <p className="text-sm text-ink">Pasa a tu asesor y la cita queda en tu agenda.</p>
                 </div>
-                <div className="rounded-md border border-line bg-card p-4">
+                <div className="rounded-md bg-card p-5">
                   <span className="mb-1 flex items-center gap-2 font-mono text-xs text-copper">
                     <FaRedo className="h-3 w-3" aria-hidden="true" />
                     AÚN NO
@@ -110,7 +110,7 @@ export function PlatformFlow() {
                 </div>
               </li>
             </ol>
-            <div className="mt-3 flex items-center gap-3 rounded-md border border-line bg-card px-5 py-3 text-sm text-ink-soft">
+            <div className="mt-3 flex items-center gap-3 rounded-md bg-card px-6 py-4 text-sm text-ink-soft">
               <FaDesktop className="h-4 w-4 shrink-0 text-signal" aria-hidden="true" />
               <span>
                 <span className="font-medium text-ink">Todo queda en tu pantalla de control:</span> chats, agenda,
@@ -126,12 +126,12 @@ export function PlatformFlow() {
               Lo dejamos funcionando en 3 pasos ·{" "}
               <span className="text-copper tnum">de 5 a 25 días hábiles según el plan</span>
             </h3>
-            <ol className="grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-3">
+            <ol className="grid gap-3 md:grid-cols-3">
               {steps.map((s, index) => (
-                <li key={s.title} className="bg-card p-5">
-                  <span className="mb-2 block font-mono text-xs text-ink-mute">PASO 0{index + 1}</span>
-                  <p className="font-semibold text-ink">{s.title}</p>
-                  <p className="mt-1 text-sm text-ink-soft">{s.description}</p>
+                <li key={s.title} className="rounded-md bg-card p-6 sm:p-8">
+                  <span className="mb-8 block font-mono text-xs text-ink-mute">PASO 0{index + 1}</span>
+                  <p className="font-display text-2xl font-semibold uppercase leading-none tracking-[0.01em] text-ink">{s.title}</p>
+                  <p className="mt-3 text-sm text-ink-soft">{s.description}</p>
                 </li>
               ))}
             </ol>

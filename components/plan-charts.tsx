@@ -37,7 +37,7 @@ function Segment({
 /** Dos gráficos con los datos de `lib/plans.ts`: costo del primer año y tiempo de entrega. */
 export function PlanCharts() {
   return (
-    <div className="grid gap-6 rounded-md border border-line bg-card p-5 sm:p-6 md:grid-cols-2 md:gap-10">
+    <div className="glass grid gap-6 p-6 sm:p-8 md:grid-cols-2 md:gap-10">
       {/* Costo del primer año */}
       <figure>
         <figcaption className="mb-1 text-sm font-semibold text-ink">Costo del primer año por plan</figcaption>
@@ -111,7 +111,7 @@ export function PlanCharts() {
                   {p.days[0]}–{p.days[1]} días
                 </span>
               </div>
-              <div className="relative h-3 rounded-sm bg-line/60" aria-hidden="true">
+              <div className="relative h-3 rounded-sm bg-white/10" aria-hidden="true">
                 <div
                   className="draw-x absolute inset-y-0 rounded-sm bg-signal"
                   style={{

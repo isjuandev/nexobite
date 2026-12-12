@@ -53,23 +53,23 @@ const alsoChanges = [
 
 export function PlatformProblem() {
   return (
-    <section id="problemas" className="border-b border-line bg-card/30 py-20 sm:py-28">
+    <section id="problemas" className="tone-light py-24 sm:py-32">
       <Container size="lg">
         <AnimatedSection>
-          <div className="mb-3">
+          <div className="mb-6">
             <span className="eyebrow">[01] EL PROBLEMA</span>
           </div>
-          <h2 className="mb-4 max-w-3xl text-balance display-2 text-ink">
+          <h2 className="mb-6 max-w-4xl text-balance display-2 text-ink">
             Dónde se pierden las ventas cuando{" "}
-            <span className="text-copper">atiendes a mano</span>
+            <span className="accent-dim">atiendes a mano</span>
           </h2>
-          <p className="mb-12 max-w-2xl text-pretty text-base text-ink-soft">
+          <p className="mb-14 max-w-2xl text-pretty text-base text-ink-soft">
             Quien responde primero suele quedarse con la venta. Mira el mismo mensaje atendido de dos formas.
           </p>
         </AnimatedSection>
 
         <AnimatedSection delay={150}>
-          <figure className="rounded-md border border-line bg-card p-5 sm:p-8">
+          <figure className="rounded-md bg-card p-6 sm:p-10">
             <figcaption className="mb-6 font-mono text-xs uppercase text-ink-mute">
               Ejemplo · Un cliente escribe un martes a las{" "}
               <span className="text-ink tnum">10:42 PM</span>
@@ -83,7 +83,7 @@ export function PlatformProblem() {
                     <div className="mb-3 flex items-center justify-between gap-3">
                       <span
                         className={`font-mono text-xs font-semibold uppercase ${
-                          isSignal ? "text-signal" : "text-alert"
+                          isSignal ? "text-ink" : "text-alert"
                         }`}
                       >
                         {lane.label}
@@ -131,15 +131,15 @@ export function PlatformProblem() {
 
                     <ol className="stagger mt-4 grid gap-2 sm:grid-cols-4">
                       {lane.events.map((e) => (
-                        <li key={e.text} className="rounded-sm border border-line bg-paper px-3 py-2">
+                        <li key={e.text} className="rounded-md bg-paper px-3.5 py-2.5">
                           <span className="block font-mono text-label text-ink-mute tnum">{e.time}</span>
                           <span className="text-sm text-ink">{e.text}</span>
                         </li>
                       ))}
                       <li
-                        className={`flex items-center gap-2 rounded-sm border px-3 py-2 text-sm font-medium sm:col-start-4 ${
+                        className={`flex items-center gap-2 rounded-md border px-3.5 py-2.5 text-sm font-medium sm:col-start-4 ${
                           isSignal
-                            ? "border-signal/40 bg-signal-soft text-ink"
+                            ? "border-transparent bg-ink text-paper"
                             : "border-alert/40 bg-paper text-ink"
                         }`}
                       >
@@ -160,10 +160,10 @@ export function PlatformProblem() {
         </AnimatedSection>
 
         <AnimatedSection delay={250}>
-          <ul className="mt-6 grid gap-4 md:grid-cols-2">
+          <ul className="mt-3 grid gap-3 md:grid-cols-2">
             {alsoChanges.map((c) => (
-              <li key={c.criterion} className="rounded-md border border-line bg-card p-5 text-sm">
-                <p className="mb-3 font-medium text-ink">{c.criterion}</p>
+              <li key={c.criterion} className="rounded-md bg-card p-6 text-sm sm:p-8">
+                <p className="mb-4 font-display text-xl font-semibold uppercase tracking-[0.01em] text-ink">{c.criterion}</p>
                 <p className="mb-2 flex items-start gap-2.5 text-ink-soft">
                   <FaTimes className="mt-0.5 h-3.5 w-3.5 shrink-0 text-alert" aria-hidden="true" />
                   <span><span className="sr-only">Atendiendo a mano: </span>{c.before}</span>

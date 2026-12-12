@@ -31,44 +31,35 @@ const stages = [
   },
 ];
 
-/** Pieza principal del hero de la home: las 4 etapas del método, que se marcan en secuencia (franja horizontal en escritorio). */
+/**
+ * Pieza principal del hero de la home: las 4 etapas del método, que se marcan en secuencia.
+ * Estilo OperatorX: tarjetas oscuras de 4px con titular en mayúsculas y filo naranja que se dibuja.
+ */
 export function ProjectTrack() {
   const { ref, shown } = useRevealSequence(stages.length, 700);
 
   return (
-    <div ref={ref} className="instrument overflow-hidden">
-      <div className="flex items-center justify-between border-b border-line bg-card px-5 py-3">
-        <span className="font-mono text-label uppercase tracking-[0.08em] text-ink">Tu proyecto con NexoBite</span>
-        <span className="hidden font-mono text-label uppercase tracking-[0.08em] text-ink-mute md:inline">
+    <div ref={ref}>
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <span className="font-mono text-label uppercase tracking-[0.05em] text-ink">Tu proyecto con NexoBite</span>
+        <span className="hidden font-mono text-label uppercase tracking-[0.05em] text-ink-mute md:inline">
           Pago en dos partes · anticipo y saldo contra entrega
         </span>
       </div>
-      <ol className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {stages.map((stage, index) => {
           const done = shown > index;
           return (
-            <li
-              key={stage.label}
-              className="relative bg-card p-5"
-            >
+            <li key={stage.label} className="instrument relative flex min-h-[220px] flex-col overflow-hidden p-6">
               <span
                 className={cn(
-                  "absolute inset-x-0 top-0 h-0.5 origin-left transition-transform duration-700",
-                  done ? "scale-x-100 bg-signal" : "scale-x-0 bg-signal"
+                  "absolute inset-x-0 top-0 h-0.5 origin-left bg-signal transition-transform duration-700",
+                  done ? "scale-x-100" : "scale-x-0"
                 )}
                 aria-hidden="true"
               />
-              <div className="mb-6 flex items-center justify-between">
-                <span
-                  className={cn(
-                    "flex h-9 w-9 items-center justify-center rounded-sm border transition-colors duration-300",
-                    done ? "border-signal/50 bg-signal-soft text-signal" : "border-line bg-paper text-ink-mute"
-                  )}
-                  aria-hidden="true"
-                >
-                  <stage.icon className="h-3.5 w-3.5" />
-                </span>
-                <span className="flex items-center gap-1.5 font-mono text-micro uppercase tracking-[0.08em] text-ink-mute">
+              <div className="mb-auto flex items-center justify-between pb-10">
+                <span className="flex items-center gap-1.5 font-mono text-label uppercase tracking-[0.05em] text-ink-mute">
                   0{index + 1} · {stage.label}
                   <FaCheck
                     className={cn(
@@ -78,9 +69,20 @@ export function ProjectTrack() {
                     aria-hidden="true"
                   />
                 </span>
+                <span
+                  className={cn(
+                    "flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-300",
+                    done ? "bg-signal text-on-signal" : "bg-white/5 text-ink-mute"
+                  )}
+                  aria-hidden="true"
+                >
+                  <stage.icon className="h-3.5 w-3.5" />
+                </span>
               </div>
-              <p className="text-lg font-medium tracking-[-0.02em] text-ink">{stage.title}</p>
-              <p className="mt-1 text-sm text-ink-soft">{stage.detail}</p>
+              <p className="font-display text-2xl font-semibold uppercase leading-none tracking-[0.01em] text-ink">
+                {stage.title}
+              </p>
+              <p className="mt-3 text-sm text-ink-soft">{stage.detail}</p>
             </li>
           );
         })}

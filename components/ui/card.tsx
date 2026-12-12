@@ -11,7 +11,7 @@ function Card({
     <div
       data-slot="card"
       className={cn(
-        "bg-card text-card-foreground flex flex-col gap-6 rounded-md border border-line py-6 shadow-xs transition-colors",
+        "bg-card text-card-foreground flex flex-col gap-6 rounded-md py-6 transition-colors",
         instrument && "instrument",
         className
       )}

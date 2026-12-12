@@ -25,7 +25,7 @@ export function BrandLogo({
         />
       </span>
       {showWordmark && (
-        <span className="font-display text-lg font-medium tracking-tight text-foreground">
+        <span className="font-display text-xl font-bold uppercase leading-none tracking-[0.02em] text-ink">
           Nexobite
         </span>
       )}

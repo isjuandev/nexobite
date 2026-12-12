@@ -140,18 +140,18 @@ export default function CondicionesDelServicio() {
             <Header />
 
             {/* Header Section */}
-            <section className="relative pt-32 pb-14 border-b border-line">
+            <section className="glow-top relative pt-40 pb-20 sm:pt-48 sm:pb-24">
                 <Container className="relative z-10">
-                    <div className="max-w-3xl mx-auto text-center">
+                    <div className="max-w-5xl">
                         <AnimatedSection>
-                            <div className="mb-3 flex justify-center">
+                            <div className="mb-6 flex">
                                 <span className="eyebrow">[00] TÉRMINOS LEGALES</span>
                             </div>
                         </AnimatedSection>
 
                         <AnimatedSection delay={100}>
-                            <h1 className="mb-4 text-3xl md:text-5xl font-semibold tracking-tight text-ink">
-                                Condiciones del <span className="text-signal">Servicio</span>
+                            <h1 className="mb-6 display-2 text-ink sm:text-6xl lg:text-[76px]">
+                                Condiciones del <span className="accent-dim">Servicio</span>
                             </h1>
                             <p className="text-sm text-ink-soft font-mono">
                                 nexobite.com/condiciones-del-servicio · rev.02
@@ -162,17 +162,17 @@ export default function CondicionesDelServicio() {
             </section>
 
             {/* Main Content Sections */}
-            <section className="grow py-16 relative z-10">
+            <section className="tone-light grow py-20 sm:py-28 relative z-10">
                 <Container>
-                    <div className="max-w-4xl mx-auto space-y-6">
+                    <div className="max-w-4xl mx-auto space-y-3">
                         {sections.map((section, index) => (
                             <AnimatedSection key={section.id} delay={100 + (index * 50)}>
-                                <div className="relative bg-card rounded-md p-6 md:p-8 border border-line shadow-xs">
+                                <div className="relative bg-card rounded-md p-6 md:p-10">
                                     <div className="flex items-center gap-3 mb-6 pb-4 border-b border-line">
-                                        <div className="w-9 h-9 rounded-sm bg-signal-soft border border-signal/30 flex items-center justify-center">
+                                        <div className="w-11 h-11 shrink-0 rounded-full bg-ink flex items-center justify-center [&_svg]:!text-paper [&_svg]:!w-4 [&_svg]:!h-4">
                                             {section.icon}
                                         </div>
-                                        <h2 className="text-lg font-semibold text-ink">
+                                        <h2 className="text-2xl leading-none text-ink">
                                             {section.title}
                                         </h2>
                                     </div>
@@ -186,10 +186,10 @@ export default function CondicionesDelServicio() {
 
                         {/* Contact Box */}
                         <AnimatedSection delay={700} className="mt-12">
-                            <div className="instrument relative overflow-hidden rounded-md bg-card border border-line p-8 md:p-12 text-center shadow-xs">
+                            <div className="relative overflow-hidden rounded-md bg-ink p-8 md:p-12 text-center">
                                 <div className="max-w-xl mx-auto space-y-4">
-                                    <h3 className="text-xl md:text-2xl font-semibold text-ink">¿Tienes alguna pregunta sobre nuestros términos?</h3>
-                                    <p className="text-sm text-ink-soft">Estamos disponibles para resolver cualquier inquietud antes de comenzar un proyecto juntos.</p>
+                                    <h3 className="text-2xl md:text-4xl leading-none text-paper">¿Tienes alguna pregunta sobre nuestros términos?</h3>
+                                    <p className="text-sm text-paper/70">Estamos disponibles para resolver cualquier inquietud antes de comenzar un proyecto juntos.</p>
 
                                     <div className="flex flex-col sm:flex-row gap-3 justify-center items-center pt-4">
                                         <a
@@ -198,14 +198,14 @@ export default function CondicionesDelServicio() {
                 )}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="px-5 py-2.5 rounded-sm bg-signal text-paper font-medium text-xs hover:bg-signal-deep transition-colors flex items-center gap-2"
+                                            className="px-5 py-2.5 rounded-full bg-signal text-on-signal font-semibold text-xs hover:bg-signal-deep transition-colors flex items-center gap-2"
                                         >
                                             <FaWhatsapp className="w-4 h-4" />
                                             Contactar Asesor
                                         </a>
                                         <a
                                             href="mailto:contacto@nexobite.com"
-                                            className="px-5 py-2.5 rounded-sm bg-canvas border border-line text-ink font-medium text-xs hover:border-line-strong transition-colors"
+                                            className="px-5 py-2.5 rounded-full border border-paper/30 text-paper font-semibold text-xs hover:bg-paper hover:text-ink transition-colors"
                                         >
                                             contacto@nexobite.com
                                         </a>

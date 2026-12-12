@@ -21,31 +21,37 @@ const steps = [
   },
 ];
 
-/** Método de trabajo de la empresa: 4 etapas unidas por flechas (horizontal en escritorio, vertical en móvil). */
+/** Método de trabajo (sección blanca, tarjetas grises de OperatorX unidas por flechas). */
 export function HowWeWork({ eyebrow }: { eyebrow: string }) {
   return (
-    <section id="como-trabajamos" className="border-b border-line bg-paper py-20 sm:py-28">
+    <section id="como-trabajamos" className="tone-light py-24 sm:py-32">
       <Container size="lg">
         <AnimatedSection>
-          <div className="mb-3">
-            <span className="eyebrow">{eyebrow}</span>
+          <div className="mb-14 grid gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-3">
+              <span className="eyebrow">{eyebrow}</span>
+            </div>
+            <div className="lg:col-span-9">
+              <h2 className="mb-6 max-w-4xl text-balance display-2 text-ink">
+                Un socio que te acompaña{" "}
+                <span className="accent-dim">de principio a fin</span>
+              </h2>
+              <p className="max-w-2xl text-pretty text-base text-ink-soft">
+                Sin letra pequeña: sabes qué vamos a hacer, cuánto se demora y cuánto cuesta antes de empezar.
+              </p>
+            </div>
           </div>
-          <h2 className="mb-4 max-w-3xl text-balance display-2 text-ink">
-            Un socio que te acompaña{" "}
-            <span className="text-signal">de principio a fin</span>
-          </h2>
-          <p className="mb-12 max-w-2xl text-pretty text-base text-ink-soft">
-            Sin letra pequeña: sabes qué vamos a hacer, cuánto se demora y cuánto cuesta antes de empezar.
-          </p>
         </AnimatedSection>
 
         <AnimatedSection delay={150}>
           <ol className="stagger flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-0">
             {steps.flatMap((step, index) => {
               const item = (
-                <li key={step.title} className="rounded-md border border-line bg-card p-5 lg:flex-1">
-                  <span className="mb-2 block font-mono text-xs text-copper">PASO 0{index + 1}</span>
-                  <p className="mb-1 font-semibold text-ink">{step.title}</p>
+                <li key={step.title} className="flex min-h-[260px] flex-col rounded-md bg-card p-6 sm:p-8 lg:flex-1">
+                  <span className="mb-auto block pb-10 font-mono text-label tracking-[0.05em] text-ink-mute">PASO 0{index + 1}</span>
+                  <p className="mb-3 font-display text-2xl font-semibold uppercase leading-none tracking-[0.01em] text-ink">
+                    {step.title}
+                  </p>
                   <p className="text-sm text-ink-soft">{step.description}</p>
                 </li>
               );
@@ -54,7 +60,7 @@ export function HowWeWork({ eyebrow }: { eyebrow: string }) {
                 item,
                 <li
                   key={`${step.title}-flecha`}
-                  className="flex items-center justify-center text-ink-soft lg:w-12 lg:px-1"
+                  className="flex items-center justify-center text-ink-mute lg:w-10 lg:px-1"
                   aria-hidden="true"
                 >
                   <FaArrowDown className="h-3.5 w-3.5 lg:hidden" />
@@ -66,8 +72,8 @@ export function HowWeWork({ eyebrow }: { eyebrow: string }) {
               ];
             })}
           </ol>
-          <p className="mt-6 rounded-md border border-line bg-card px-5 py-3 text-sm text-ink-soft">
-            <span className="font-medium text-ink">Pago en dos partes:</span> un anticipo al empezar y el saldo
+          <p className="mt-3 rounded-md bg-ink px-6 py-5 text-sm text-paper/70">
+            <span className="font-semibold text-paper">Pago en dos partes:</span> un anticipo al empezar y el saldo
             cuando recibes todo funcionando y lo has revisado.
           </p>
         </AnimatedSection>

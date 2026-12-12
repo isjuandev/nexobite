@@ -10,20 +10,20 @@ export function PlatformHero() {
   )}`;
 
   return (
-    <section className="glow-top relative flex min-h-[90vh] items-center justify-center overflow-hidden pt-28 pb-16 border-b border-line">
+    <section className="glow-top relative flex min-h-[100svh] items-center justify-center overflow-hidden pt-32 pb-20">
       <Container className="relative z-10" size="lg">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Columna Izquierda: Copy y CTAs (Renderizado inmediato en SSR para garantizar LCP < 2.5s) */}
           <div className="lg:col-span-7 text-left">
             <div className="mb-4 flex items-center gap-2">
               <span className="eyebrow flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-signal inline-block" />
+                <span className="w-1.5 h-1.5 rounded-full bg-signal inline-block" />
                 PLATAFORMA NEXOBITE · WHATSAPP
               </span>
             </div>
 
             {/* Elemento LCP: Renderizado de inmediato sin opacity-0 ni retrasos de hidratación JS */}
-            <h1 className="mb-6 text-balance text-[2.5rem] font-medium leading-[1.02] tracking-[-0.045em] text-ink sm:text-6xl lg:text-[64px]">
+            <h1 className="mb-8 text-balance text-[2.6rem] leading-[0.95] text-ink sm:text-6xl lg:text-[76px]">
               Tu negocio debería vender, no pasar el día{" "}
               <span className="text-signal">respondiendo mensajes</span>.
             </h1>
@@ -49,7 +49,7 @@ export function PlatformHero() {
 
             <div>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <Button size="lg" variant="signal" asChild className="group rounded-sm font-medium">
+                <Button size="lg" variant="signal" asChild className="group">
                   <a
                     href={whatsappUrl}
                     target="_blank"
@@ -61,12 +61,7 @@ export function PlatformHero() {
                     <FaArrowRight className="ml-2 h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </a>
                 </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  asChild
-                  className="rounded-sm font-medium bg-card hover:border-ink hover:text-ink"
-                >
+                <Button size="lg" asChild>
                   <a href="#como-funciona">Ver cómo funciona</a>
                 </Button>
               </div>

@@ -9,6 +9,7 @@ import { FaCheck, FaArrowRight, FaTimes } from "react-icons/fa";
 import { plans, featureComparison } from "@/lib/plans";
 import { siteConfig } from "@/lib/site-config";
 import { PlanCharts } from "@/components/plan-charts";
+import { PhotoSlot } from "@/components/photo-slot";
 
 
 type ConnectionId = "economica" | "oficial";
@@ -69,28 +70,30 @@ export function PricingSection({
   const connection = connections.find((c) => c.id === connectionId) ?? connections[0];
 
   return (
-    <section id="precios" className="border-b border-line bg-card/30 py-20 sm:py-28">
+    <section id="precios" className="relative overflow-hidden bg-black py-24 sm:py-32">
+      <PhotoSlot asset="planesFondo" fallbackClassName="bg-sheen" />
+      <div className="relative">
       <Container size="lg">
         <AnimatedSection>
-          <div className="mb-3 text-center">
+          <div className="mb-6">
             <span className="eyebrow">{eyebrow}</span>
           </div>
-          <h2 className="mb-4 text-center text-balance display-2 text-ink">
+          <h2 className="mb-6 max-w-4xl text-balance display-2 text-ink">
             Planes claros con{" "}
-            <span className="text-signal">lo que incluyen y lo que cuestan</span>
+            <span className="accent-dim">lo que incluyen y lo que cuestan</span>
           </h2>
-          <p className="mx-auto mb-14 max-w-2xl text-center text-pretty text-base text-ink-soft">
+          <p className="mb-14 max-w-2xl text-pretty text-base text-ink-soft">
             Precios en pesos colombianos (COP), sin costos ocultos: un pago único para dejarlo listo y una mensualidad para mantenerlo funcionando.
           </p>
         </AnimatedSection>
 
         {/* Selector de conexión de WhatsApp */}
         <AnimatedSection delay={100}>
-          <div className="mx-auto mb-10 max-w-3xl">
+          <div className="mb-10 max-w-3xl">
             <div
               role="radiogroup"
               aria-label="Tipo de conexión de WhatsApp"
-              className="grid grid-cols-2 gap-2 rounded-md border border-line p-1"
+              className="glass grid grid-cols-2 gap-1 rounded-full p-1"
             >
               {connections.map((c) => (
                 <button
@@ -99,18 +102,18 @@ export function PricingSection({
                   role="radio"
                   aria-checked={c.id === connectionId}
                   onClick={() => setConnectionId(c.id)}
-                  className={`rounded-sm px-3 py-2.5 text-sm font-medium transition-colors ${
+                  className={`rounded-full px-3 py-2.5 text-sm font-semibold transition-colors ${
                     c.id === connectionId
-                      ? "bg-card text-ink border border-signal/50"
-                      : "text-ink-soft hover:text-ink border border-transparent"
+                      ? "bg-ink text-paper"
+                      : "text-ink-soft hover:text-ink"
                   }`}
                 >
                   {c.label}
                 </button>
               ))}
             </div>
-            <div className="mt-4 rounded-md border border-line bg-card p-5" aria-live="polite">
-              <div className="mb-1 inline-flex items-center gap-1.5 rounded-sm border border-copper/40 bg-copper-soft px-2 py-0.5 font-mono text-micro font-semibold text-copper">
+            <div className="glass mt-3 p-6" aria-live="polite">
+              <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-mono text-micro font-semibold text-ink">
                 {connection.tag}
               </div>
               <p className="mb-3 text-sm text-ink-soft">{connection.summary}</p>
@@ -141,23 +144,21 @@ export function PricingSection({
             {plans.map((p) => (
               <div
                 key={p.id}
-                className={`relative rounded-md flex flex-col justify-between p-6 sm:p-8 transition-all ${
-                  p.highlighted
-                    ? "instrument border border-signal bg-card shadow-xl lg:-translate-y-2"
-                    : "border border-line hover:border-line-strong"
+                className={`glass relative flex flex-col justify-between p-6 sm:p-8 transition-all ${
+                  p.highlighted ? "ring-1 ring-signal lg:-translate-y-2" : ""
                 }`}
               >
                 <div>
                   {p.badge && (
-                    <div className="mb-4 inline-flex items-center gap-1.5 rounded-sm border border-signal/40 bg-signal-soft px-2.5 py-0.5 font-mono text-micro font-semibold text-signal">
-                      <span className="h-1.5 w-1.5 rounded-full bg-signal inline-block" />
+                    <div className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-signal px-3 py-1 font-mono text-micro font-semibold text-on-signal">
+                      <span className="h-1.5 w-1.5 rounded-full bg-on-signal inline-block" />
                       {p.badge}
                     </div>
                   )}
-                  <h3 className="text-xl font-bold text-ink">
+                  <h3 className="text-2xl text-ink">
                     {p.name}
                   </h3>
-                  <p className="text-xs font-mono text-copper mt-1">
+                  <p className="text-xs font-mono text-ink-mute mt-1">
                     {p.subtitle}
                   </p>
                   <p className="text-xs text-ink-soft mt-3 leading-relaxed min-h-[40px]">
@@ -169,13 +170,13 @@ export function PricingSection({
                     <span className="font-mono text-xs text-ink-mute block">
                       Dejarlo listo (pago único):
                     </span>
-                    <div className="font-display font-extrabold text-3xl sm:text-4xl text-ink tnum tracking-tight">
+                    <div className="font-display font-bold text-4xl sm:text-[44px] leading-none text-ink tnum tracking-[0.01em]">
                       {p.setupPrice}
                       <span className="text-xs font-mono text-ink-mute font-normal ml-1">
                         COP
                       </span>
                     </div>
-                    <span className="font-mono text-xs text-signal block pt-1.5">
+                    <span className="font-mono text-xs text-ink block pt-2">
                       + {p.monthlyPrice} COP / mes (Servidor y soporte)
                     </span>
                     <span className="font-mono text-label text-ink-mute block pt-1">
@@ -201,7 +202,7 @@ export function PricingSection({
                 <div>
                   <Button
                     variant={p.highlighted ? "signal" : "outline"}
-                    className="w-full rounded-sm font-medium"
+                    className="w-full"
                     asChild
                   >
                     <a
@@ -230,10 +231,10 @@ export function PricingSection({
         </AnimatedSection>
 
         {/* Botón para alternar la Matriz Comparativa */}
-        <div className="mt-12 text-center">
+        <div className="mt-12">
           <button
             onClick={() => setShowMatrix((prev) => !prev)}
-            className="text-xs font-mono text-ink-soft hover:text-signal underline decoration-signal/40 underline-offset-4 transition-colors"
+            className="text-xs font-mono text-ink-soft hover:text-ink underline decoration-signal underline-offset-4 transition-colors"
           >
             {showMatrix
               ? "▲ Ocultar tabla comparativa detallada"
@@ -244,7 +245,7 @@ export function PricingSection({
         {/* Matriz Comparativa Detallada */}
         {showMatrix && (
           <AnimatedSection delay={100}>
-            <div className="mt-8 overflow-x-auto rounded-md border border-line bg-card">
+            <div className="glass mt-8 overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-line font-mono uppercase text-ink-mute">
                   <tr>
@@ -265,7 +266,7 @@ export function PricingSection({
                       <td className="py-3 px-4 text-center text-ink-soft">
                         {row.start}
                       </td>
-                      <td className="py-3 px-4 text-center text-signal bg-signal-soft/30 font-semibold">
+                      <td className="py-3 px-4 text-center text-ink bg-signal/10 font-semibold">
                         {row.sales}
                       </td>
                       <td className="py-3 px-4 text-center text-ink-soft">
@@ -279,6 +280,7 @@ export function PricingSection({
           </AnimatedSection>
         )}
       </Container>
+      </div>
     </section>
   );
 }

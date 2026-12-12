@@ -16,7 +16,7 @@ export function HeroChat({ instrument = true }: { instrument?: boolean }) {
   return (
     <div
       ref={ref}
-      className={cn("overflow-hidden rounded-md border border-line bg-card", instrument && "instrument shadow-lg")}
+      className={cn("overflow-hidden rounded-md border border-line bg-card", instrument && "instrument border-transparent")}
     >
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <div className="flex items-center gap-2">
@@ -26,7 +26,7 @@ export function HeroChat({ instrument = true }: { instrument?: boolean }) {
           </span>
           <span className="font-mono text-xs font-medium text-ink">WhatsApp de tu negocio</span>
         </div>
-        <span className="rounded-sm border border-line bg-paper px-2 py-0.5 font-mono text-label text-ink-mute">
+        <span className="rounded-full bg-white/5 px-2.5 py-0.5 font-mono text-label text-ink-mute">
           ASISTENTE ACTIVO
         </span>
       </div>
