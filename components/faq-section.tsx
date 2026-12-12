@@ -10,6 +10,8 @@ interface FaqSectionProps {
   titleLead?: string;
   titleAccent?: string;
   intro?: string;
+  /** "light" pinta la sección en blanco para alternar con la anterior. */
+  tone?: "dark" | "light";
 }
 
 /** Preguntas frecuentes (OperatorX): titular a dos tonos a la izquierda y lista con divisores a la derecha. */
@@ -19,9 +21,10 @@ export function FaqSection({
   titleLead = "Preguntas frecuentes sobre la",
   titleAccent = "forma de trabajar y el servicio",
   intro = "Todo lo que necesitas saber sobre tu número, los tiempos, los pagos y el soporte.",
+  tone = "dark",
 }: FaqSectionProps) {
   return (
-    <section id="faq" className="bg-black py-24 sm:py-32">
+    <section id="faq" className={tone === "light" ? "tone-light py-24 sm:py-32" : "bg-black py-24 sm:py-32"}>
       <Container size="lg">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <AnimatedSection className="lg:col-span-5">
@@ -51,7 +54,7 @@ export function FaqSection({
                     <span className="text-base font-medium sm:text-lg">
                       {faq.q}
                     </span>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5 transition-colors group-open:bg-signal group-open:text-on-signal">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-card transition-colors group-open:bg-signal group-open:text-on-signal">
                       <FaPlus className="h-3 w-3 transition-transform duration-300 group-open:rotate-45" />
                     </span>
                   </summary>

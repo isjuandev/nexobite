@@ -4,35 +4,38 @@ import { useState } from "react";
 import { Container } from "@/components/container";
 import { AnimatedSection } from "@/components/animated-section";
 import { Button } from "@/components/ui/button";
-import { FaCheck, FaArrowRight, FaTimes } from "react-icons/fa";
+import { FaCheck, FaArrowRight, FaTimes, FaChevronDown } from "react-icons/fa";
 
 import { plans, featureComparison } from "@/lib/plans";
 import { siteConfig } from "@/lib/site-config";
-import { PlanCharts } from "@/components/plan-charts";
 import { PhotoSlot } from "@/components/photo-slot";
+import { cn } from "@/lib/utils";
 
-
-type ConnectionId = "economica" | "oficial";
+/** Nombre corto del plan ("[01] START" → "Start"). */
+const shortName = (name: string) => {
+  const raw = name.replace(/^\[\d+\]\s*/, "");
+  return raw.charAt(0) + raw.slice(1).toLowerCase();
+};
 
 /**
- * Las dos formas de conectar WhatsApp. Los precios de los planes son los mismos;
- * lo que cambia es el riesgo, los costos de Meta y la verificación requerida.
- * TODO (Usuario): si la conexión oficial tiene un recargo de implementación o mensual,
- * defínelo en `priceNote` y se mostrará bajo el selector.
+ * Las dos formas de conectar WhatsApp. Sirven con cualquier plan y el precio del plan no cambia;
+ * lo que cambia es la seguridad del número y lo que cobra WhatsApp.
  */
-const connections: {
-  id: ConnectionId;
-  label: string;
-  tag: string;
-  summary: string;
-  points: { ok: boolean; text: string }[];
-  priceNote: string | null;
-  whatsappText: string;
-}[] = [
+const connections = [
   {
-    id: "economica",
+    label: "Conexión oficial de WhatsApp",
+    tag: "Recomendada si vendes por WhatsApp",
+    summary: "La vía autorizada por WhatsApp (Meta), la más segura.",
+    points: [
+      { ok: true, text: "Tu número protegido contra bloqueos" },
+      { ok: true, text: "Botones, listas y mensajes oficiales de WhatsApp" },
+      { ok: false, text: "WhatsApp cobra por conversación (se paga aparte, en tu cuenta)" },
+      { ok: false, text: "Hay que verificar tu negocio ante WhatsApp" },
+    ],
+  },
+  {
     label: "Conexión económica",
-    tag: "BAJO COSTO",
+    tag: "Bajo costo",
     summary: "Conectas tu número escaneando un código, sin trámites con WhatsApp.",
     points: [
       { ok: true, text: "Sin cobros extra de WhatsApp por mensajes" },
@@ -40,175 +43,85 @@ const connections: {
       { ok: false, text: "No es la vía oficial: WhatsApp podría limitar o bloquear tu número" },
       { ok: false, text: "Sin botones ni mensajes preaprobados de WhatsApp" },
     ],
-    priceNote: null,
-    whatsappText: "Prefiero la conexión económica.",
-  },
-  {
-    id: "oficial",
-    label: "Conexión oficial de WhatsApp",
-    tag: "RECOMENDADA SI WHATSAPP ES CLAVE PARA TUS VENTAS",
-    summary: "La vía autorizada por WhatsApp (Meta), la más segura.",
-    points: [
-      { ok: true, text: "Tu número protegido contra bloqueos" },
-      { ok: true, text: "Botones, listas y mensajes oficiales de WhatsApp" },
-      { ok: true, text: "Más estable y con soporte de WhatsApp" },
-      { ok: false, text: "WhatsApp cobra por conversación (se paga aparte, en tu cuenta)" },
-      { ok: false, text: "Hay que verificar tu negocio ante WhatsApp" },
-    ],
-    priceNote: null,
-    whatsappText: "Prefiero la conexión oficial de WhatsApp.",
   },
 ];
 
-export function PricingSection({
-  eyebrow = "[04] PLANES",
-}: {
-  eyebrow?: string;
-}) {
+export function PricingSection({ eyebrow = "[04] PLANES" }: { eyebrow?: string }) {
   const [showMatrix, setShowMatrix] = useState(false);
-  const [connectionId, setConnectionId] = useState<ConnectionId>("economica");
-  const connection = connections.find((c) => c.id === connectionId) ?? connections[0];
 
   return (
     <section id="precios" className="relative overflow-hidden bg-black py-24 sm:py-32">
       <PhotoSlot asset="planesFondo" fallbackClassName="bg-sheen" />
+      <div className="absolute inset-0 bg-black/70" aria-hidden="true" />
       <div className="relative">
-      <Container size="lg">
-        <AnimatedSection>
-          <div className="mb-6">
-            <span className="eyebrow">{eyebrow}</span>
-          </div>
-          <h2 className="mb-6 max-w-4xl text-balance display-2 text-ink">
-            Planes claros con{" "}
-            <span className="accent-dim">lo que incluyen y lo que cuestan</span>
-          </h2>
-          <p className="mb-14 max-w-2xl text-pretty text-base text-ink-soft">
-            Precios en pesos colombianos (COP), sin costos ocultos: un pago único para dejarlo listo y una mensualidad para mantenerlo funcionando.
-          </p>
-        </AnimatedSection>
+        <Container size="lg">
+          <AnimatedSection>
+            <span className="eyebrow mb-6 block">{eyebrow}</span>
+            <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
+              <h2 className="text-balance display-2 text-ink lg:col-span-7">
+                Planes claros, <span className="accent-dim">en pesos colombianos</span>
+              </h2>
+              <p className="max-w-md text-pretty text-base text-ink-soft lg:col-span-4 lg:col-start-9">
+                Pagas una vez para dejarlo listo y una mensualidad para mantenerlo funcionando. Sin costos ocultos.
+              </p>
+            </div>
+          </AnimatedSection>
 
-        {/* Selector de conexión de WhatsApp */}
-        <AnimatedSection delay={100}>
-          <div className="mb-10 max-w-3xl">
-            <div
-              role="radiogroup"
-              aria-label="Tipo de conexión de WhatsApp"
-              className="glass grid grid-cols-2 gap-1 rounded-full p-1"
-            >
-              {connections.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={c.id === connectionId}
-                  onClick={() => setConnectionId(c.id)}
-                  className={`rounded-full px-3 py-2.5 text-sm font-semibold transition-colors ${
-                    c.id === connectionId
-                      ? "bg-ink text-paper"
-                      : "text-ink-soft hover:text-ink"
-                  }`}
+          {/* Planes */}
+          <AnimatedSection delay={150}>
+            <div className="stagger grid items-stretch gap-3 lg:grid-cols-3">
+              {plans.map((p) => (
+                <article
+                  key={p.id}
+                  className={cn("glass relative flex flex-col p-6 sm:p-8", p.highlighted && "ring-1 ring-signal")}
                 >
-                  {c.label}
-                </button>
-              ))}
-            </div>
-            <div className="glass mt-3 p-6" aria-live="polite">
-              <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-mono text-micro font-semibold text-ink">
-                {connection.tag}
-              </div>
-              <p className="mb-3 text-sm text-ink-soft">{connection.summary}</p>
-              <ul className="grid gap-2 sm:grid-cols-2">
-                {connection.points.map((p) => (
-                  <li key={p.text} className="flex items-start gap-2 text-xs text-ink-soft">
-                    {p.ok ? (
-                      <FaCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-signal" />
-                    ) : (
-                      <FaTimes className="mt-0.5 h-3.5 w-3.5 shrink-0 text-copper" />
-                    )}
-                    <span>{p.text}</span>
-                  </li>
-                ))}
-              </ul>
-              {connection.priceNote && (
-                <p className="mt-3 border-t border-line pt-3 font-mono text-xs text-signal">
-                  {connection.priceNote}
-                </p>
-              )}
-            </div>
-          </div>
-        </AnimatedSection>
-
-        {/* 3 Planes con Jerarquía Asimétrica */}
-        <AnimatedSection delay={150}>
-          <div className="stagger grid gap-6 lg:grid-cols-3 items-stretch">
-            {plans.map((p) => (
-              <div
-                key={p.id}
-                className={`glass relative flex flex-col justify-between p-6 sm:p-8 transition-all ${
-                  p.highlighted ? "ring-1 ring-signal lg:-translate-y-2" : ""
-                }`}
-              >
-                <div>
-                  {p.badge && (
-                    <div className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-signal px-3 py-1 font-mono text-micro font-semibold text-on-signal">
-                      <span className="h-1.5 w-1.5 rounded-full bg-on-signal inline-block" />
-                      {p.badge}
-                    </div>
-                  )}
-                  <h3 className="text-2xl text-ink">
-                    {p.name}
-                  </h3>
-                  <p className="text-xs font-mono text-ink-mute mt-1">
-                    {p.subtitle}
-                  </p>
-                  <p className="text-xs text-ink-soft mt-3 leading-relaxed min-h-[40px]">
-                    {p.target}
-                  </p>
-
-                  {/* Precios desglosados */}
-                  <div className="my-6 py-5 border-y border-line space-y-1">
-                    <span className="font-mono text-xs text-ink-mute block">
-                      Dejarlo listo (pago único):
-                    </span>
-                    <div className="font-display font-bold text-4xl sm:text-[44px] leading-none text-ink tnum tracking-[0.01em]">
-                      {p.setupPrice}
-                      <span className="text-xs font-mono text-ink-mute font-normal ml-1">
-                        COP
+                  <div className="mb-6 flex min-h-7 items-start justify-between gap-3">
+                    <span className="font-mono text-xs text-ink-mute">{p.name.match(/^\[\d+\]/)?.[0]}</span>
+                    {p.badge && (
+                      <span
+                        className={cn(
+                          "rounded-full px-3 py-1 text-right font-mono text-micro font-semibold",
+                          p.highlighted ? "bg-signal text-on-signal" : "bg-white/10 text-ink"
+                        )}
+                      >
+                        {p.badge}
                       </span>
+                    )}
+                  </div>
+
+                  <h3 className="text-4xl leading-none text-ink">
+                    <span className="sr-only">Plan </span>
+                    {shortName(p.name)}
+                  </h3>
+                  <p className="mt-2 text-sm font-medium text-ink">{p.subtitle}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{p.target}</p>
+
+                  <div className="my-8 border-y border-white/10 py-6">
+                    <div className="font-display text-[44px] font-bold leading-none tracking-[0.01em] text-ink tnum">
+                      {p.setupPrice}
                     </div>
-                    <span className="font-mono text-xs text-ink block pt-2">
-                      + {p.monthlyPrice} COP / mes (Servidor y soporte)
-                    </span>
-                    <span className="font-mono text-label text-ink-mute block pt-1">
-                      ⏱ Entrega: {p.timeframe}
-                    </span>
+                    <p className="mt-2 font-mono text-xs text-ink-mute">Pago único para dejarlo listo · COP</p>
+                    <p className="mt-4 text-base text-ink">
+                      + <span className="font-semibold tnum">{p.monthlyPrice}</span>
+                      <span className="text-ink-soft"> al mes (servidor y soporte)</span>
+                    </p>
+                    <p className="mt-1 text-sm text-ink-soft">
+                      Listo en <span className="text-ink tnum">{p.timeframe}</span>
+                    </p>
                   </div>
 
-                  {/* Lista de Entregables */}
-                  <div className="space-y-2.5 mb-8">
-                    <span className="font-mono text-xs text-ink-mute uppercase tracking-wider block mb-2">
-                      Qué incluye:
-                    </span>
-                    {p.features.map((feat, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-xs text-ink-soft">
-                        <FaCheck className="h-3.5 w-3.5 text-signal shrink-0 mt-0.5" />
+                  <ul className="mb-8 space-y-3">
+                    {p.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                        <FaCheck className="mt-1 h-3 w-3 shrink-0 text-signal" aria-hidden="true" />
                         <span>{feat}</span>
-                      </div>
+                      </li>
                     ))}
-                  </div>
-                </div>
+                  </ul>
 
-                {/* CTA */}
-                <div>
-                  <Button
-                    variant={p.highlighted ? "signal" : "outline"}
-                    className="w-full"
-                    asChild
-                  >
+                  <Button variant={p.highlighted ? "signal" : "default"} size="lg" className="mt-auto w-full" asChild>
                     <a
-                      href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
-                        `${p.whatsappMessage} ${connection.whatsappText}`
-                      )}`}
+                      href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(p.whatsappMessage)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-analytics-event="whatsapp_click"
@@ -217,69 +130,98 @@ export function PricingSection({
                       <FaArrowRight className="ml-2 h-3 w-3" />
                     </a>
                   </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </AnimatedSection>
+                </article>
+              ))}
+            </div>
+          </AnimatedSection>
 
-        {/* Comparación visual: costo del primer año y tiempo de entrega */}
-        <AnimatedSection delay={100}>
-          <div className="mt-12">
-            <PlanCharts />
-          </div>
-        </AnimatedSection>
-
-        {/* Botón para alternar la Matriz Comparativa */}
-        <div className="mt-12">
-          <button
-            onClick={() => setShowMatrix((prev) => !prev)}
-            className="text-xs font-mono text-ink-soft hover:text-ink underline decoration-signal underline-offset-4 transition-colors"
-          >
-            {showMatrix
-              ? "▲ Ocultar tabla comparativa detallada"
-              : "▼ Comparar los planes en detalle"}
-          </button>
-        </div>
-
-        {/* Matriz Comparativa Detallada */}
-        {showMatrix && (
+          {/* Tipo de conexión: informativo, aplica a cualquier plan */}
           <AnimatedSection delay={100}>
-            <div className="glass mt-8 overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-line font-mono uppercase text-ink-mute">
+            <div className="mt-16">
+              <div className="mb-8 grid gap-4 lg:grid-cols-12 lg:items-end">
+                <h3 className="text-3xl leading-none text-ink sm:text-4xl lg:col-span-7">
+                  Dos formas de conectar tu WhatsApp
+                </h3>
+                <p className="max-w-md text-sm text-ink-soft lg:col-span-4 lg:col-start-9">
+                  Funcionan con cualquier plan y el precio del plan no cambia. Te ayudamos a elegir la que te conviene.
+                </p>
+              </div>
+              <div className="grid gap-3 md:grid-cols-2">
+                {connections.map((c) => (
+                  <div key={c.label} className="glass p-6 sm:p-8">
+                    <span className="mb-4 inline-block rounded-full bg-white/10 px-3 py-1 font-mono text-micro font-semibold uppercase text-ink">
+                      {c.tag}
+                    </span>
+                    <h4 className="mb-2 text-xl leading-tight text-ink">{c.label}</h4>
+                    <p className="mb-5 text-sm text-ink-soft">{c.summary}</p>
+                    <ul className="space-y-2.5">
+                      {c.points.map((pt) => (
+                        <li key={pt.text} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                          {pt.ok ? (
+                            <FaCheck className="mt-1 h-3 w-3 shrink-0 text-signal" aria-hidden="true" />
+                          ) : (
+                            <FaTimes className="mt-1 h-3 w-3 shrink-0 text-ink-mute" aria-hidden="true" />
+                          )}
+                          <span>
+                            <span className="sr-only">{pt.ok ? "Ventaja: " : "A tener en cuenta: "}</span>
+                            {pt.text}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </AnimatedSection>
+
+          {/* Comparación detallada, plegada */}
+          <div className="mt-10">
+            <button
+              type="button"
+              aria-expanded={showMatrix}
+              onClick={() => setShowMatrix((prev) => !prev)}
+              className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-white/10"
+            >
+              {showMatrix ? "Ocultar la comparación" : "Comparar los planes punto por punto"}
+              <FaChevronDown
+                className={cn("h-3 w-3 transition-transform duration-300", showMatrix && "rotate-180")}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+
+          {showMatrix && (
+            <div className="glass stagger-enter mt-4 overflow-x-auto">
+              <table className="w-full min-w-[560px] text-left text-sm">
+                <thead className="border-b border-white/10 font-mono text-xs uppercase text-ink-mute">
                   <tr>
-                    <th className="py-3 px-4 font-medium">Capacidad / Entregable</th>
-                    <th className="py-3 px-4 font-medium text-center">[01] START</th>
-                    <th className="py-3 px-4 font-medium text-center text-signal">
-                      [02] SALES
-                    </th>
-                    <th className="py-3 px-4 font-medium text-center">[03] SCALE</th>
+                    <th scope="col" className="px-5 py-4 font-medium">Qué incluye</th>
+                    {plans.map((p) => (
+                      <th
+                        key={p.id}
+                        scope="col"
+                        className={cn("px-5 py-4 text-center font-medium", p.highlighted && "text-ink")}
+                      >
+                        {shortName(p.name)}
+                      </th>
+                    ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-line font-mono">
-                  {featureComparison.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-paper/40">
-                      <td className="py-3 px-4 text-ink font-sans font-medium">
-                        {row.name}
-                      </td>
-                      <td className="py-3 px-4 text-center text-ink-soft">
-                        {row.start}
-                      </td>
-                      <td className="py-3 px-4 text-center text-ink bg-signal/10 font-semibold">
-                        {row.sales}
-                      </td>
-                      <td className="py-3 px-4 text-center text-ink-soft">
-                        {row.scale}
-                      </td>
+                <tbody className="divide-y divide-white/10">
+                  {featureComparison.map((row) => (
+                    <tr key={row.name}>
+                      <th scope="row" className="px-5 py-3.5 font-medium text-ink">{row.name}</th>
+                      <td className="px-5 py-3.5 text-center text-ink-soft">{row.start}</td>
+                      <td className="bg-signal/10 px-5 py-3.5 text-center font-semibold text-ink">{row.sales}</td>
+                      <td className="px-5 py-3.5 text-center text-ink-soft">{row.scale}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          </AnimatedSection>
-        )}
-      </Container>
+          )}
+        </Container>
       </div>
     </section>
   );

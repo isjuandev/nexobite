@@ -255,7 +255,7 @@ Los eyebrows se numeran solo con las secciones visibles.
 1. **Hero** (`home-hero.tsx`, negro, `heroHome` + `photo-veil`) — contenido abajo: chip `DIAGNÓSTICO GRATIS` y ubicación; h1 `.display-1` a todo el ancho; CTAs `signal` + píldora blanca a la izquierda; párrafo y chips a la derecha. Debajo, `ProjectTrack`: 4 tarjetas `.instrument` con barra naranja que se dibuja, icono redondo y check.
 2. **`[01] SOLUCIONES`** (`#soluciones`) — tarjeta blanca (`tone-light`) sobre la foto `introFondo` con el h2; después, una tarjeta por solución que se **apila al hacer scroll** (`lg:sticky`, `top` escalonado 28px): `.0N /`, nombre en Clash grande, resumen, flecha redonda y foto (`zoom-media`) con el icono como respaldo.
 3. **`[02] ¿QUÉ NECESITAS RESOLVER?`** (`#retos`, blanco) — 6 tarjetas-enlace con icono negro redondo (naranja al hover) y el reto entre comillas.
-4. **`[03] COSTO DEL TRABAJO MANUAL`** (`#costo`, negro con `calculadoraFondo`) — texto a la izquierda; calculadora en `.glass` a la derecha con resultados en tarjetas negras y cifras Clash. Las cifras las pone el visitante.
+4. **`[03] COSTO DEL TRABAJO MANUAL`** (`#costo`, negro con `calculadoraFondo` bajo un velo `bg-black/60`) — texto a la izquierda; calculadora en `.glass` a la derecha con resultados en tarjetas negras y cifras Clash. Las cifras las pone el visitante.
 5. **`[04] CÓMO TRABAJAMOS`** (`#como-trabajamos`, blanco) — 4 tarjetas de paso y franja negra *Pago en dos partes*.
 6. **Casos** (`#casos`) — oculta mientras `lib/cases.ts` esté vacío.
 7. **`[05] PRODUCTO PROPIO`** (`#plataforma`, `bg-sheen`) — checklist con divisores, CTA `signal`, `HeroChat` dentro de `.glass`.
@@ -265,12 +265,15 @@ Los eyebrows se numeran solo con las secciones visibles.
 11. **Footer** (negro, `footerFondo`) — logo, párrafo grande y contacto; enlaces de soluciones grandes en Clash mayúsculas con `.roll`; redes en botones redondos; enlaces legales y la palabra "Nexobite" gigante (`aria-hidden`, blanco al 6 %).
 
 ### Plataforma NexoBite (`app/plataforma`)
-1. **Hero** (`platform-hero.tsx`, `glow-top`, `100svh`) — h1 Clash con frase en `signal`, badges, CTA `signal` + píldora blanca, simulador `.instrument`.
-2. **`[01] EL PROBLEMA`** (blanco) — línea de tiempo de una venta en una tarjeta `card` (pistas *a mano* en `alert` y *con NexoBite* en `signal`, resultado positivo en tarjeta negra); debajo, 2 tarjetas *antes / después* con título Clash.
-3. **`[02] CÓMO FUNCIONA`** (negro) — diagrama de flujo con tarjetas sin borde; la etapa del asistente es una tarjeta naranja con texto negro; 3 pasos en tarjetas.
-4. **`[03] MÍRALO EN ACCIÓN`** (blanco) — pestañas en píldora (activa negra) y simulador.
-5. **`[04] PLANES`** (negro, `planesFondo` o `bg-sheen`) — selector de conexión en píldora sobre `.glass`; 3 planes en `.glass` (el recomendado con anillo `signal` y etiqueta naranja); `PlanCharts` y matriz en `.glass`. Precios de `lib/plans.ts`.
-6. **`[05] TUS DUDAS`** y **`[06] HABLEMOS`**: igual que en la home.
+Simplificada el 2026-12-11: cinco bloques que alternan negro y blanco, con una idea cada uno.
+1. **Hero** (`platform-hero.tsx`, negro, `glow-top`) — h1 *Tu WhatsApp responde solo.* **Tu equipo vende.** (en `signal`), párrafo corto, 3 badges, CTA `signal` a WhatsApp + píldora blanca *Ver planes y precios* (`#precios`) y simulador `HeroChat` (`.instrument`, burbujas sin borde y chips en píldora).
+2. **`[01] QUÉ HACE POR TI`** (`platform-benefits.tsx`, `#como-funciona`, blanco) — 3 tarjetas: *Contesta al instante*, *Detecta quién quiere comprar*, *Ordena todo en una pantalla*. Cada una con icono negro redondo, una frase y el contraste *Antes* (`bg-paper`) / *Con NexoBite* (`bg-ink`). Debajo, franja con los canales (WhatsApp, web, Instagram).
+3. **`[02] MÍRALO EN ACCIÓN`** (`product-demo.tsx`, `#demo`, negro, carga diferida) — pestañas en píldora y simulador con el registro final en *Tu pantalla de control*.
+4. **`[03] CÓMO EMPEZAMOS`** (`platform-steps.tsx`, blanco) — 3 pasos y el plazo (5 a 25 días hábiles).
+5. **`[04] PLANES`** (`pricing-section.tsx`, `#precios`, negro con `planesFondo` bajo un velo `bg-black/70` (`bg-sheen` sin foto), carga diferida) — 3 planes en `.glass` (nombre corto, precio único en Clash 44px, mensualidad, plazo, lo que incluye y CTA; el recomendado con anillo `signal`). Debajo, *Dos formas de conectar tu WhatsApp* (oficial y económica, informativo, no cambia el precio) y la comparación punto por punto plegada.
+6. **`[05] TUS DUDAS`** (`FaqSection tone="light"`) y **`[06] HABLEMOS`** (`CtaSection`).
+
+Se quitaron la línea de tiempo de una venta (`platform-problem.tsx`), el diagrama de flujo (`platform-flow.tsx`) y los gráficos de planes (`plan-charts.tsx`): repetían lo que ya dicen los beneficios y los precios.
 
 ### Pricing
 Start `$1.190.000` + `$140.000`/mes; Sales `$1.890.000` + `$220.000`/mes; Scale `$3.490.000` + `$290.000`/mes. Sin precios tachados, descuentos ni escasez ficticia.
@@ -279,15 +282,14 @@ Start `$1.190.000` + `$140.000`/mes; Sales `$1.890.000` + `$220.000`/mes; Scale 
 Botón flotante circular de 56px (`signal`). Sin cambios con la v8.
 
 ### Páginas de solución (`app/soluciones/[slug]`)
-Plantilla `components/service-page.tsx` + `lib/services.ts`:
-1. **Hero** (`glow-top`, `90svh`) — h1 Clash con frase en `signal`, badges, CTA `signal` + píldora blanca, maqueta `.instrument` (`service-mockups.tsx`, leyenda "Maqueta ilustrativa").
-2. **`[01] EL PROBLEMA`** (blanco) — 3 tarjetas con icono negro redondo.
-3. **`[02] LO QUE INCLUYE`** (negro) — 6 tarjetas con check.
-4. **`[03] CÓMO TRABAJAMOS`** (`#proceso`, blanco) — 3 pasos con chip píldora y `ENTREGABLE`.
-5. **Precios** (`bg-sheen`) — *Cómo cotizamos* en tarjetas `.glass`; recuadros hacia `/plataforma` o el Plan Scale.
-6. **`[05] TUS DUDAS`**, **`[06] HABLEMOS`** y **`[07] OTRAS SOLUCIONES`** (blanco, tarjetas con icono que se vuelve naranja al hover).
+Plantilla `components/service-page.tsx` + contenido en `lib/services.ts` (cambia solo `lib/services.ts` para editar una solución). Simplificada el 2026-12-11; alterna negro y blanco:
+1. **Hero** (negro, `glow-top`, `90svh`) — eyebrow con la categoría, h1 Clash con frase en `signal`, párrafo, badges, CTA `signal` a WhatsApp + píldora blanca *Cómo trabajamos y precios* (`#proceso`) y maqueta `.instrument` (`service-mockups.tsx`, leyenda "Maqueta ilustrativa").
+2. **`[01] EL RETO`** (blanco) — 3 tarjetas con icono negro redondo, número, título y descripción.
+3. **`[02] LO QUE RECIBES`** (`#incluye`, negro) — lista en dos columnas con divisores y check naranja redondo.
+4. **`[03] CÓMO TRABAJAMOS`** (`#proceso`, blanco) — 3 pasos (chip en píldora, título, descripción y lo que recibes) y, en la misma sección, la franja negra *¿Cuánto cuesta?* (`#precios`: diagnóstico gratis, propuesta por escrito, pago en dos partes; sin precios inventados). En Automatización e IA y Páginas web, un recuadro hacia la plataforma o el Plan Scale con precios de `lib/plans.ts`.
+5. **`[04] TUS DUDAS`**, **`[05] HABLEMOS`** y **`[06] OTRAS SOLUCIONES`** (tarjetas-enlace con icono que se vuelve naranja al hover).
 
-El encabezado de sección (`SectionHeading`) pone el h2 a la izquierda y el párrafo en la columna derecha.
+`pricing: "plans"` en `lib/services.ts` añade `PricingSection` después del paso 4. El encabezado de sección (`SectionHeading`) pone el h2 a la izquierda y el párrafo a la derecha. Cada página emite `Service`, `BreadcrumbList` y `FAQPage` en JSON-LD.
 
 ### Páginas legales
 Hero negro con `glow-top`, h1 Clash con `.accent-dim`; contenido en sección blanca con tarjetas `card` e icono negro redondo; caja de contacto negra con botones píldora.
@@ -329,6 +331,8 @@ Presentaciones a pantalla completa, `noindex`, con **estilo propio** que no sigu
 | --- | --- |
 | 2026-10-15 | Auditoría v6.1: eliminados `ParticleField`, componentes huérfanos, utilidades y badges sin uso; tamaños mono a `text-micro`/`text-label`. |
 | 2026-12-11 | v7.0 "Operaciones": negro cálido, naranja del logo, arena, Geist / Geist Mono, radios 6/10/16, cruces de registro. |
+| 2026-12-11 | Páginas de solución simplificadas: *Cómo trabajamos* y *Cómo cotizamos* se unen en una sola sección; *Lo que incluye* pasa a lista en dos columnas; sin la etiqueta "CUELLO"; numeración `[01]`–`[06]`. |
+| 2026-12-11 | `/plataforma` simplificada: 5 bloques (beneficios con antes/después, demo, pasos, planes, dudas); se eliminan `platform-problem`, `platform-flow` y `plan-charts`; `FaqSection` acepta `tone="light"`. |
 | 2026-12-11 | **v8.0 "Estudio"** (clon visual de operatorx.framer.website, rama `feat/clon-visual-operatorx`): secciones negro/blanco con `.tone-light`; Clash Grotesk + Inter + Geist Mono; radio único de 4px; botones píldora; tarjetas sin borde; `.glass`; titulares en dos tonos (`.accent-dim`); `.instrument` sin cruces; header de 72px con números y `.roll`; tarjetas apiladas en soluciones; footer con palabra gigante; espacios de foto (`PhotoSlot`). Se eliminan las reglas "solo modo oscuro" y "sin píldoras". Contenido, enlaces, eventos de analítica y SEO verificados idénticos contra `docs/clones/operatorx/contenido-antes/`. |
 
 **Pendiente:** las fotos de `lib/visual-assets.ts` (lista en `docs/clones/operatorx/IMAGENES-PENDIENTES.md`). Las imágenes OG (`app/_og`) siguen con la paleta y tipografía anteriores (Satori necesita TTF; Clash Grotesk se descargó solo en woff2). El panel abierto del chat sigue con los colores del canal webchat del SaaS.

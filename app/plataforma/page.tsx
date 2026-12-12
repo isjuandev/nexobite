@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { Header } from "@/components/header";
 import { PlatformHero } from "@/components/platform-hero";
-import { PlatformProblem } from "@/components/platform-problem";
-import { PlatformFlow } from "@/components/platform-flow";
+import { PlatformBenefits } from "@/components/platform-benefits";
+import { PlatformSteps } from "@/components/platform-steps";
 import { FaqSection } from "@/components/faq-section";
 import { CtaSection } from "@/components/cta-section";
 import { Footer } from "@/components/footer";
@@ -39,11 +39,12 @@ export default function PlatformPage() {
     <main className="min-h-screen bg-paper text-ink">
       <Header />
       <PlatformHero />
-      <PlatformProblem />
-      <PlatformFlow />
+      <PlatformBenefits />
       <ProductDemo />
+      <PlatformSteps />
       <PricingSection />
       <FaqSection
+        tone="light"
         eyebrow="[05] TUS DUDAS"
         titleLead="Preguntas frecuentes sobre"
         titleAccent="la plataforma"
