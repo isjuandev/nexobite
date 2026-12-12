@@ -11,7 +11,7 @@ const diagnosisUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponen
 export function HomeHero() {
   return (
     <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-black text-white">
-      <PhotoSlot asset="heroHome" sizes="(orientation: portrait) 150svh, 100vw" priority fallbackClassName="glow-top" />
+      <PhotoSlot asset="heroHome" sizes="max(150svh, 100vw)" priority fallbackClassName="glow-top" />
       <div className="photo-veil absolute inset-0" aria-hidden="true" />
 
       <Container className="relative grid items-end gap-6 pt-32 pb-8 sm:pb-16 lg:grid-cols-12 lg:gap-8">

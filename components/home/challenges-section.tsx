@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { IconType } from "react-icons";
-import { FaArrowRight, FaExchangeAlt, FaWhatsapp, FaGlobe, FaCode, FaRedo, FaCompass } from "react-icons/fa";
+import { FaArrowRight, FaExchangeAlt, FaWhatsapp, FaGlobe, FaCode, FaRedo } from "react-icons/fa";
+import { PhotoSlot } from "@/components/photo-slot";
+import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/container";
 import { AnimatedSection } from "@/components/animated-section";
 
@@ -35,54 +37,65 @@ const challenges: { icon: IconType; text: string; href: string; cta: string }[] 
     href: "/soluciones/automatizacion-e-ia",
     cta: "Automatización e IA",
   },
-  {
-    icon: FaCompass,
-    text: "No sé qué necesito, pero sé que algo no está funcionando.",
-    href: "#contacto",
-    cta: "Diagnóstico gratis",
-  },
 ];
 
-/** Entradas por reto (sección blanca, como "Our work" de OperatorX): el visitante se reconoce en un problema. */
 export function ChallengesSection({ eyebrow }: { eyebrow: string }) {
   return (
-    <section id="retos" className="tone-light py-24 sm:py-32">
+    <section id="retos" className="tone-light py-20 sm:py-24 lg:py-28">
       <Container size="lg">
-        <AnimatedSection>
-          <div className="mb-6">
+        <AnimatedSection className="grid gap-8 lg:grid-cols-[5fr_6fr] lg:grid-rows-[auto_1fr] lg:gap-x-[6%] lg:gap-y-10">
+          <div>
             <span className="eyebrow">{eyebrow}</span>
-          </div>
-          <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
-            <h2 className="text-balance display-2 text-ink lg:col-span-7">
+            <h2 className="display-2 mt-6 text-balance text-ink">
               Empieza por el problema,{" "}
               <span className="accent-dim">no por la tecnología</span>
             </h2>
-            <p className="max-w-md text-pretty text-base text-ink-soft lg:col-span-4 lg:col-start-9">
+            <p className="mt-5 max-w-md text-pretty text-base text-ink-soft">
               Elige la frase que más se parece a lo que vive tu empresa.
             </p>
           </div>
-        </AnimatedSection>
 
-        <AnimatedSection delay={150}>
-          <ul className="stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="stagger flex flex-col divide-y divide-line border-y border-line lg:col-start-2 lg:row-span-2 lg:row-start-1">
             {challenges.map((c) => (
-              <li key={c.text}>
+              <li key={c.href} className="flex flex-1">
                 <Link
                   href={c.href}
-                  className="group grid h-full grid-cols-[auto_1fr] gap-x-4 rounded-md bg-card p-5 transition-colors hover:bg-line sm:flex sm:min-h-[280px] sm:flex-col sm:p-8"
+                  className="group flex w-full items-center gap-3 py-5 focus-visible:outline-2 focus-visible:outline-signal sm:gap-5 sm:py-6"
                 >
-                  <span className="row-span-2 flex h-10 w-10 sm:mb-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-ink text-paper transition-colors group-hover:bg-signal group-hover:text-on-signal">
-                    <c.icon className="h-4 w-4" aria-hidden="true" />
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-paper transition-colors group-hover:bg-signal group-hover:text-on-signal group-focus-visible:bg-signal group-focus-visible:text-on-signal sm:size-12">
+                    <c.icon className="size-4 sm:size-5" aria-hidden="true" />
                   </span>
-                  <span className="flex-1 text-base sm:text-xl font-medium leading-snug text-ink">&ldquo;{c.text}&rdquo;</span>
-                  <span className="mt-3 sm:mt-8 inline-flex items-center gap-2 font-mono text-label uppercase tracking-[0.05em] text-ink">
-                    {c.cta}
-                    <FaArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  <span className="flex-1">
+                    <span className="block text-pretty text-base font-medium leading-snug text-ink sm:text-xl">
+                      &ldquo;{c.text}&rdquo;
+                    </span>
+                    <span className="mt-2 block font-mono text-label uppercase tracking-[0.05em] text-ink-soft">
+                      {c.cta}
+                    </span>
                   </span>
+                  <FaArrowRight
+                    className="mr-1 size-4 shrink-0 -rotate-45 motion-safe:transition-transform group-hover:rotate-0 group-focus-visible:rotate-0"
+                    aria-hidden="true"
+                  />
                 </Link>
               </li>
             ))}
           </ul>
+
+          <Link
+            href="#contacto"
+            className="group relative isolate flex min-h-60 flex-col items-start justify-end gap-6 overflow-hidden rounded-md bg-ink p-6 text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal sm:p-8"
+          >
+            <PhotoSlot asset="contactoFondo" useMobileSource={false} sizes="(min-width: 1024px) 42vw, 100vw" className="-z-20" />
+            <span className="absolute inset-0 -z-10 bg-linear-to-r from-black/90 via-black/65 to-transparent" />
+            <span className="max-w-[75%] text-pretty text-xl font-medium leading-snug sm:max-w-[17rem] sm:text-2xl">
+              &ldquo;No sé qué necesito, pero sé que algo no está funcionando.&rdquo;
+            </span>
+            <span className={buttonVariants({ variant: "signal", className: "group-hover:bg-signal-deep" })}>
+              Diagnóstico gratis
+              <FaArrowRight aria-hidden="true" />
+            </span>
+          </Link>
         </AnimatedSection>
       </Container>
     </section>

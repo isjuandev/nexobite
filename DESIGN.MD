@@ -247,14 +247,14 @@ Mono 12px en mayúsculas, `ink-mute`, numerado entre corchetes: `[01] SOLUCIONES
 Píldoras mono de 12px con punto de color: `.b-active` / `.b-completed` (naranja), `.b-waiting` (neutro).
 
 ### Espacios de imagen (`PhotoSlot` + `lib/visual-assets.ts`)
-Cada foto del diseño es una entrada de `visualAssets` (`heroHome`, `introFondo`, `servicioSoftware`, `servicioWeb`, `servicioAutomatizacion`, `servicioIntegracion`, `calculadoraFondo`, `planesFondo`, `contactoFondo`, `footerFondo`). Con `src: null` se dibuja el fondo de respaldo; con una ruta, `next/image` con `fill` y `object-cover`. En formato vertical se solicita una imagen de portada de 150svh de ancho para conservar la nitidez del recorte. En contacto se centra el vidrio en pantallas de menos de 1024px. El inventario de las diez imágenes ilustrativas generadas con IA está en `docs/clones/operatorx/IMAGENES-PENDIENTES.md`.
+Cada foto del diseño es una entrada de `visualAssets` (`heroHome`, `introFondo`, `servicioSoftware`, `servicioWeb`, `servicioAutomatizacion`, `servicioIntegracion`, `calculadoraFondo`, `planesFondo`, `contactoFondo`, `footerFondo`). Con `src: null` se dibuja el fondo de respaldo; con una ruta, `next/image` con `fill` y `object-cover`. El navegador elige la variante vertical con `picture` y `mobileSrc` por debajo de 768 px. La portada usa la proporción de la pantalla (hasta 4:5) y planes cambia por debajo de 1024 px al apilarse las tarjetas. La tarjeta de diagnóstico conserva la foto horizontal con `useMobileSource={false}`. El inventario de las diez fotos ilustrativas y sus seis variantes está en `docs/clones/operatorx/IMAGENES-PENDIENTES.md`.
 
 ### Home de soluciones (orden en `app/page.tsx`)
 Los eyebrows se numeran solo con las secciones visibles.
 
 1. **Hero** (`home-hero.tsx`, negro, `heroHome` + `photo-veil`) — ubicación y h1 fijo a la izquierda. A la derecha van el párrafo y los dos botones. En móvil se apilan sobre la foto. El hero da paso directo a Soluciones.
 2. **`[01] SOLUCIONES`** (`#soluciones`) — tarjeta blanca (`tone-light`) sobre la foto `introFondo` con el h2; después, una tarjeta por solución que se **apila al hacer scroll** (desde 1024 × 700 px, `top` de 90px escalonado cada 22px): `.0N /`, nombre en Clash grande, resumen, flecha redonda y foto (`zoom-media`) con el icono como respaldo.
-3. **`[02] ¿QUÉ NECESITAS RESOLVER?`** (`#retos`, blanco) — 6 tarjetas-enlace con icono negro redondo (naranja al hover) y el reto entre comillas. En móvil se compactan en filas.
+3. **`[02] ¿QUÉ NECESITAS RESOLVER?`** (`#retos`, blanco) — 5 retos en filas con divisores, iconos circulares y flechas. A la izquierda, el título y la invitación al diagnóstico sobre la foto `contactoFondo` con botón naranja hacia `#contacto`. En móvil, la invitación cierra la lista.
 4. **`[03] COSTO DEL TRABAJO MANUAL`** (`#costo`, negro con `calculadoraFondo` bajo un velo `bg-black/60`) — texto a la izquierda; calculadora en `.glass` a la derecha con resultados en tarjetas negras y cifras Clash. Las cifras las pone el visitante.
 5. **`[04] CÓMO TRABAJAMOS`** (`#como-trabajamos`, blanco) — 4 tarjetas con una barra naranja que se dibuja en secuencia y franja negra *Pago en dos partes*.
 6. **Casos** (`#casos`) — oculta mientras `lib/cases.ts` esté vacío.
@@ -333,6 +333,8 @@ Presentaciones a pantalla completa, `noindex`, con **estilo propio** que no sigu
 | 2026-12-11 | v7.0 "Operaciones": negro cálido, naranja del logo, arena, Geist / Geist Mono, radios 6/10/16, cruces de registro. |
 | 2026-12-11 | Páginas de solución simplificadas: *Cómo trabajamos* y *Cómo cotizamos* se unen en una sola sección; *Lo que incluye* pasa a lista en dos columnas; sin la etiqueta "CUELLO"; numeración `[01]`–`[06]`. |
 | 2026-12-11 | `/plataforma` simplificada: 5 bloques (beneficios con antes/después, demo, pasos, planes, dudas); se eliminan `platform-problem`, `platform-flow` y `plan-charts`; `FaqSection` acepta `tone="light"`. |
+| 2026-12-11 | Seis variantes verticales WebP para los fondos de Estudio y selección nativa en PhotoSlot. |
+| 2026-12-11 | Retos en dos columnas con diagnóstico destacado sobre foto. |
 | 2026-12-11 | Ajuste de portada, método único, tarjetas adaptables, navegación móvil, chat y movimiento reducido. |
 | 2026-12-11 | **v8.0 "Estudio"** (clon visual de operatorx.framer.website, rama `feat/clon-visual-operatorx`): secciones negro/blanco con `.tone-light`; Clash Grotesk + Inter + Geist Mono; radio único de 4px; botones píldora; tarjetas sin borde; `.glass`; titulares en dos tonos (`.accent-dim`); `.instrument` sin cruces; header de 72px con números y `.roll`; tarjetas apiladas en soluciones; footer con palabra gigante; espacios de foto (`PhotoSlot`). Se eliminan las reglas "solo modo oscuro" y "sin píldoras". Contenido, enlaces, eventos de analítica y SEO verificados idénticos contra `docs/clones/operatorx/contenido-antes/`. |
 

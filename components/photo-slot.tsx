@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { visualAssets, type VisualAssetKey } from "@/lib/visual-assets";
+import { visualAssets, type VisualAsset, type VisualAssetKey } from "@/lib/visual-assets";
 
 interface PhotoSlotProps {
   asset: VisualAssetKey;
@@ -9,6 +9,7 @@ interface PhotoSlotProps {
   fallbackClassName?: string;
   sizes?: string;
   priority?: boolean;
+  useMobileSource?: boolean;
   /** Contenido opcional que se pinta encima del fondo neutro (p. ej. un icono grande). */
   children?: React.ReactNode;
 }
@@ -24,9 +25,10 @@ export function PhotoSlot({
   fallbackClassName = "bg-sheen",
   sizes = "100vw",
   priority = false,
+  useMobileSource = true,
   children,
 }: PhotoSlotProps) {
-  const { src, alt, position } = visualAssets[asset] as { src: string | null; alt: string; position?: string };
+  const { src, alt, position, mobileSrc, mobileMedia = "(width < 768px)" }: VisualAsset = visualAssets[asset];
 
   if (!src) {
     return (
@@ -37,16 +39,18 @@ export function PhotoSlot({
   }
 
   return (
-    <div className={cn("absolute inset-0", className)} aria-hidden={alt ? undefined : true}>
+    <picture className={cn("absolute inset-0", className)}>
+      {useMobileSource && mobileSrc && <source media={mobileMedia} srcSet={mobileSrc} />}
       <Image
         src={src}
         alt={alt}
         fill
         sizes={sizes}
-        priority={priority}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
         className="object-cover"
         style={position ? { objectPosition: position } : undefined}
       />
-    </div>
+    </picture>
   );
 }

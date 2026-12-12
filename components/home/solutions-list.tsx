@@ -66,7 +66,7 @@ export function SolutionsList({ eyebrow }: { eyebrow: string }) {
                     <div className="zoom-media absolute inset-0">
                       <PhotoSlot
                         asset={serviceImageKey[s.slug]}
-                        sizes="(min-width: 1024px) 45vw, 100vw"
+                        sizes="(min-width: 1024px) min(45vw, 628px), (min-width: 640px) calc(100vw - 88px), calc(100vw - 64px)"
                         fallbackClassName="bg-sheen"
                       >
                         <s.icon className="absolute bottom-6 right-6 h-24 w-24 text-white/10" />

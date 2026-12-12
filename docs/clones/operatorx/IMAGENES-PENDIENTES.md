@@ -1,6 +1,6 @@
 # Fotografías de Estudio
 
-La serie activa consta de diez imágenes originales generadas con IA. Las personas, las interfaces y los paisajes son ilustrativos. No identifican al equipo, proyectos, clientes ni oficinas reales. Los archivos están en `public/images/estudio/` y las rutas, posiciones y descripciones accesibles en `lib/visual-assets.ts`.
+La serie activa consta de diez imágenes originales y seis versiones verticales generadas con IA. Las personas, las interfaces y los paisajes son ilustrativos. No identifican al equipo, proyectos, clientes ni oficinas reales. Los archivos están en `public/images/estudio/` y las rutas, posiciones y descripciones accesibles en `lib/visual-assets.ts`.
 
 ## Estilo que deben seguir
 
@@ -23,6 +23,10 @@ La serie activa consta de diez imágenes originales generadas con IA. Las person
 | planes-fondo | 1536 × 1024 | Fachada metálica en sombra detrás de los planes. |
 | contacto-fondo | 1536 × 1024 | Conversación a los lados de la tarjeta central. |
 | footer-fondo | 1774 × 887 | Ciudad de montaña al anochecer. |
+
+### Variantes verticales
+
+Los fondos de portada, introducción, calculadora, planes, contacto y pie tienen una versión `-movil.webp` de 941 × 1672 px. La portada deja la mesa libre para el titular. En contacto se ve la mesa de la reunión desde arriba. La tarjeta de diagnóstico mantiene la conversación horizontal. Las cuatro imágenes de servicios mantienen el encuadre original con tamaños adaptativos de Next.js.
 
 Al sustituir una imagen, revisa su recorte a 375 y 1440 px. Las cuatro tarjetas de soluciones llevan texto alternativo descriptivo. Los fondos son decorativos y llevan `alt=""`.
 

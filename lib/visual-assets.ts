@@ -9,6 +9,8 @@
 export type VisualAsset = {
   /** Ruta pública de la imagen, o null mientras no exista. */
   src: string | null;
+  mobileSrc?: string;
+  mobileMedia?: string;
   /** Texto alternativo. Vacío si la imagen es decorativa (fondo). */
   alt: string;
   /** Posición del recorte (object-position). */
@@ -16,8 +18,19 @@ export type VisualAsset = {
 };
 
 export const visualAssets = {
-  heroHome: { src: "/images/estudio/hero-home.webp", alt: "", position: "54% top" },
-  introFondo: { src: "/images/estudio/intro-fondo.webp", alt: "", position: "right center" },
+  heroHome: {
+    src: "/images/estudio/hero-home.webp",
+    mobileSrc: "/images/estudio/hero-home-movil.webp",
+    mobileMedia: "(max-aspect-ratio: 4/5)",
+    alt: "",
+    position: "54% top",
+  },
+  introFondo: {
+    src: "/images/estudio/intro-fondo.webp",
+    mobileSrc: "/images/estudio/intro-fondo-movil.webp",
+    alt: "",
+    position: "right center",
+  },
   servicioSoftware: {
     src: "/images/estudio/servicio-software.webp",
     alt: "Aplicación de inventario de muebles en un monitor de escritorio",
@@ -34,10 +47,28 @@ export const visualAssets = {
     src: "/images/estudio/servicio-integracion.webp",
     alt: "Agenda semanal en una tableta y notificación en un celular sobre el mismo escritorio",
   },
-  calculadoraFondo: { src: "/images/estudio/calculadora-fondo.webp", alt: "" },
-  planesFondo: { src: "/images/estudio/planes-fondo.webp", alt: "" },
-  contactoFondo: { src: "/images/estudio/contacto-fondo.webp", alt: "", position: "right center" },
-  footerFondo: { src: "/images/estudio/footer-fondo.webp", alt: "" },
+  calculadoraFondo: {
+    src: "/images/estudio/calculadora-fondo.webp",
+    mobileSrc: "/images/estudio/calculadora-fondo-movil.webp",
+    alt: "",
+  },
+  planesFondo: {
+    src: "/images/estudio/planes-fondo.webp",
+    mobileSrc: "/images/estudio/planes-fondo-movil.webp",
+    mobileMedia: "(width < 1024px)",
+    alt: "",
+  },
+  contactoFondo: {
+    src: "/images/estudio/contacto-fondo.webp",
+    mobileSrc: "/images/estudio/contacto-fondo-movil.webp",
+    alt: "",
+    position: "right center",
+  },
+  footerFondo: {
+    src: "/images/estudio/footer-fondo.webp",
+    mobileSrc: "/images/estudio/footer-fondo-movil.webp",
+    alt: "",
+  },
 } satisfies Record<string, VisualAsset>;
 
 export type VisualAssetKey = keyof typeof visualAssets;
