@@ -86,7 +86,7 @@ export function ChallengesSection({ eyebrow }: { eyebrow: string }) {
             href="#contacto"
             className="group relative isolate flex min-h-60 flex-col items-start justify-end gap-6 overflow-hidden rounded-md bg-ink p-6 text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal sm:p-8"
           >
-            <PhotoSlot asset="contactoFondo" useMobileSource={false} sizes="(min-width: 1024px) 42vw, 100vw" className="-z-20" />
+            <PhotoSlot asset="contactoFondo" useAlternateSources={false} sizes="(min-width: 1024px) 42vw, 100vw" className="-z-20" />
             <span className="absolute inset-0 -z-10 bg-linear-to-r from-black/90 via-black/65 to-transparent" />
             <span className="max-w-[75%] text-pretty text-xl font-medium leading-snug sm:max-w-[17rem] sm:text-2xl">
               &ldquo;No sé qué necesito, pero sé que algo no está funcionando.&rdquo;

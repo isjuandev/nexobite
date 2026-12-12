@@ -11,6 +11,8 @@ import type { ServiceSlug } from "@/lib/services";
 export type VisualAsset = {
   /** Ruta pública de la imagen, o null mientras no exista. */
   src: string | null;
+  /** Exportación directa para fondos anchos y pantallas de alta densidad. */
+  wideSrc?: string;
   mobileSrc?: string;
   mobileMedia?: string;
   /** Texto alternativo. Vacío si la imagen es decorativa (fondo). */
@@ -22,6 +24,7 @@ export type VisualAsset = {
 export const visualAssets = {
   heroHome: {
     src: "/images/estudio/hero-home.webp",
+    wideSrc: "/images/estudio/hd/hero-home.webp",
     mobileSrc: "/images/estudio/hero-home-movil.webp",
     mobileMedia: "(max-aspect-ratio: 4/5)",
     alt: "",
@@ -29,6 +32,7 @@ export const visualAssets = {
   },
   introFondo: {
     src: "/images/estudio/intro-fondo.webp",
+    wideSrc: "/images/estudio/hd/intro-fondo.webp",
     mobileSrc: "/images/estudio/intro-fondo-movil.webp",
     alt: "",
     position: "right center",
@@ -51,11 +55,13 @@ export const visualAssets = {
   },
   calculadoraFondo: {
     src: "/images/estudio/calculadora-fondo.webp",
+    wideSrc: "/images/estudio/hd/calculadora-fondo.webp",
     mobileSrc: "/images/estudio/calculadora-fondo-movil.webp",
     alt: "",
   },
   plataformaHero: {
     src: "/images/estudio/plataforma/hero.webp",
+    wideSrc: "/images/estudio/hd/plataforma/hero.webp",
     mobileSrc: "/images/estudio/plataforma/hero-movil.webp",
     alt: "",
     position: "60% top",
@@ -74,29 +80,34 @@ export const visualAssets = {
   },
   plataformaCierre: {
     src: "/images/estudio/plataforma/cierre.webp",
+    wideSrc: "/images/estudio/hd/plataforma/cierre.webp",
     mobileSrc: "/images/estudio/plataforma/cierre-movil.webp",
     alt: "",
   },
   planesFondo: {
     src: "/images/estudio/planes-fondo.webp",
+    wideSrc: "/images/estudio/hd/planes-fondo.webp",
     mobileSrc: "/images/estudio/planes-fondo-movil.webp",
     mobileMedia: "(width < 1024px)",
     alt: "",
   },
   contactoFondo: {
     src: "/images/estudio/contacto-fondo.webp",
+    wideSrc: "/images/estudio/hd/contacto-fondo.webp",
     mobileSrc: "/images/estudio/contacto-fondo-movil.webp",
     alt: "",
     position: "right center",
   },
   footerFondo: {
     src: "/images/estudio/footer-fondo.webp",
+    wideSrc: "/images/estudio/hd/footer-fondo.webp",
     mobileSrc: "/images/estudio/footer-fondo-movil.webp",
     alt: "",
   },
   // software: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
   softwareHero: {
     src: "/images/estudio/soluciones/software-hero.webp",
+    wideSrc: "/images/estudio/hd/soluciones/software-hero.webp",
     mobileSrc: "/images/estudio/soluciones/software-hero-movil.webp",
     mobileMedia: "(max-aspect-ratio: 4/5)",
     alt: "",
@@ -109,12 +120,14 @@ export const visualAssets = {
   },
   softwareCierre: {
     src: "/images/estudio/soluciones/software-cierre.webp",
+    wideSrc: "/images/estudio/hd/soluciones/software-cierre.webp",
     mobileSrc: "/images/estudio/soluciones/software-cierre-movil.webp",
     alt: "",
   },
   // web: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
   webHero: {
     src: "/images/estudio/soluciones/web-hero.webp",
+    wideSrc: "/images/estudio/hd/soluciones/web-hero.webp",
     mobileSrc: "/images/estudio/soluciones/web-hero-movil.webp",
     position: "right top",
     mobileMedia: "(max-aspect-ratio: 4/5)",
@@ -127,12 +140,14 @@ export const visualAssets = {
   },
   webCierre: {
     src: "/images/estudio/soluciones/web-cierre.webp",
+    wideSrc: "/images/estudio/hd/soluciones/web-cierre.webp",
     mobileSrc: "/images/estudio/soluciones/web-cierre-movil.webp",
     alt: "",
   },
   // automatizacion: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
   automatizacionHero: {
     src: "/images/estudio/soluciones/automatizacion-hero.webp",
+    wideSrc: "/images/estudio/hd/soluciones/automatizacion-hero.webp",
     mobileSrc: "/images/estudio/soluciones/automatizacion-hero-movil.webp",
     position: "70% top",
     mobileMedia: "(max-aspect-ratio: 4/5)",
@@ -145,12 +160,14 @@ export const visualAssets = {
   },
   automatizacionCierre: {
     src: "/images/estudio/soluciones/automatizacion-cierre.webp",
+    wideSrc: "/images/estudio/hd/soluciones/automatizacion-cierre.webp",
     mobileSrc: "/images/estudio/soluciones/automatizacion-cierre-movil.webp",
     alt: "",
   },
   // integracion: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
   integracionHero: {
     src: "/images/estudio/soluciones/integracion-hero.webp",
+    wideSrc: "/images/estudio/hd/soluciones/integracion-hero.webp",
     mobileSrc: "/images/estudio/soluciones/integracion-hero-movil.webp",
     position: "70% top",
     mobileMedia: "(max-aspect-ratio: 4/5)",
@@ -163,6 +180,7 @@ export const visualAssets = {
   },
   integracionCierre: {
     src: "/images/estudio/soluciones/integracion-cierre.webp",
+    wideSrc: "/images/estudio/hd/soluciones/integracion-cierre.webp",
     mobileSrc: "/images/estudio/soluciones/integracion-cierre-movil.webp",
     alt: "",
   },

@@ -24,6 +24,10 @@ La serie activa consta de diez imágenes originales y seis versiones verticales 
 | contacto-fondo | 1536 × 1024 | Conversación a los lados de la tarjeta central. |
 | footer-fondo | 1774 × 887 | Ciudad de montaña al anochecer. |
 
+### Fondos para pantallas grandes
+
+Las 16 variantes de `public/images/estudio/hd/` conservan la ruta relativa de su foto base. Son exportaciones ampliadas a 2880 px de ancho desde los PNG originales, salvo las dos de software que parten de los WebP disponibles. Si se cambia una foto de fondo, actualizar también su variante de alta resolución o retirar `wideSrc`. Revisar el recorte a 2560 × 1440 y comprobar que el navegador solicita un solo archivo por espacio.
+
 ### Variantes verticales
 
 Los fondos de portada, introducción, calculadora, planes, contacto y pie tienen una versión `-movil.webp` de 941 × 1672 px. La portada deja la mesa libre para el titular. En contacto se ve la mesa de la reunión desde arriba. La tarjeta de diagnóstico mantiene la conversación horizontal. Las cuatro imágenes de servicios mantienen el encuadre original con tamaños adaptativos de Next.js.
