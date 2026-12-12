@@ -14,6 +14,14 @@ import { FaqSchema } from "@/components/schema-markup";
 import { companyFaqs } from "@/lib/faqs";
 import { cases } from "@/lib/cases";
 import { team } from "@/lib/team";
+import { pageMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site-config";
+
+export const metadata = pageMetadata(
+  "/",
+  `Software y páginas web en ${siteConfig.contact.address.addressLocality}, ${siteConfig.contact.address.addressRegion}`,
+  siteConfig.description,
+);
 
 /**
  * Numera los eyebrows solo con las secciones visibles: casos y equipo se ocultan
@@ -59,14 +67,14 @@ export default function Home() {
         eyebrow={eyebrow.faq}
         titleLead="Preguntas frecuentes sobre"
         titleAccent="cómo trabajamos"
-        intro="Lo que más nos preguntan antes de empezar un proyecto."
+        intro="Dónde atendemos, cómo cotizamos y qué soporte recibes después de la entrega."
       />
       <CtaSection
         id="contacto"
         eyebrow={eyebrow.contact}
-        titleLead="Cuéntanos tu reto y te decimos"
-        titleAccent="cómo lo resolveríamos"
-        description="Agenda un diagnóstico gratuito. Entendemos qué necesita tu empresa y te proponemos un camino claro, antes de que tomes cualquier decisión."
+        titleLead="Entendemos tu reto."
+        titleAccent="Construimos la solución."
+        description="Cuéntanos por WhatsApp qué quieres mejorar. En el diagnóstico gratis revisamos cómo trabajas hoy y qué conviene resolver primero."
         message="Hola NexoBite. Quiero agendar un diagnóstico gratuito para mi empresa."
         showSolutionField
       />

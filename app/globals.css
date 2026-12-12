@@ -421,6 +421,14 @@
 
 /* Grupos de tarjetas: entran en cascada cuando su AnimatedSection se hace visible */
 .stagger > * { opacity: 0; }
+
+/* Sin JavaScript no se activa el observador de las secciones. */
+@media (scripting: none) {
+  [data-visible="false"], .stagger > * {
+    opacity: 1;
+    translate: none;
+  }
+}
 [data-visible="true"] .stagger > * {
   opacity: 1;
   animation: rise 500ms var(--ease-out) backwards;

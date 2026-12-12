@@ -198,7 +198,7 @@ function DemoChat({ useCase }: { useCase: UseCase }) {
             <FaCheck className="h-3.5 w-3.5 shrink-0 text-signal" aria-hidden="true" />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-medium text-ink">{useCase.panel.title}</p>
-              <p className="truncate font-mono text-label text-ink-mute">{useCase.panel.meta}</p>
+              <p className="text-pretty font-mono text-label text-ink-mute">{useCase.panel.meta}</p>
             </div>
             <span className="shrink-0 rounded-full bg-signal px-2 py-0.5 font-mono text-micro font-semibold text-on-signal">
               {useCase.panel.status}
@@ -224,7 +224,7 @@ export function ProductDemo() {
               Así responde <span className="accent-dim">el asistente</span>
             </h2>
             <p className="max-w-md text-pretty text-base text-ink-soft lg:col-span-4 lg:col-start-9">
-              Elige una situación y mira la conversación completa, y lo que queda guardado al final.
+              Elige un ejemplo para ver cómo responde el asistente y qué datos recibe tu equipo al terminar el chat.
             </p>
           </div>
         </AnimatedSection>

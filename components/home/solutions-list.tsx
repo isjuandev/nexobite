@@ -24,11 +24,11 @@ export function SolutionsList({ eyebrow }: { eyebrow: string }) {
                 <span className="eyebrow">{eyebrow}</span>
               </div>
               <h2 className="mb-8 text-balance display-2 text-ink">
-                Lo que tu empresa necesita,{" "}
-                <span className="accent-dim">construido a la medida</span>
+                Soluciones para vender{" "}
+                <span className="accent-dim">y atender clientes</span>
               </h2>
               <p className="max-w-md text-pretty text-base text-ink-soft">
-                Contratas una sola línea o las combinamos en un mismo proyecto. Siempre empezamos por entender el reto.
+                Una página web para recibir consultas, un sistema de reservas o una forma de conectar tus ventas con la agenda. Puedes empezar por una solución y sumar otras después.
               </p>
             </div>
           </AnimatedSection>
@@ -51,9 +51,9 @@ export function SolutionsList({ eyebrow }: { eyebrow: string }) {
                 >
                   <div className="flex min-w-0 flex-col justify-center p-6 sm:p-10">
                     <span className="mb-8 font-mono text-label text-ink-mute tnum">.0{index + 1} /</span>
-                    <span className="mb-6 font-display text-[clamp(1.5rem,8.1vw,2.25rem)] font-semibold uppercase leading-[0.95] tracking-[0.01em] text-ink sm:text-5xl lg:text-[clamp(2rem,3.8vw,3.5rem)]">
+                    <h3 className="mb-6 font-display text-[clamp(1.5rem,8.1vw,2.25rem)] font-semibold uppercase leading-[0.95] tracking-[0.01em] text-ink sm:text-5xl lg:text-[clamp(2rem,3.8vw,3.5rem)]">
                       {s.shortName}
-                    </span>
+                    </h3>
                     <span className="max-w-md text-base leading-relaxed text-ink-soft">{s.summary}</span>
                     <span className="mt-7 inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/5 text-ink transition-colors group-hover:bg-signal group-hover:text-on-signal">
                       <FaArrowRight

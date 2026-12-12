@@ -7,7 +7,7 @@ export const contentType = ogContentType;
 export default function Image() {
   return renderOgImage({
     eyebrow: "Plataforma NexoBite",
-    titleLead: "Tu WhatsApp atendiendo",
-    titleAccent: "mientras tu equipo vende",
+    titleLead: "Asistente de WhatsApp",
+    titleAccent: "para ventas",
   });
 }

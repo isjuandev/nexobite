@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site-config";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -6,20 +6,14 @@ import { Container } from "@/components/container";
 import { AnimatedSection } from "@/components/animated-section";
 import { FaFileAlt, FaBriefcase, FaCreditCard, FaExclamationTriangle, FaCopyright, FaShieldAlt, FaBalanceScale, FaWhatsapp } from "react-icons/fa";
 
-export const metadata: Metadata = {
-  title: "Condiciones del Servicio",
-  description:
-    "Términos y condiciones legales aplicables a los servicios de desarrollo web, automatización comercial y consultoría de NexoBite.",
-  alternates: {
-    canonical: "https://www.nexobite.com/condiciones-del-servicio",
-  },
-  openGraph: {
-    title: "Condiciones del Servicio | NexoBite",
-    description:
-      "Términos y condiciones legales aplicables a los servicios de desarrollo web, automatización comercial y consultoría de NexoBite.",
-    url: "https://www.nexobite.com/condiciones-del-servicio",
-  },
-};
+const description =
+  "Revisa las condiciones de contratación de NexoBite, las responsabilidades de cada parte, los pagos y la propiedad intelectual de los proyectos.";
+
+export const metadata = pageMetadata(
+  "/condiciones-del-servicio",
+  "Condiciones del servicio",
+  description,
+);
 
 export default function CondicionesDelServicio() {
 

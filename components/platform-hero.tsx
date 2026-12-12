@@ -4,7 +4,7 @@ import { Container } from "@/components/container";
 import { siteConfig } from "@/lib/site-config";
 import { HeroChat } from "@/components/hero-chat";
 
-const highlights = ["Contesta de noche y fines de semana", "Detecta quién sí quiere comprar", "Funciona con tu número actual"];
+const highlights = ["Contesta de noche y fines de semana", "Recoge datos de contacto", "Funciona con tu número actual"];
 
 export function PlatformHero() {
   const whatsappUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
@@ -20,13 +20,13 @@ export function PlatformHero() {
 
             {/* Elemento LCP: sin animación de entrada */}
             <h1 className="mb-8 text-balance text-[2.6rem] leading-[0.95] text-ink sm:text-6xl lg:text-[80px]">
-              Tu WhatsApp responde solo. <span className="text-signal">Tu equipo vende.</span>
+              Asistente de WhatsApp <span className="text-signal">para ventas</span>
             </h1>
 
             <div className="intro">
               <p className="mb-8 max-w-xl text-pretty text-base leading-relaxed text-ink-soft sm:text-lg">
-                Un asistente contesta a tus clientes al instante, a cualquier hora, y le pasa a tu equipo solo a los que
-                quieren comprar. Todo queda ordenado en una sola pantalla.
+                Responde preguntas sobre horarios, precios y servicios incluso cuando tu negocio está cerrado.
+                El asistente toma los datos del cliente y entrega la conversación a tu equipo para cerrar la venta.
               </p>
 
               <ul className="mb-10 flex flex-wrap gap-2">

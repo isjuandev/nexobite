@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServicePage } from "@/components/service-page";
 import { getService, services } from "@/lib/services";
-import { siteConfig } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
 
@@ -19,20 +19,7 @@ export async function generateMetadata({
   const service = getService(slug);
   if (!service) return {};
 
-  const url = `${siteConfig.url}/soluciones/${service.slug}`;
-  return {
-    title: service.metaTitle,
-    description: service.metaDescription,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "website",
-      locale: "es_CO",
-      url,
-      siteName: siteConfig.name,
-      title: `${service.metaTitle} | ${siteConfig.name}`,
-      description: service.metaDescription,
-    },
-  };
+  return pageMetadata(`/soluciones/${service.slug}`, service.metaTitle, service.metaDescription);
 }
 
 export default async function ServiceRoute({

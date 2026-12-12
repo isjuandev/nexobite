@@ -45,7 +45,7 @@ export const siteConfig: SiteConfig = {
   legalName: "NexoBite",
   url: "https://www.nexobite.com",
   description:
-    "Diseñamos y construimos software a la medida, páginas web, automatizaciones e integraciones para que tu empresa venda y opere mejor. Desde Armenia para todo Colombia.",
+    "Desarrollamos software a la medida y páginas web para empresas en Colombia. Automatizamos tareas y conectamos tus sistemas. Pide un diagnóstico gratis.",
   contact: {
     // Correo oficial de contacto
     email: "contacto@nexobite.com",

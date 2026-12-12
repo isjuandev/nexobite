@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container } from "@/components/container";
 import { siteConfig } from "@/lib/site-config";
 import { AnimatedSection } from "@/components/animated-section";
@@ -60,6 +61,14 @@ export function FaqSection({
                   </summary>
                   <div className="max-w-2xl pb-6 pr-14 text-sm leading-relaxed text-ink-soft sm:text-base">
                     {faq.a}
+                    {faq.link && (
+                      <Link
+                        href={faq.link.href}
+                        className="mt-3 block w-fit text-ink underline decoration-signal underline-offset-4"
+                      >
+                        {faq.link.label}
+                      </Link>
+                    )}
                   </div>
                 </details>
               ))}

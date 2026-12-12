@@ -17,7 +17,6 @@ import {
   FaCode,
   FaBolt,
 } from "react-icons/fa";
-import { companyFaqs, faqs } from "@/lib/faqs";
 import type { FaqItem } from "@/lib/faqs";
 
 export type ServiceSlug =
@@ -90,18 +89,18 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: "software-a-medida",
-    shortName: "Desarrollo a la medida",
+    shortName: "Software a la medida",
     category: "DESARROLLO A LA MEDIDA",
     icon: FaCode,
     summary:
-      "Aplicaciones web para cuando las herramientas comunes no alcanzan: cotizadores, pantallas para clientes y sistemas de reservas.",
-    metaTitle: "Software a Medida para Empresas en Colombia",
+      "Cotizadores, portales de clientes y sistemas de reservas hechos con tus reglas de precios, horarios y permisos.",
+    metaTitle: "Desarrollo de software a la medida en Colombia",
     metaDescription:
-      "Programas hechos para tu negocio: cotizadores, pantallas para tus clientes y sistemas de reservas, con seguridad, copias de respaldo y soporte.",
+      "Creamos cotizadores, portales de clientes y sistemas de reservas con las reglas de tu empresa. Solicita un diagnóstico gratis y una propuesta por escrito.",
     hero: {
-      titleLead: "Un programa hecho",
-      titleAccent: "a la medida de cómo trabaja tu negocio",
-      lead: "Aplicaciones web para cuando las herramientas comunes no alcanzan: cotizadores, pantallas para tus clientes o sistemas de reservas, adaptados a tu forma de trabajar.",
+      titleLead: "Software a la medida",
+      titleAccent: "para tu empresa",
+      lead: "Si cada cotización depende de una hoja de cálculo o cada reserva se confirma por chat, creamos una aplicación web para que tu equipo trabaje con la misma información.",
       badges: [
         { label: "Adaptado a tu forma de trabajar", tone: "active" },
         { label: "Crece contigo y es tuyo", tone: "completed" },
@@ -113,10 +112,10 @@ export const services: Service[] = [
       mockup: "software",
     },
     problem: {
-      titleLead: "Cuando las herramientas comunes no alcanzan,",
-      titleAccent: "tu negocio se adapta a ellas",
+      titleLead: "¿Tu equipo depende de",
+      titleAccent: "una hoja de cálculo?",
       intro:
-        "Un programa hecho a medida se adapta a cómo trabajas tú, no al revés.",
+        "Cuando varias personas editan versiones distintas de un archivo, hasta confirmar un precio puede tomar varias llamadas.",
       items: [
         {
           icon: FaPuzzlePiece,
@@ -139,16 +138,16 @@ export const services: Service[] = [
       ],
     },
     includes: {
-      titleLead: "Lo que podemos construir",
-      titleAccent: "para ti",
-      intro: "Cada proyecto parte de tu proceso real, no de una plantilla.",
+      titleLead: "Aplicaciones web",
+      titleAccent: "para tu operación",
+      intro: "Un taller, por ejemplo, puede calcular una cotización a partir de medidas, materiales y cantidades. El cliente consulta la propuesta y el equipo trabaja con el mismo precio.",
       items: [
         {
           title: "Cotizadores",
           description: "Tus clientes calculan o piden su cotización solos, con tus reglas y tus precios.",
         },
         {
-          title: "Pantallas para tus clientes",
+          title: "Portales de clientes",
           description: "Un espacio donde tus clientes ven su información, su estado o sus pedidos.",
         },
         {
@@ -156,12 +155,12 @@ export const services: Service[] = [
           description: "Reservas y agendas organizadas según cómo funciona tu negocio.",
         },
         {
-          title: "Tecnología moderna y confiable",
-          description: "Construido con herramientas actuales, pensado para durar y poder crecer.",
+          title: "Acceso desde el navegador",
+          description: "Tu equipo entra a la aplicación desde el navegador para consultar o actualizar los datos que necesita.",
         },
         {
-          title: "Es tuyo y crece contigo",
-          description: "Se adapta a la forma de trabajar de tu negocio y se amplía cuando lo necesites.",
+          title: "Nuevas funciones",
+          description: "Puedes empezar con un cotizador y añadir un portal para que el cliente revise sus pedidos.",
         },
         {
           title: "Seguridad y soporte",
@@ -202,21 +201,25 @@ export const services: Service[] = [
     faqs: [
       {
         q: "¿Qué tipo de programas construyen?",
-        a: "Aplicaciones web para cuando las herramientas comunes no alcanzan: cotizadores, pantallas para tus clientes o sistemas de reservas. Si tu necesidad es distinta, cuéntanosla y vemos si tiene sentido construirla.",
+        a: "Aplicaciones web para cuando las herramientas comunes no alcanzan: cotizadores, portales de clientes o sistemas de reservas. Si tu necesidad es distinta, cuéntanosla y vemos si tiene sentido construirla.",
       },
       {
         q: "¿El programa es mío?",
         a: "Sí. Se construye para tu negocio, crece contigo y es tuyo. Los términos quedan escritos en la propuesta.",
       },
       {
-        q: "¿Cuánto cuesta y cuánto se demora?",
-        a: "Depende de lo que necesites. Después de revisar tu caso recibes una propuesta por escrito con lo que incluye, el plazo y el valor, y el pago se divide en un anticipo al empezar y el saldo cuando recibas todo funcionando.",
+        q: "¿Cuánto cuesta desarrollar software a la medida y cuánto tarda?",
+        a: "El costo y el plazo cambian según el número de procesos, los permisos de cada usuario y las conexiones con otros sistemas. En el diagnóstico definimos qué funciones necesitas primero y te enviamos una cotización por escrito.",
       },
       {
         q: "¿Qué pasa después de entregarlo?",
         a: "Incluimos seguridad, copias de respaldo y soporte dedicado, para que el programa siga funcionando y puedas pedir ajustes cuando lo necesites.",
       },
-      companyFaqs[5],
+      {
+        q: "¿Cuándo conviene desarrollar software en vez de comprar una licencia?",
+        a: "Compara el trabajo que queda por fuera del programa. Si solo falta mover datos entre dos aplicaciones, una integración puede bastar. Si tu equipo sigue calculando cada pedido a mano porque el programa no admite tus reglas, vale la pena evaluar un desarrollo propio.",
+        link: { href: "/soluciones/integracion-de-herramientas", label: "Ver cómo conectar las herramientas actuales" },
+      },
     ],
     finalCta: {
       titleLead: "Cuéntanos qué necesita tu negocio y vemos si",
@@ -233,29 +236,29 @@ export const services: Service[] = [
     category: "PÁGINAS WEB",
     icon: FaGlobe,
     summary:
-      "Páginas web rápidas, con textos que convencen y botones que llevan al cliente directo a tu WhatsApp.",
-    metaTitle: "Páginas Web para Empresas que Convierten Visitas en Clientes",
+      "Una página rápida en el celular que explica tus servicios y permite pedir una cotización por WhatsApp.",
+    metaTitle: "Diseño de páginas web para empresas en Colombia",
     metaDescription:
-      "Páginas web rápidas, hechas a tu medida, con textos que convencen y botones directos a tu WhatsApp. Listas para el celular y para Google.",
+      "Diseñamos páginas web para celular y escritorio con textos, enlaces a WhatsApp y una base técnica para Google. Cotiza el sitio de tu empresa con NexoBite.",
     hero: {
-      titleLead: "Una página web hecha para que",
-      titleAccent: "tus visitas te escriban por WhatsApp",
-      lead: "Páginas web rápidas y claras, con textos que convencen y pensadas para que quien te visita te escriba directo por WhatsApp.",
+      titleLead: "Diseño de páginas web",
+      titleAccent: "para recibir consultas",
+      lead: "Mostramos qué ofreces, dónde atiendes y cómo pedir una cotización. Desde el celular, tus clientes pueden abrir WhatsApp con una pregunta sobre el servicio que les interesa.",
       badges: [
         { label: "Diseño a tu medida", tone: "active" },
         { label: "Carga rápido en el celular", tone: "completed" },
         { label: "Lista para Google", tone: "waiting" },
       ],
-      ctaLabel: "Cotizar página web por WhatsApp",
+      ctaLabel: "Cotizar mi página web",
       ctaMessage:
         "Hola NexoBite. Vi la página de desarrollo web y quiero cotizar una página para mi negocio.",
       mockup: "web",
     },
     problem: {
-      titleLead: "Una página que no vende",
-      titleAccent: "es solo una tarjeta bonita",
+      titleLead: "¿Recibes visitas,",
+      titleAccent: "pero pocas consultas?",
       intro:
-        "Tener web no es lo mismo que conseguir clientes con ella. Estos son los tres problemas más comunes.",
+        "Si una persona busca tu servicio desde el celular, necesita saber en segundos si la atiendes y cómo pedir un precio.",
       items: [
         {
           icon: FaChartLine,
@@ -271,16 +274,16 @@ export const services: Service[] = [
         },
         {
           icon: FaSearch,
-          title: "Nadie te encuentra en Google",
+          title: "Poca visibilidad en Google",
           description:
-            "Sin una base técnica bien hecha, tu negocio no aparece cuando alguien busca lo que tú ofreces.",
+            "Si todas las páginas tienen el mismo título y apenas describen tus servicios, es difícil saber cuál responde a cada búsqueda.",
         },
       ],
     },
     includes: {
-      titleLead: "Lo que incluye tu",
-      titleAccent: "página web",
-      intro: "Una web pensada para atraer, convencer y llevar al cliente al chat.",
+      titleLead: "Qué incluye el diseño",
+      titleAccent: "de tu página web",
+      intro: "Organizamos la información según las dudas de quien compra. Por ejemplo, una página de reservas puede mostrar horarios, ubicación y un botón para consultar disponibilidad.",
       items: [
         {
           title: "Diseño a tu medida",
@@ -291,8 +294,8 @@ export const services: Service[] = [
           description: "Pensada primero para el teléfono, donde está la mayoría de tus clientes.",
         },
         {
-          title: "Textos que convencen",
-          description: "Mensajes claros, escritos para atraer y vender, no para llenar espacio.",
+          title: "Textos para cada servicio",
+          description: "Explicamos qué recibe el cliente, cómo trabajas y qué necesita para pedir una cotización.",
         },
         {
           title: "Botones directos a tu WhatsApp",
@@ -303,8 +306,8 @@ export const services: Service[] = [
           description: "Tu dirección web, candado de seguridad y el alojamiento resueltos por nosotros.",
         },
         {
-          title: "Lista para que te encuentren",
-          description: "Base técnica para Google y medición de cuánta gente te escribe desde tu web.",
+          title: "SEO y medición de contactos",
+          description: "Configuramos títulos y descripciones para Google y medimos clics en los botones de contacto.",
         },
       ],
     },
@@ -332,7 +335,7 @@ export const services: Service[] = [
           icon: FaCheckDouble,
           title: "La publicamos y la dejamos midiendo",
           description:
-            "Publicamos con tu dirección web, verificamos que se vea bien en celular y medimos cuánta gente te escribe desde ella.",
+            "Publicamos con tu dirección web, verificamos que se vea bien en celular y medimos los clics en WhatsApp.",
           deliverable: "Web publicada y medición activa",
         },
       ],
@@ -349,13 +352,21 @@ export const services: Service[] = [
       },
       {
         q: "¿Puedo pedir solo la página, sin el asistente de WhatsApp?",
-        a: "Sí. Puedes contratar solo lo que necesitas hoy y sumar más cuando tu negocio crezca. Si quieres la web conectada al asistente y al registro de clientes, el Plan Scale lo incluye todo en uno.",
+        a: "Sí. Puedes contratar solo lo que necesitas hoy y sumar más cuando tu negocio crezca. Si quieres la web conectada al asistente y al registro de clientes, el plan Scale incluye los tres.",
+        link: { href: "/plataforma#precios", label: "Consultar el precio y el alcance de Scale" },
       },
       {
         q: "¿Cómo sé si la página me está trayendo clientes?",
-        a: "Medimos cuánta gente te escribe a tu WhatsApp desde la web, para que veas con datos si la página está funcionando.",
+        a: "Registramos los clics en WhatsApp. Para saber cuántos se convierten en clientes, compara esos clics con las conversaciones que llegan desde la página y las ventas que cierra tu equipo.",
       },
-      companyFaqs[3],
+      {
+        q: "¿Cuánto cuesta una página web para mi empresa?",
+        a: "Para cotizar revisamos cuántos servicios quieres presentar, qué textos y fotos tienes y si necesitas formularios, reservas o un catálogo. La propuesta separa el desarrollo de los costos recurrentes, como el dominio y el alojamiento.",
+      },
+      {
+        q: "¿Qué incluye el posicionamiento en Google?",
+        a: "Preparamos títulos, descripciones y enlaces internos para que Google pueda entender las páginas. La posición también depende de la búsqueda, la competencia y la utilidad del contenido. No garantizamos un puesto específico.",
+      },
     ],
     finalCta: {
       titleLead: "Cuéntanos de tu negocio y te decimos",
@@ -372,28 +383,28 @@ export const services: Service[] = [
     category: "AUTOMATIZACIÓN E IA",
     icon: FaBolt,
     summary:
-      "Flujos automáticos y asistentes que hacen las tareas repetitivas por tu equipo, en WhatsApp, Instagram o tus herramientas.",
-    metaTitle: "Automatización de Procesos e IA para Empresas en Colombia",
+      "Confirmaciones de citas, recordatorios y seguimiento de clientes en WhatsApp e Instagram.",
+    metaTitle: "Automatización de procesos con IA en Colombia",
     metaDescription:
-      "Automatizamos tareas repetitivas y la atención en WhatsApp e Instagram con asistentes que responden con tu información. Proyectos a la medida para empresas en Colombia.",
+      "Automatiza recordatorios, respuestas y seguimiento de clientes en WhatsApp e Instagram. Identificamos qué tareas delegar y cuándo debe intervenir tu equipo.",
     hero: {
-      titleLead: "Automatizamos las tareas repetitivas para que",
-      titleAccent: "tu equipo se dedique a lo importante",
-      lead: "Diseñamos flujos automáticos y asistentes con inteligencia artificial que responden, registran, avisan y hacen seguimiento por ti. Usamos la IA solo donde aporta un resultado claro.",
+      titleLead: "Automatización de procesos",
+      titleAccent: "con IA",
+      lead: "¿Tu equipo pasa el día confirmando citas o respondiendo las mismas preguntas? Automatizamos los pasos repetitivos y definimos cuándo debe intervenir una persona.",
       badges: [
         { label: "Atención en WhatsApp e Instagram", tone: "active" },
         { label: "Avisos y seguimientos automáticos", tone: "completed" },
         { label: "IA solo donde aporta", tone: "waiting" },
       ],
-      ctaLabel: "Contarles qué quiero automatizar",
+      ctaLabel: "Evaluar mi proceso",
       ctaMessage:
         "Hola NexoBite. Vi la página de automatización e IA y quiero contarles qué tareas quiero automatizar en mi empresa.",
       mockup: "whatsapp",
     },
     problem: {
-      titleLead: "El tiempo de tu equipo se va en",
-      titleAccent: "tareas que se pueden automatizar",
-      intro: "Cuando todo depende de hacerlo a mano, el equipo se agota y los clientes esperan.",
+      titleLead: "¿Qué tareas se repiten",
+      titleAccent: "todos los días?",
+      intro: "Una cita puede requerir varios mensajes para confirmar la hora, recordar la visita y avisar al equipo si el cliente cancela.",
       items: [
         {
           icon: FaCopy,
@@ -405,7 +416,7 @@ export const services: Service[] = [
           icon: FaClock,
           title: "Clientes que esperan",
           description:
-            "Quien responde primero suele quedarse con la venta. Si tu cliente espera, es probable que ya haya escrito a tu competencia.",
+            "Cuando llega una consulta fuera del horario de atención, el cliente puede pasar horas sin saber si hay disponibilidad.",
         },
         {
           icon: FaClipboardList,
@@ -416,9 +427,9 @@ export const services: Service[] = [
       ],
     },
     includes: {
-      titleLead: "Lo que podemos",
-      titleAccent: "automatizar por ti",
-      intro: "Cada automatización se diseña con tu información y tu forma de trabajar.",
+      titleLead: "Qué puedes automatizar",
+      titleAccent: "en tu negocio",
+      intro: "Para enviar un recordatorio basta una regla de fecha y hora. Para interpretar una pregunta escrita de distintas maneras puede servir un asistente con inteligencia artificial.",
       items: [
         {
           title: "Asistentes en WhatsApp e Instagram",
@@ -440,7 +451,7 @@ export const services: Service[] = [
         {
           title: "IA con límites claros",
           description:
-            "El asistente responde con la información que tú apruebas. Si no sabe algo, no inventa: pasa el caso a una persona.",
+            "Definimos qué información puede usar el asistente y qué preguntas debe pasar a una persona.",
         },
         {
           title: "Capacitación y ajustes",
@@ -485,16 +496,21 @@ export const services: Service[] = [
       },
       {
         q: "¿El asistente con inteligencia artificial puede inventar respuestas?",
-        a: "No debe. Responde con la información que tú apruebas y, si le preguntan algo que no sabe, orienta al cliente y avisa a tu equipo para que una persona tome el chat.",
+        a: "Sí, puede equivocarse. Para reducir el riesgo, usamos información que apruebas, probamos preguntas frecuentes y acordamos qué consultas debe pasar a tu equipo.",
       },
       {
         q: "¿Tengo que cambiar las herramientas que ya uso?",
         a: "No necesariamente. Siempre que se pueda, conectamos la automatización a lo que ya usas. Si alguna herramienta no lo permite, te lo decimos en la propuesta.",
       },
-      faqs[0],
+      {
+        q: "¿Cómo calculo si vale la pena automatizar una tarea?",
+        a: "Multiplica las horas que dedica cada persona a la semana por el número de personas y el costo por hora. Compara ese valor con el costo de implementación y mantenimiento, teniendo en cuenta los pasos que seguirán en manos de tu equipo.",
+        link: { href: "/#costo", label: "Calcular el costo anual del trabajo manual" },
+      },
       {
         q: "¿Tienen un asistente de WhatsApp listo para usar?",
-        a: "Sí. Nuestra Plataforma NexoBite atiende WhatsApp, agenda citas y ordena a tus clientes, con planes publicados en pesos colombianos. La encuentras en la página de la plataforma.",
+        a: "Sí. La Plataforma NexoBite incluye respuestas frecuentes y el paso a un asesor. Los planes Sales y Scale también permiten agendar citas.",
+        link: { href: "/plataforma#precios", label: "Comparar planes del asistente de WhatsApp" },
       },
       {
         q: "¿Cómo se cotiza y se paga?",
@@ -516,14 +532,14 @@ export const services: Service[] = [
     category: "INTEGRACIONES",
     icon: FaCogs,
     summary:
-      "Unimos tus chats y tus ventas con las herramientas que ya usas, para que no pases datos a mano.",
-    metaTitle: "Conexión de Herramientas y Automatización de Ventas",
+      "Conectamos WhatsApp con tu calendario, tus hojas de cálculo y tu sistema de ventas para evitar registros duplicados.",
+    metaTitle: "Integración de sistemas, CRM y WhatsApp en Colombia",
     metaDescription:
-      "Conectamos tus chats, tu calendario y tu registro de clientes para que cada cliente interesado se guarde solo y tu equipo se entere al instante.",
+      "Conecta WhatsApp con tu sistema de ventas, calendario y hojas de cálculo. Registra clientes y avisa a tus asesores sin copiar datos entre aplicaciones.",
     hero: {
-      titleLead: "Tus chats y tus ventas conectados,",
-      titleAccent: "sin pasar datos a mano",
-      lead: "Unimos tus chats y tus ventas con las herramientas que ya usas, para que cada cliente interesado quede guardado y tu equipo se entere al instante.",
+      titleLead: "Integración de sistemas",
+      titleAccent: "para ventas",
+      lead: "Conectamos WhatsApp, tu agenda y tu sistema de clientes (CRM) para que cada solicitud llegue al asesor indicado sin que tengas que copiar los datos a mano.",
       badges: [
         { label: "Cada cliente se guarda solo", tone: "active" },
         { label: "Avisos a tu equipo", tone: "completed" },
@@ -535,10 +551,10 @@ export const services: Service[] = [
       mockup: "integraciones",
     },
     problem: {
-      titleLead: "Cuando las herramientas no se hablan,",
-      titleAccent: "tu equipo hace de puente",
+      titleLead: "¿Cuántas veces registras",
+      titleAccent: "al mismo cliente?",
       intro:
-        "Pasar datos de un lado a otro a mano consume tiempo y deja huecos por donde se pierden clientes.",
+        "Una solicitud llega por chat, se copia en una hoja y después se vuelve a escribir en el sistema de ventas. En cada paso puede perderse un dato.",
       items: [
         {
           icon: FaTable,
@@ -561,9 +577,9 @@ export const services: Service[] = [
       ],
     },
     includes: {
-      titleLead: "Lo que conectamos",
-      titleAccent: "para ti",
-      intro: "Trabajamos con lo que ya usas. No tienes que cambiar tus herramientas.",
+      titleLead: "Cómo se conectan",
+      titleAccent: "tus herramientas",
+      intro: "Por ejemplo, al recibir una solicitud desde tu página web, el sistema puede registrar al interesado, avisar al asesor y guardar la cita en su calendario.",
       items: [
         {
           title: "Cada cliente se guarda al instante",
@@ -634,7 +650,7 @@ export const services: Service[] = [
       },
       {
         q: "¿Tengo que cambiar las herramientas que ya uso?",
-        a: "No. Trabajamos con lo que ya tienes y solo agregamos las conexiones necesarias para que no pases datos a mano.",
+        a: "Depende de las opciones de conexión que ofrezca cada aplicación. Primero comprobamos qué permite tu plan actual y te explicamos si hace falta algún cambio antes de cotizar.",
       },
       {
         q: "¿Qué pasa si una conexión falla?",
@@ -644,11 +660,19 @@ export const services: Service[] = [
         q: "¿Puedo contratarlo sin el asistente de WhatsApp?",
         a: "Sí. Puedes contratar solo lo que necesitas hoy y sumar más cuando tu negocio crezca.",
       },
-      companyFaqs[5],
+      {
+        q: "¿Cómo puedo saber si mi CRM se conecta con WhatsApp?",
+        a: "Dinos qué sistema de ventas usas, qué plan tienes y qué datos necesitas compartir. Revisamos si el sistema permite crear o actualizar contactos desde otra aplicación y qué permisos requiere.",
+      },
+      {
+        q: "¿Cuál es la diferencia entre integrar y automatizar?",
+        a: "Una integración lleva los datos de una herramienta a otra. Una automatización decide qué hacer con ellos. Por ejemplo, puedes guardar una cita en el calendario y después enviar un recordatorio al cliente.",
+        link: { href: "/soluciones/automatizacion-e-ia", label: "Ver ejemplos de automatización de procesos" },
+      },
     ],
     finalCta: {
-      titleLead: "Mostremos dónde tu equipo pierde tiempo y",
-      titleAccent: "cómo conectarlo todo",
+      titleLead: "Cuéntanos qué herramientas usas y",
+      titleAccent: "qué datos necesitas compartir",
       description:
         "Conversemos por WhatsApp. Revisamos cómo trabajas hoy y te decimos qué conexiones te ahorran más tiempo primero.",
       message:

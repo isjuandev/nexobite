@@ -181,7 +181,7 @@ Fuentes en `app/layout.tsx`:
 
 | Rol | Tamaño / peso | Notas |
 | --- | --- | --- |
-| h1 home | `.display-1`: 6.9vw hasta 104px, mínimo adaptable hasta 44px · 600 · mayúsculas | "solución." en `signal` |
+| h1 home | `.display-1`: 6.9vw hasta 104px, mínimo adaptable hasta 44px · 600 · mayúsculas | "tu empresa." en `signal` |
 | h1 internos | 42→76px · 600 · lh 0.95 · mayúsculas | Frase final en `signal` (plataforma, soluciones) o `.accent-dim` (legales) |
 | h2 sección | `.display-2`: clamp 36→60px · 600 · mayúsculas | Frase final en `.accent-dim` |
 | h3 tarjeta | 20–28px · Clash 600 · mayúsculas | |
@@ -266,7 +266,7 @@ Los eyebrows se numeran solo con las secciones visibles.
 
 ### Plataforma NexoBite (`app/plataforma`)
 Simplificada el 2026-12-11: cinco bloques que alternan negro y blanco, con una idea cada uno.
-1. **Hero** (`platform-hero.tsx`, negro, `glow-top`) — h1 *Tu WhatsApp responde solo.* **Tu equipo vende.** (en `signal`), párrafo corto, 3 badges, CTA `signal` a WhatsApp + píldora blanca *Ver planes y precios* (`#precios`) y simulador `HeroChat` (`.instrument`, burbujas sin borde y chips en píldora).
+1. **Hero** (`platform-hero.tsx`, negro, `glow-top`) — h1 *Asistente de WhatsApp* **para ventas** (en `signal`), párrafo corto, 3 badges, CTA `signal` a WhatsApp + píldora blanca *Ver planes y precios* (`#precios`) y simulador `HeroChat` (`.instrument`, burbujas sin borde y chips en píldora).
 2. **`[01] QUÉ HACE POR TI`** (`platform-benefits.tsx`, `#como-funciona`, blanco) — 3 tarjetas: *Contesta al instante*, *Detecta quién quiere comprar*, *Ordena todo en una pantalla*. Cada una con icono negro redondo, una frase y el contraste *Antes* (`bg-paper`) / *Con NexoBite* (`bg-ink`). Debajo, franja con los canales (WhatsApp, web, Instagram).
 3. **`[02] MÍRALO EN ACCIÓN`** (`product-demo.tsx`, `#demo`, negro, carga diferida) — pestañas en píldora y simulador con el registro final en *Tu pantalla de control*.
 4. **`[03] CÓMO EMPEZAMOS`** (`platform-steps.tsx`, blanco) — 3 pasos y el plazo (5 a 25 días hábiles).
@@ -289,7 +289,7 @@ Plantilla `components/service-page.tsx` + contenido en `lib/services.ts` (cambia
 4. **`[03] CÓMO TRABAJAMOS`** (`#proceso`, blanco) — 3 tarjetas con barra naranja y flechas, como en el home; debajo la franja negra *¿Cuánto cuesta?* (`#precios`: diagnóstico gratis, propuesta por escrito, pago en dos partes; sin precios inventados). En Automatización e IA y Páginas web, un recuadro hacia la plataforma o el Plan Scale con precios de `lib/plans.ts`.
 5. **`[04] TUS DUDAS`**, **`[05] HABLEMOS`** (foto de cierre propia) y **`[06] OTRAS SOLUCIONES`** (tarjetas con la foto de cada solución).
 
-Las fotos propias salen de `serviceImages` en `lib/visual-assets.ts`; los prompts de escritorio y móvil están en `docs/clones/operatorx/PROMPTS-SOLUCIONES.md`.
+Las 24 fotos de las cuatro soluciones (portada, reto y cierre en dos formatos) salen de `serviceImages` en `lib/visual-assets.ts`; los prompts de escritorio y móvil están en `docs/clones/operatorx/PROMPTS-SOLUCIONES.md`.
 
 `pricing: "plans"` en `lib/services.ts` añade `PricingSection` después del paso 4. El encabezado de sección (`SectionHeading`) pone el h2 a la izquierda y el párrafo a la derecha. Cada página emite `Service`, `BreadcrumbList` y `FAQPage` en JSON-LD.
 
@@ -303,6 +303,8 @@ Presentaciones a pantalla completa, `noindex`, con **estilo propio** que no sigu
 - Estructura: `deck.html`, `guaca-deck.css` (bajo `.gdeck`, keyframes `gd-*`) y `guaca-deck.tsx`. El widget de chat no se carga aquí.
 
 ### Movimiento
+
+Cuando el navegador tiene JavaScript desactivado, las secciones y listas se muestran sin esperar al observador de desplazamiento.
 - **Entrada del hero** (`.intro`): los hijos suben 16px con opacidad (`rise-lg`, 500ms, `--ease-out`, 120ms entre uno y otro). El h1 no se anima porque es el elemento LCP.
 - **Letras que ruedan** (`.roll`): al pasar el cursor por enlaces del header y del footer, el texto sube y entra su copia (`text-shadow`, 260ms, `--ease-roll`).
 - **Tarjetas apiladas** de soluciones: `position: sticky` con `top` escalonado; sin JavaScript.

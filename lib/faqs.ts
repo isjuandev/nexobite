@@ -1,61 +1,72 @@
+import { plans } from "@/lib/plans";
+import { siteConfig } from "@/lib/site-config";
+
 export interface FaqItem {
   q: string;
   a: string;
+  link?: { href: string; label: string };
 }
+
+const start = plans.find((plan) => plan.id === "start");
+if (!start) throw new Error("Falta el plan Start para la FAQ de precios.");
+const { addressLocality, addressRegion } = siteConfig.contact.address;
 
 /** Preguntas de la Plataforma NexoBite (página /plataforma). */
 export const faqs: FaqItem[] = [
   {
-    q: "¿Puedo utilizar mi número actual de WhatsApp?",
-    a: "Sí. Conectamos el asistente a tu número actual de WhatsApp, sin que tengas que cambiarlo. Hay dos formas: la conexión oficial de WhatsApp (la más segura y la que recomendamos si tus ventas dependen del chat; requiere verificar tu negocio y WhatsApp cobra aparte por conversación) o una conexión económica que se hace escaneando un código, sin esos cobros, pero que no es la vía oficial y por eso WhatsApp podría limitar tu número. Antes de elegir te explicamos con calma los pros y contras de cada una.",
+    q: "¿Cuánto cuesta automatizar WhatsApp con NexoBite?",
+    a: `El plan Start cuesta ${start.setupPrice} de implementación y ${start.monthlyPrice} al mes, en pesos colombianos. Incluye un número, hasta 15 respuestas frecuentes y el paso a un asesor. Los cargos de Meta por la conexión oficial se pagan aparte.`,
+    link: { href: "#precios", label: "Comparar Start, Sales y Scale" },
   },
   {
-    q: "¿El asistente reemplaza a mi equipo comercial?",
-    a: "No. El asistente se encarga de lo repetitivo: saludar, responder las preguntas de siempre sobre precios y catálogo, detectar quién no tiene presupuesto y pedir los datos básicos. Cuando el cliente está listo para comprar o pide hablar con una persona, el chat pasa de inmediato a tu asesor para cerrar la venta.",
+    q: "¿Puedo seguir usando mi número de WhatsApp?",
+    a: "Sí. Revisamos contigo cómo conectar tu número. Recomendamos la conexión oficial de Meta si tus ventas dependen del chat. La alternativa por código QR que ofrecemos es una conexión no oficial y WhatsApp podría limitar o bloquear el número.",
   },
   {
-    q: "¿Qué ocurre si un usuario hace una pregunta que el sistema no conoce?",
-    a: "El asistente no inventa respuestas. Si le preguntan algo que no sabe, orienta al cliente con amabilidad y avisa a tu equipo para que una persona tome el chat y responda con precisión.",
+    q: "¿Cuándo pasa la conversación a una persona?",
+    a: "El asistente recoge los datos básicos y responde las preguntas que preparas con nosotros. Si el cliente pide hablar con alguien o necesita una respuesta fuera de esa información, el caso pasa a tu equipo.",
+    link: { href: "#demo", label: "Probar una conversación en el simulador" },
   },
   {
-    q: "¿Qué incluye exactamente el costo mensual de mantenimiento?",
-    a: "Cubre mantener tu asistente y tu página web funcionando todos los días, vigilar que nada falle, guardar copias de seguridad de tu información, cambios pequeños en textos o precios y ayuda cuando algo se presente. Lo que cobra WhatsApp por los mensajes se paga aparte, directamente en tu cuenta.",
+    q: "¿Qué plan necesito para agendar citas y hacer seguimiento?",
+    a: "Sales conecta el asistente con tu calendario y permite retomar la conversación con los interesados. Si además necesitas una página web y un sistema para registrar y organizar las ventas, revisa Scale.",
   },
   {
-    q: "¿Necesito conocimientos técnicos para operar el sistema?",
-    a: "Ninguno. Nosotros nos encargamos de dejar todo listo y funcionando. Al entregarte, hacemos una sesión práctica para que tú y tu equipo aprendan a ver a los clientes interesados, asignar chats y hacer seguimiento con facilidad.",
+    q: "¿Qué cubre la mensualidad?",
+    a: "Incluye el mantenimiento del asistente, la revisión de su funcionamiento y soporte. Los ajustes y tiempos de atención dependen del plan. En Scale también mantenemos la página web y el sistema de ventas.",
   },
   {
-    q: "¿Cuáles son los tiempos de entrega y cómo se formaliza el trabajo?",
-    a: "Los proyectos toman entre 5 y 25 días hábiles, según el plan que elijas. Todo queda por escrito en una propuesta detallada con lo que incluye, y el pago se divide en dos partes: un anticipo al empezar y el saldo cuando recibas todo funcionando y lo hayas revisado.",
+    q: "¿Cuánto tarda la implementación y cómo se paga?",
+    a: "Según el plan, toma entre 5 y 25 días hábiles. Definimos el alcance por escrito. Pagas un anticipo al empezar y el saldo cuando revisas la entrega. Te enseñamos a usar el asistente con tu equipo.",
   },
-  // TODO (Usuario): Si tienes más preguntas frecuentes de tus clientes que quieras incorporar, añádelas aquí con su respectiva respuesta.
+  {
+    q: "¿Puedo automatizar tareas fuera de WhatsApp?",
+    a: "Sí. Si necesitas coordinar avisos internos, recordatorios o respuestas en Instagram, revisamos el proceso y cotizamos la automatización por separado.",
+    link: { href: "/soluciones/automatizacion-e-ia", label: "Explorar la automatización de procesos" },
+  },
 ];
 
-/** Preguntas sobre la empresa y la forma de trabajar (home). */
 export const companyFaqs: FaqItem[] = [
   {
-    q: "¿Con qué tipo de empresas trabajan?",
-    a: "Con empresas que quieren vender y operar mejor con tecnología: desde negocios que necesitan su primera página web hasta empresas que requieren un sistema propio o conectar las herramientas que ya usan. Atendemos de forma presencial en el Eje Cafetero y de forma remota en toda Colombia.",
+    q: "¿Dónde está NexoBite y en qué ciudades atiende?",
+    a: `Estamos en ${addressLocality}, ${addressRegion}. Atendemos presencialmente en el Eje Cafetero, incluidas Pereira y Manizales, y trabajamos a distancia con empresas de toda Colombia.`,
   },
   {
-    q: "¿Cómo es el diagnóstico gratuito?",
-    a: "Es una conversación sin costo ni compromiso en la que entendemos tu reto, revisamos cómo trabaja hoy tu empresa y te decimos qué solución tiene sentido para tu caso.",
+    q: "¿Qué necesito para el diagnóstico gratis?",
+    a: "Trae un ejemplo de lo que quieres resolver. Puede ser una cotización que toma demasiado tiempo o una reserva que debes registrar en dos sitios. Revisamos los pasos contigo y te recomendamos por dónde empezar, sin compromiso.",
   },
   {
-    q: "¿Cuánto cuesta un proyecto?",
-    a: "Depende del alcance, por eso cada proyecto se cotiza después del diagnóstico. Recibes una propuesta por escrito con lo que incluye, el plazo y el valor antes de empezar. La Plataforma NexoBite sí tiene planes publicados en pesos colombianos.",
+    q: "¿Cuánto cuesta desarrollar una solución a la medida?",
+    a: "El precio depende de las funciones, los usuarios y las herramientas que debamos conectar. Después del diagnóstico recibes una propuesta con el alcance, el plazo y el valor. Si buscas atención por WhatsApp, la plataforma tiene planes con precios publicados.",
+    link: { href: "/plataforma#precios", label: "Consultar los planes de WhatsApp en pesos colombianos" },
   },
   {
-    q: "¿Cómo se paga?",
-    a: "En dos partes: un anticipo al empezar y el saldo cuando recibes todo funcionando y lo has revisado.",
+    q: "¿Necesito un sistema nuevo o puedo conectar lo que ya uso?",
+    a: "Si tu equipo solo copia los mismos datos de un lugar a otro, primero revisamos si las herramientas se pueden conectar. Si necesitas aplicar reglas propias, como calcular precios según medidas y materiales, puede convenirte un sistema a la medida.",
+    link: { href: "/soluciones/integracion-de-herramientas", label: "Ver ejemplos de integración de sistemas" },
   },
   {
-    q: "¿Qué pasa después de la entrega?",
-    a: "Te acompañamos con soporte y mantenimiento mensual: vigilamos que todo funcione, guardamos copias de seguridad, hacemos ajustes pequeños y te ayudamos cuando algo se presente.",
-  },
-  {
-    q: "¿Necesito saber de tecnología para trabajar con ustedes?",
-    a: "No. Hablamos en términos de tu negocio, te explicamos cada decisión en lenguaje claro y capacitamos a tu equipo para usar lo que construimos.",
+    q: "¿Cómo se paga un proyecto y qué pasa después de la entrega?",
+    a: "Pagas un anticipo al empezar y el saldo cuando revisas que lo acordado funciona. Capacitamos a tu equipo y ofrecemos mantenimiento mensual con soporte, copias de seguridad y ajustes pequeños.",
   },
 ];

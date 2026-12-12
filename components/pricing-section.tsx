@@ -25,11 +25,11 @@ const connections = [
   {
     label: "Conexión oficial de WhatsApp",
     tag: "Recomendada si vendes por WhatsApp",
-    summary: "La vía autorizada por WhatsApp (Meta), la más segura.",
+    summary: "Conecta tu número a través de Meta para atender a tus clientes.",
     points: [
-      { ok: true, text: "Tu número protegido contra bloqueos" },
+      { ok: true, text: "Conexión mediante la plataforma oficial de Meta" },
       { ok: true, text: "Botones, listas y mensajes oficiales de WhatsApp" },
-      { ok: false, text: "WhatsApp cobra por conversación (se paga aparte, en tu cuenta)" },
+      { ok: false, text: "Los cargos de Meta se pagan aparte en tu cuenta" },
       { ok: false, text: "Hay que verificar tu negocio ante WhatsApp" },
     ],
   },
@@ -59,10 +59,10 @@ export function PricingSection({ eyebrow = "[04] PLANES" }: { eyebrow?: string }
             <span className="eyebrow mb-6 block">{eyebrow}</span>
             <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
               <h2 className="text-balance display-2 text-ink lg:col-span-7">
-                Planes claros, <span className="accent-dim">en pesos colombianos</span>
+                Planes y precios <span className="accent-dim">en pesos colombianos</span>
               </h2>
               <p className="max-w-md text-pretty text-base text-ink-soft lg:col-span-4 lg:col-start-9">
-                Pagas una vez para dejarlo listo y una mensualidad para mantenerlo funcionando. Sin costos ocultos.
+                Pagas la implementación una sola vez y el mantenimiento cada mes. Si eliges la conexión oficial, los cargos de Meta se pagan aparte.
               </p>
             </div>
           </AnimatedSection>

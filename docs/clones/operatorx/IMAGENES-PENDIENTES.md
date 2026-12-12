@@ -30,9 +30,9 @@ Los fondos de portada, introducción, calculadora, planes, contacto y pie tienen
 
 Al sustituir una imagen, revisa su recorte a 375 y 1440 px. Las cuatro tarjetas de soluciones llevan texto alternativo descriptivo. Los fondos son decorativos y llevan `alt=""`.
 
-## Páginas de solución (pendientes)
+## Páginas de solución
 
-Faltan 24 imágenes propias (portada, El reto y cierre de cada solución, en escritorio y móvil). Los prompts y la forma de activarlas están en [`PROMPTS-SOLUCIONES.md`](PROMPTS-SOLUCIONES.md).
+Las 24 fotos de las cuatro soluciones están activas en `public/images/estudio/soluciones/`. Cada página usa dos versiones de la portada, de *El reto* y del cierre de contacto. Los encuadres y las instrucciones para renovar la serie están en [PROMPTS-SOLUCIONES.md](PROMPTS-SOLUCIONES.md).
 
 ## Opcional
 

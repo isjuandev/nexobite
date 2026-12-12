@@ -16,14 +16,14 @@ const benefits = [
     title: "Detecta quién quiere comprar",
     description: "Pregunta qué necesita cada cliente. Si está listo, lo pasa a tu asesor; si no, le hace seguimiento solo.",
     before: "Tu equipo copia y pega las mismas respuestas todo el día.",
-    after: "Tu equipo solo habla con quien de verdad va a comprar.",
+    after: "Tu asesor recibe el chat con los datos y la necesidad del cliente.",
   },
   {
     icon: FaDesktop,
     title: "Ordena todo en una pantalla",
     description: "Chats, agenda y clientes en un solo lugar, para que tu equipo sepa siempre a quién atender.",
     before: "Los interesados quedan en el celular de cada asesor y se olvidan.",
-    after: "Nadie se pierde: los pendientes reciben un mensaje para retomar.",
+    after: "El equipo ve qué conversaciones están pendientes y puede retomarlas.",
   },
 ];
 
@@ -41,11 +41,11 @@ export function PlatformBenefits() {
           <span className="eyebrow mb-6 block">[01] Qué hace por ti</span>
           <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
             <h2 className="text-balance display-2 text-ink lg:col-span-7">
-              Tres tareas que deja de hacer <span className="accent-dim">tu equipo</span>
+              Cómo funciona el <span className="accent-dim">asistente de WhatsApp</span>
             </h2>
             <p className="max-w-md text-pretty text-base text-ink-soft lg:col-span-4 lg:col-start-9">
-              Quien responde primero suele quedarse con la venta. El asistente hace lo repetitivo y tu equipo se dedica a
-              cerrar.
+              Start responde consultas y pasa el chat a un asesor. Sales añade citas y seguimiento.
+              Scale integra tu página web y un sistema de ventas.
             </p>
           </div>
         </AnimatedSection>

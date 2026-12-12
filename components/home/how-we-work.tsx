@@ -5,11 +5,11 @@ import { AnimatedSection } from "@/components/animated-section";
 const steps = [
   {
     title: "Diagnóstico",
-    description: "Sin costo. Entendemos tu reto y cómo trabaja hoy tu empresa.",
+    description: "Nos muestras una tarea que te quita tiempo y revisamos cómo simplificarla.",
   },
   {
     title: "Propuesta por escrito",
-    description: "Alcance, plazo y valor claros antes de empezar.",
+    description: "Definimos qué incluye la primera entrega y qué puede esperar.",
   },
   {
     title: "Construcción",
@@ -33,11 +33,11 @@ export function HowWeWork({ eyebrow }: { eyebrow: string }) {
             </div>
             <div className="lg:col-span-9">
               <h2 className="mb-6 max-w-4xl text-balance display-2 text-ink">
-                Un socio que te acompaña{" "}
-                <span className="accent-dim">de principio a fin</span>
+                Del diagnóstico gratis{" "}
+                <span className="accent-dim">al soporte</span>
               </h2>
               <p className="max-w-2xl text-pretty text-base text-ink-soft">
-                Sin letra pequeña: sabes qué vamos a hacer, cuánto se demora y cuánto cuesta antes de empezar.
+                Antes de contratar, recibes una propuesta con las funciones, el plazo de entrega y el precio del proyecto.
               </p>
             </div>
           </div>
@@ -54,9 +54,9 @@ export function HowWeWork({ eyebrow }: { eyebrow: string }) {
                     style={{ transitionDelay: `${index * 180}ms` }}
                   />
                   <span className="mb-auto block pb-5 sm:pb-10 font-mono text-label tracking-[0.05em] text-ink-mute">PASO 0{index + 1}</span>
-                  <p className="mb-3 font-display text-xl font-semibold lg:text-[clamp(1rem,1.48vw,1.375rem)] uppercase leading-none tracking-[0.01em] text-ink">
+                  <h3 className="mb-3 font-display text-xl font-semibold lg:text-[clamp(1rem,1.48vw,1.375rem)] uppercase leading-none tracking-[0.01em] text-ink">
                     {step.title}
-                  </p>
+                  </h3>
                   <p className="text-sm text-ink-soft">{step.description}</p>
                 </li>
               );

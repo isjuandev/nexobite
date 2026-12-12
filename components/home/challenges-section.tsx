@@ -47,11 +47,11 @@ export function ChallengesSection({ eyebrow }: { eyebrow: string }) {
           <div>
             <span className="eyebrow">{eyebrow}</span>
             <h2 className="display-2 mt-6 text-balance text-ink">
-              Empieza por el problema,{" "}
-              <span className="accent-dim">no por la tecnología</span>
+              ¿Dónde se frena{" "}
+              <span className="accent-dim">tu equipo?</span>
             </h2>
             <p className="mt-5 max-w-md text-pretty text-base text-ink-soft">
-              Elige la frase que más se parece a lo que vive tu empresa.
+              Elige la situación que reconoces en tu día a día para ver cómo podemos resolverla.
             </p>
           </div>
 

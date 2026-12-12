@@ -95,8 +95,8 @@ export function ManualCostCalculator({ eyebrow }: { eyebrow: string }) {
               ¿Cuánto le cuesta a tu empresa <span className="accent-dim">hacerlo a mano?</span>
             </h2>
             <p className="mb-10 max-w-lg text-pretty text-base text-ink-soft">
-              Personas capaces pasan horas en tareas que una herramienta bien hecha resolvería sola. Ese tiempo no
-              aparece en ninguna factura, pero se paga todos los meses.
+              Elige una tarea repetitiva e indica cuántas personas la hacen, cuántas horas le dedica cada una
+              a la semana y cuánto cuesta una hora de trabajo. Verás el costo anual en pesos colombianos.
             </p>
             <ul className="divide-y divide-line border-y border-line">
               {examples.map((example) => (

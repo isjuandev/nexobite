@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import dynamic from "next/dynamic";
 import { Header } from "@/components/header";
 import { PlatformHero } from "@/components/platform-hero";
@@ -9,30 +9,19 @@ import { CtaSection } from "@/components/cta-section";
 import { Footer } from "@/components/footer";
 import { FaqSchema, ServiceSchema } from "@/components/schema-markup";
 import { faqs } from "@/lib/faqs";
-import { siteConfig } from "@/lib/site-config";
 
 // Carga diferida de componentes interactivos bajo el pliegue (reduce el bundle JS inicial)
 const ProductDemo = dynamic(() => import("@/components/product-demo").then((mod) => mod.ProductDemo));
 const PricingSection = dynamic(() => import("@/components/pricing-section").then((mod) => mod.PricingSection));
 
-const title = "Plataforma NexoBite: atención automática en WhatsApp";
 const description =
-  "Nuestra plataforma atiende tu WhatsApp al instante, agenda citas y ordena a tus clientes en una pantalla de control. Planes en COP con implementación incluida.";
-const url = `${siteConfig.url}/plataforma`;
+  "Compara planes en pesos colombianos para responder consultas por WhatsApp, agendar citas y hacer seguimiento a clientes. Prueba el simulador de NexoBite.";
 
-export const metadata: Metadata = {
-  title,
+export const metadata = pageMetadata(
+  "/plataforma",
+  "Asistente de WhatsApp para empresas en Colombia",
   description,
-  alternates: { canonical: url },
-  openGraph: {
-    type: "website",
-    locale: "es_CO",
-    url,
-    siteName: siteConfig.name,
-    title: `${title} | ${siteConfig.name}`,
-    description,
-  },
-};
+);
 
 export default function PlatformPage() {
   return (

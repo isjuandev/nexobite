@@ -73,50 +73,74 @@ export const visualAssets = {
   },
   // software: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
   softwareHero: {
-    src: "/images/estudio/servicio-software.webp", // temporal
+    src: "/images/estudio/soluciones/software-hero.webp",
+    mobileSrc: "/images/estudio/soluciones/software-hero-movil.webp",
     mobileMedia: "(max-aspect-ratio: 4/5)",
     alt: "",
+    position: "60% top",
   },
-  softwareReto: { src: null, alt: "" },
+  softwareReto: {
+    src: "/images/estudio/soluciones/software-reto.webp",
+    mobileSrc: "/images/estudio/soluciones/software-reto-movil.webp",
+    alt: "Manos revisando hojas impresas en un escritorio con cuaderno, calculadora y notas",
+  },
   softwareCierre: {
-    src: "/images/estudio/contacto-fondo.webp", // temporal
-    mobileSrc: "/images/estudio/contacto-fondo-movil.webp", // temporal
+    src: "/images/estudio/soluciones/software-cierre.webp",
+    mobileSrc: "/images/estudio/soluciones/software-cierre-movil.webp",
     alt: "",
   },
   // web: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
   webHero: {
-    src: "/images/estudio/servicio-web.webp", // temporal
+    src: "/images/estudio/soluciones/web-hero.webp",
+    mobileSrc: "/images/estudio/soluciones/web-hero-movil.webp",
+    position: "right top",
     mobileMedia: "(max-aspect-ratio: 4/5)",
     alt: "",
   },
-  webReto: { src: null, alt: "" },
+  webReto: {
+    src: "/images/estudio/soluciones/web-reto.webp",
+    mobileSrc: "/images/estudio/soluciones/web-reto-movil.webp",
+    alt: "Persona mirando la pantalla en blanco de su celular en un paradero",
+  },
   webCierre: {
-    src: "/images/estudio/contacto-fondo.webp", // temporal
-    mobileSrc: "/images/estudio/contacto-fondo-movil.webp", // temporal
+    src: "/images/estudio/soluciones/web-cierre.webp",
+    mobileSrc: "/images/estudio/soluciones/web-cierre-movil.webp",
     alt: "",
   },
   // automatizacion: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
   automatizacionHero: {
-    src: "/images/estudio/servicio-automatizacion.webp", // temporal
+    src: "/images/estudio/soluciones/automatizacion-hero.webp",
+    mobileSrc: "/images/estudio/soluciones/automatizacion-hero-movil.webp",
+    position: "70% top",
     mobileMedia: "(max-aspect-ratio: 4/5)",
     alt: "",
   },
-  automatizacionReto: { src: null, alt: "" },
+  automatizacionReto: {
+    src: "/images/estudio/soluciones/automatizacion-reto.webp",
+    mobileSrc: "/images/estudio/soluciones/automatizacion-reto-movil.webp",
+    alt: "Persona revisando el celular en el mostrador después de cerrar el negocio",
+  },
   automatizacionCierre: {
-    src: "/images/estudio/contacto-fondo.webp", // temporal
-    mobileSrc: "/images/estudio/contacto-fondo-movil.webp", // temporal
+    src: "/images/estudio/soluciones/automatizacion-cierre.webp",
+    mobileSrc: "/images/estudio/soluciones/automatizacion-cierre-movil.webp",
     alt: "",
   },
   // integracion: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
   integracionHero: {
-    src: "/images/estudio/servicio-integracion.webp", // temporal
+    src: "/images/estudio/soluciones/integracion-hero.webp",
+    mobileSrc: "/images/estudio/soluciones/integracion-hero-movil.webp",
+    position: "70% top",
     mobileMedia: "(max-aspect-ratio: 4/5)",
     alt: "",
   },
-  integracionReto: { src: null, alt: "" },
+  integracionReto: {
+    src: "/images/estudio/soluciones/integracion-reto.webp",
+    mobileSrc: "/images/estudio/soluciones/integracion-reto-movil.webp",
+    alt: "Persona copiando datos del celular al computador junto a varias hojas impresas",
+  },
   integracionCierre: {
-    src: "/images/estudio/contacto-fondo.webp", // temporal
-    mobileSrc: "/images/estudio/contacto-fondo-movil.webp", // temporal
+    src: "/images/estudio/soluciones/integracion-cierre.webp",
+    mobileSrc: "/images/estudio/soluciones/integracion-cierre-movil.webp",
     alt: "",
   },
 } satisfies Record<string, VisualAsset>;

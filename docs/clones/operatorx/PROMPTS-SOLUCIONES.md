@@ -2,21 +2,9 @@
 
 Fotos propias para las 4 páginas de `/soluciones/[slug]`: **portada**, **El reto** y **cierre de contacto**, cada una en escritorio y en móvil (24 imágenes). Copia cada prompt en el generador de imágenes que uses; el tamaño y la proporción van escritos dentro del texto. Exporta en WebP.
 
-## Dónde guardarlas
+## Archivos activos
 
-1. Guarda cada archivo en `public/images/estudio/soluciones/` con el nombre del título.
-2. En `lib/visual-assets.ts`, cambia el `src` (y `mobileSrc`) del espacio indicado y quita el comentario `// temporal`. Por ejemplo:
-
-```ts
-softwareHero: {
-  src: "/images/estudio/soluciones/software-hero.webp",
-  mobileSrc: "/images/estudio/soluciones/software-hero-movil.webp",
-  mobileMedia: "(max-aspect-ratio: 4/5)",
-  alt: "",
-},
-```
-
-Mientras no existan, la portada usa la foto de la tarjeta del home, el cierre usa la foto de contacto del home y *El reto* se ve sin foto.
+Las 24 imágenes están en `public/images/estudio/soluciones/`. Para renovar una foto, conserva su nombre y formato WebP. Si cambias la escena, revisa también el texto alternativo y el encuadre en `lib/visual-assets.ts`.
 
 Las personas generadas son ambiente: no las presentes como el equipo ni como clientes. Revisa manos, caras y pantallas, y el recorte a 375 y 1440 px.
 

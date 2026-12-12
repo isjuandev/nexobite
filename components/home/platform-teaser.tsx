@@ -19,11 +19,11 @@ export function PlatformTeaser({ eyebrow }: { eyebrow: string }) {
               <span className="eyebrow">{eyebrow}</span>
             </div>
             <h2 className="mb-8 text-balance display-2 text-ink">
-              También tenemos <span className="accent-dim">producto propio</span>
+              Atención automática <span className="accent-dim">por WhatsApp</span>
             </h2>
             <p className="mb-8 max-w-xl text-pretty text-base text-ink-soft">
-              La Plataforma NexoBite atiende tu WhatsApp al instante, agenda citas y ordena a tus clientes en una
-              pantalla de control. Es software que diseñamos, construimos y mantenemos nosotros mismos.
+              La Plataforma NexoBite responde preguntas sobre precios y horarios, recoge los datos del cliente
+              y pasa el chat a un asesor. Desde el plan Sales también agenda citas y hace seguimiento.
             </p>
             <ul className="mb-10 divide-y divide-line border-y border-line">
               {[
@@ -40,7 +40,7 @@ export function PlatformTeaser({ eyebrow }: { eyebrow: string }) {
             <div className="flex flex-wrap items-center gap-5">
               <Button variant="signal" size="lg" asChild>
                 <Link href="/plataforma">
-                  Conocer la plataforma
+                  Ver cómo funciona NexoBite
                   <FaArrowRight className="ml-1 h-3 w-3" />
                 </Link>
               </Button>

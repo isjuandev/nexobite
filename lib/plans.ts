@@ -47,7 +47,7 @@ export const plans = [
     monthlyPrice: formatCOP(220000),
     timeframe: "10 a 14 días hábiles",
     highlighted: true,
-    badge: "MÁS ELEGIDO · IDEAL PARA EMPRESAS DE SERVICIOS",
+    badge: "RECOMENDADO PARA EMPRESAS DE SERVICIOS",
     features: [
       "Todo lo incluido en el Plan Start",
       "Asistente que conoce tu negocio y responde como tú",

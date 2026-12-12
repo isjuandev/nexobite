@@ -249,8 +249,8 @@ function Process({ service }: { service: Service }) {
       <Container size="lg">
         <SectionHeading
           eyebrow="[03] Cómo trabajamos"
-          lead="Tres pasos y un precio"
-          accent="claro antes de empezar"
+          lead="Cómo cotizamos y"
+          accent="entregamos tu proyecto"
           intro={process.intro}
         />
         <AnimatedSection delay={150}>
@@ -301,9 +301,9 @@ function Process({ service }: { service: Service }) {
             id="precios"
             className="mt-3 grid gap-6 rounded-md bg-ink p-6 text-paper sm:p-8 lg:grid-cols-12 lg:items-center"
           >
-            <p className="font-display text-2xl font-semibold uppercase leading-tight lg:col-span-4">
+            <h3 className="font-display text-2xl font-semibold uppercase leading-tight lg:col-span-4">
               ¿Cuánto cuesta?
-            </p>
+            </h3>
             <ul className="grid gap-4 text-sm sm:grid-cols-3 lg:col-span-8">
               <li>
                 <span className="mb-1 block font-semibold">Diagnóstico gratis</span>
@@ -384,8 +384,8 @@ export function ServicePage({ service }: { service: Service }) {
         items={service.faqs}
         eyebrow="[04] Tus dudas"
         titleLead="Preguntas frecuentes sobre"
-        titleAccent="esta solución"
-        intro="Lo que más nos preguntan antes de empezar."
+        titleAccent={service.shortName}
+        intro="Qué puedes contratar, qué necesitamos para cotizar y cómo te acompañamos."
       />
       <CtaSection
         asset={serviceImages[service.slug].cierre}

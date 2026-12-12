@@ -17,17 +17,17 @@ export function HomeHero() {
       <Container className="relative grid items-end gap-6 pt-32 pb-8 sm:pb-16 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-7">
           <p className="mb-4 font-mono text-micro uppercase tracking-[0.05em] text-white/85 sm:text-label">
-            Armenia, Colombia · Para todo el país
+            {siteConfig.contact.address.addressLocality}, {siteConfig.contact.address.addressRegion} · Toda Colombia
           </p>
           <h1 className="display-1 text-balance">
-            Entendemos tu reto. Construimos la <span className="text-signal">solución.</span>
+            Software y páginas web para <span className="text-signal">tu empresa.</span>
           </h1>
         </div>
 
         <div className="intro lg:col-span-5 lg:pb-1">
           <p className="max-w-lg text-pretty text-base leading-snug sm:text-xl">
-            Diseñamos, construimos y mantenemos software a la medida, páginas web, automatizaciones e
-            integraciones para que tu empresa venda y opere mejor.
+            Creamos software a la medida, automatizamos tareas y conectamos tus herramientas para que
+            tu equipo pueda cotizar, confirmar reservas y atender pedidos sin repetir trabajo.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mr-6">
             <Button size="lg" variant="signal" asChild className="group max-[360px]:text-sm xl:px-5">

@@ -14,7 +14,7 @@ La copy está escrita en lenguaje sin tecnicismos, pensada para dueños de negoc
 
 - **Home de soluciones** (`/`): Hero fotográfico, Soluciones, ¿Qué necesitas resolver?, Calculadora del trabajo manual, Cómo trabajamos, Casos (ocultos hasta tener casos reales con permiso), Producto propio, Equipo (oculto hasta tener fotos reales), FAQ y contacto.
 - **Plataforma NexoBite** (`/plataforma`): Hero (simulador de WhatsApp), El problema, Cómo funciona, Demo, Planes, FAQ y CTA.
-- **4 páginas de solución** optimizadas para SEO, generadas desde una plantilla (`/soluciones/[slug]`): `software-a-medida`, `paginas-web-para-empresas`, `automatizacion-e-ia` e `integracion-de-herramientas`. Cada una tiene Hero con maqueta, problema, qué incluye, proceso, cotización, FAQ, CTA y JSON-LD. Las URL antiguas `/servicios/*` redirigen con 301.
+- **4 páginas de solución** optimizadas para SEO, generadas desde una plantilla (`/soluciones/[slug]`): `software-a-medida`, `paginas-web-para-empresas`, `automatizacion-e-ia` e `integracion-de-herramientas`. Cada una tiene Hero fotográfico, problema, qué incluye, proceso, cotización, FAQ, CTA y JSON-LD. Las URL antiguas `/servicios/*` redirigen de forma permanente.
 - **Planes Start / Sales / Scale**, con implementación y mensualidad en COP y selector de conexión de WhatsApp (económica u oficial de Meta):
 
   | Plan | Implementación | Mensualidad | Entrega |
@@ -26,7 +26,7 @@ La copy está escrita en lenguaje sin tecnicismos, pensada para dueños de negoc
 - **Widget de chat NexoBite** (OmniChat) montado en el layout, con tenant `nexobite` y estilos propios inyectados en su Shadow DOM.
 - **Captura de leads** vía `POST /api/leads` → webhook de n8n, con honeypot, límite por IP, timeout y **firma HMAC v2**.
 - **Analítica de conversiones**: `ConversionTracker` registra los eventos `data-analytics-event` en Vercel Analytics y propaga los UTM a los mensajes de WhatsApp. Además se usa Vercel Speed Insights.
-- **SEO técnico**: `sitemap.xml`, `robots.txt`, JSON-LD (schema markup), Open Graph y Twitter, FAQ renderizado en servidor, cabeceras de seguridad y optimizaciones de LCP móvil.
+- **SEO técnico**: metadatos por ruta en `lib/metadata.ts`, `sitemap.xml`, `robots.txt`, JSON-LD (schema markup), Open Graph y Twitter, FAQ renderizado en servidor, cabeceras de seguridad y optimizaciones de LCP móvil.
 - **Plantilla de propuestas comerciales** (`/propuesta-template`, no indexada) y páginas legales (privacidad y condiciones del servicio).
 - **Identidad "Estudio"** (adaptada de la plantilla OperatorX): secciones que alternan negro y blanco, un solo acento naranja `#FF7400` (el del logo), botones píldora, titulares en Clash Grotesk mayúsculas, Inter y Geist Mono.
 
@@ -158,3 +158,5 @@ El repo incluye skills de diseño instalados con `npx skills` en `.agents/skills
 ## Portfolio
 
 > **NexoBite** — Sitio comercial de una empresa colombiana de soluciones tecnológicas (software a la medida, web, automatización e integraciones) y de su plataforma SaaS de WhatsApp. Next.js 16 y Tailwind CSS 4 con home de soluciones, páginas de solución, página de producto con planes en COP y SEO completo (sitemap, JSON-LD, Open Graph, FAQ SSR). Integra el widget de chat propio montado en Shadow DOM, captura de leads firmados con HMAC hacia n8n, CTAs a WhatsApp con atribución UTM y analítica de conversiones. Identidad "Estudio": secciones en blanco y negro, un solo acento naranja, titulares en Clash Grotesk mayúsculas, botones píldora y una calculadora del costo del trabajo manual.
+
+La [guía de SEO y medición](docs/SEO-Y-MEDICION.md) reúne las búsquedas objetivo y las comprobaciones posteriores a la publicación.

@@ -86,7 +86,7 @@ Blanco y negro ocupan casi todo. El naranja aparece poco: CTA, palabra clave y c
 Clash Grotesk es de Fontshare (licencia libre de uso comercial) y vive en `public/fonts/clash-grotesk/`.
 
 ### Énfasis en titulares
-- h1: la palabra clave en **naranja** ("solución.").
+- h1: la frase final en **naranja** ("tu empresa." en la portada).
 - h2: la frase final en la misma tinta al **50 %** (`.accent-dim`).
 
 ---
