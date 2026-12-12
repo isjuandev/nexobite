@@ -6,6 +6,8 @@
  * con el nombre indicado y escribe su ruta en `src` (por ejemplo "/images/estudio/hero-home.webp").
  * La lista completa, con medidas y descripción, está en `docs/clones/operatorx/IMAGENES-PENDIENTES.md`.
  */
+import type { ServiceSlug } from "@/lib/services";
+
 export type VisualAsset = {
   /** Ruta pública de la imagen, o null mientras no exista. */
   src: string | null;
@@ -69,6 +71,54 @@ export const visualAssets = {
     mobileSrc: "/images/estudio/footer-fondo-movil.webp",
     alt: "",
   },
+  // software: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
+  softwareHero: {
+    src: "/images/estudio/servicio-software.webp", // temporal
+    mobileMedia: "(max-aspect-ratio: 4/5)",
+    alt: "",
+  },
+  softwareReto: { src: null, alt: "" },
+  softwareCierre: {
+    src: "/images/estudio/contacto-fondo.webp", // temporal
+    mobileSrc: "/images/estudio/contacto-fondo-movil.webp", // temporal
+    alt: "",
+  },
+  // web: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
+  webHero: {
+    src: "/images/estudio/servicio-web.webp", // temporal
+    mobileMedia: "(max-aspect-ratio: 4/5)",
+    alt: "",
+  },
+  webReto: { src: null, alt: "" },
+  webCierre: {
+    src: "/images/estudio/contacto-fondo.webp", // temporal
+    mobileSrc: "/images/estudio/contacto-fondo-movil.webp", // temporal
+    alt: "",
+  },
+  // automatizacion: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
+  automatizacionHero: {
+    src: "/images/estudio/servicio-automatizacion.webp", // temporal
+    mobileMedia: "(max-aspect-ratio: 4/5)",
+    alt: "",
+  },
+  automatizacionReto: { src: null, alt: "" },
+  automatizacionCierre: {
+    src: "/images/estudio/contacto-fondo.webp", // temporal
+    mobileSrc: "/images/estudio/contacto-fondo-movil.webp", // temporal
+    alt: "",
+  },
+  // integracion: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
+  integracionHero: {
+    src: "/images/estudio/servicio-integracion.webp", // temporal
+    mobileMedia: "(max-aspect-ratio: 4/5)",
+    alt: "",
+  },
+  integracionReto: { src: null, alt: "" },
+  integracionCierre: {
+    src: "/images/estudio/contacto-fondo.webp", // temporal
+    mobileSrc: "/images/estudio/contacto-fondo-movil.webp", // temporal
+    alt: "",
+  },
 } satisfies Record<string, VisualAsset>;
 
 export type VisualAssetKey = keyof typeof visualAssets;
@@ -79,4 +129,12 @@ export const serviceImageKey: Record<string, VisualAssetKey> = {
   "paginas-web-para-empresas": "servicioWeb",
   "automatizacion-e-ia": "servicioAutomatizacion",
   "integracion-de-herramientas": "servicioIntegracion",
+};
+
+/** Fotos propias de cada página de solución: portada, "El reto" y cierre de contacto. */
+export const serviceImages: Record<ServiceSlug, Record<"hero" | "reto" | "cierre", VisualAssetKey>> = {
+  "software-a-medida": { hero: "softwareHero", reto: "softwareReto", cierre: "softwareCierre" },
+  "paginas-web-para-empresas": { hero: "webHero", reto: "webReto", cierre: "webCierre" },
+  "automatizacion-e-ia": { hero: "automatizacionHero", reto: "automatizacionReto", cierre: "automatizacionCierre" },
+  "integracion-de-herramientas": { hero: "integracionHero", reto: "integracionReto", cierre: "integracionCierre" },
 };

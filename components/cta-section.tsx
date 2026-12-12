@@ -4,11 +4,14 @@ import { AnimatedSection } from "@/components/animated-section";
 import { Container } from "@/components/container";
 import { LeadForm } from "@/components/lead-form";
 import { PhotoSlot } from "@/components/photo-slot";
+import type { VisualAssetKey } from "@/lib/visual-assets";
 import { leadSolutionOptions } from "@/lib/services";
 import { siteConfig } from "@/lib/site-config";
 
 interface CtaSectionProps {
   id?: string;
+  /** Foto de fondo (cada página de solución usa la suya). */
+  asset?: VisualAssetKey;
   /** Muestra en el formulario el campo "¿Qué te interesa?" con las líneas de solución. */
   showSolutionField?: boolean;
   eyebrow?: string;
@@ -21,6 +24,7 @@ interface CtaSectionProps {
 /** Cierre de contacto (OperatorX "Let's start a conversation"): tarjeta blanca centrada sobre una foto. */
 export function CtaSection({
   id,
+  asset = "contactoFondo",
   showSolutionField = false,
   eyebrow = "[06] HABLEMOS",
   titleLead = "Revisemos cómo responde tu negocio hoy y dónde",
@@ -31,7 +35,7 @@ export function CtaSection({
   return (
     <section id={id} className="relative overflow-hidden bg-black py-24 sm:py-36">
       <PhotoSlot
-        asset="contactoFondo"
+        asset={asset}
         className="max-lg:[&_img]:object-center!"
         fallbackClassName="bg-gradient-to-b from-neutral-600 via-neutral-800 to-black"
       />

@@ -282,12 +282,14 @@ Start `$1.190.000` + `$140.000`/mes; Sales `$1.890.000` + `$220.000`/mes; Scale 
 Botón flotante circular de 56px (`signal`). En móvil se oculta cuando coincide con un enlace, control o formulario. Si el chat está abierto conserva sus controles.
 
 ### Páginas de solución (`app/soluciones/[slug]`)
-Plantilla `components/service-page.tsx` + contenido en `lib/services.ts` (cambia solo `lib/services.ts` para editar una solución). Simplificada el 2026-12-11; alterna negro y blanco:
-1. **Hero** (negro, `glow-top`, `90svh`) — eyebrow con la categoría, h1 Clash con frase en `signal`, párrafo, badges, CTA `signal` a WhatsApp + píldora blanca *Cómo trabajamos y precios* (`#proceso`) y maqueta `.instrument` (`service-mockups.tsx`, leyenda "Maqueta ilustrativa").
-2. **`[01] EL RETO`** (blanco) — 3 tarjetas con icono negro redondo, número, título y descripción.
-3. **`[02] LO QUE RECIBES`** (`#incluye`, negro) — lista en dos columnas con divisores y check naranja redondo.
-4. **`[03] CÓMO TRABAJAMOS`** (`#proceso`, blanco) — 3 pasos (chip en píldora, título, descripción y lo que recibes) y, en la misma sección, la franja negra *¿Cuánto cuesta?* (`#precios`: diagnóstico gratis, propuesta por escrito, pago en dos partes; sin precios inventados). En Automatización e IA y Páginas web, un recuadro hacia la plataforma o el Plan Scale con precios de `lib/plans.ts`.
-5. **`[04] TUS DUDAS`**, **`[05] HABLEMOS`** y **`[06] OTRAS SOLUCIONES`** (tarjetas-enlace con icono que se vuelve naranja al hover).
+Plantilla `components/service-page.tsx` + contenido en `lib/services.ts` (cambia solo `lib/services.ts` para editar una solución). Sigue la composición del home y alterna negro y blanco:
+1. **Hero** (foto propia a sangre + `photo-veil`, `100svh`) — categoría y h1 Clash con frase en `signal` abajo a la izquierda; a la derecha párrafo, CTA `signal` a WhatsApp, píldora blanca *Cómo trabajamos y precios* (`#proceso`) y nota de diagnóstico.
+2. **`[01] EL RETO`** (blanco) — rejilla 5/6: titular y foto propia a la izquierda, 3 problemas en filas con divisores e icono negro redondo a la derecha. En móvil la foto cierra la sección en 4:5. Mientras no exista, no se dibuja el bloque.
+3. **`[02] LO QUE RECIBES`** (`#incluye`, negro) — badges y maqueta `.instrument` (`service-mockups.tsx`, leyenda "Maqueta ilustrativa") fijas a la izquierda; lista con divisores y check naranja a la derecha.
+4. **`[03] CÓMO TRABAJAMOS`** (`#proceso`, blanco) — 3 tarjetas con barra naranja y flechas, como en el home; debajo la franja negra *¿Cuánto cuesta?* (`#precios`: diagnóstico gratis, propuesta por escrito, pago en dos partes; sin precios inventados). En Automatización e IA y Páginas web, un recuadro hacia la plataforma o el Plan Scale con precios de `lib/plans.ts`.
+5. **`[04] TUS DUDAS`**, **`[05] HABLEMOS`** (foto de cierre propia) y **`[06] OTRAS SOLUCIONES`** (tarjetas con la foto de cada solución).
+
+Las fotos propias salen de `serviceImages` en `lib/visual-assets.ts`; los prompts de escritorio y móvil están en `docs/clones/operatorx/PROMPTS-SOLUCIONES.md`.
 
 `pricing: "plans"` en `lib/services.ts` añade `PricingSection` después del paso 4. El encabezado de sección (`SectionHeading`) pone el h2 a la izquierda y el párrafo a la derecha. Cada página emite `Service`, `BreadcrumbList` y `FAQPage` en JSON-LD.
 

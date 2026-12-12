@@ -30,6 +30,10 @@ Los fondos de portada, introducción, calculadora, planes, contacto y pie tienen
 
 Al sustituir una imagen, revisa su recorte a 375 y 1440 px. Las cuatro tarjetas de soluciones llevan texto alternativo descriptivo. Los fondos son decorativos y llevan `alt=""`.
 
+## Páginas de solución (pendientes)
+
+Faltan 24 imágenes propias (portada, El reto y cierre de cada solución, en escritorio y móvil). Los prompts y la forma de activarlas están en [`PROMPTS-SOLUCIONES.md`](PROMPTS-SOLUCIONES.md).
+
 ## Opcional
 
 - **Imágenes Open Graph:** hoy se generan en código con el estilo anterior. Para pasarlas a "Estudio" hace falta Clash Grotesk en **TTF** (Fontshare lo ofrece en el mismo paquete) en `app/_og/fonts/`.
