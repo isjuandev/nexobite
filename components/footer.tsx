@@ -3,30 +3,36 @@ import Link from "next/link";
 import { FaInstagram, FaWhatsapp, FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
 import { Container } from "@/components/container";
 import { BrandLogo } from "@/components/brand-logo";
+import { PhotoSlot } from "@/components/photo-slot";
 import { siteConfig } from "@/lib/site-config";
 
+const socialClass =
+  "flex h-11 w-11 items-center justify-center rounded-full bg-white/5 text-ink transition-colors hover:bg-signal hover:text-on-signal";
+
+/** Pie de página (OperatorX): texto grande, enlaces en mayúsculas y la marca a todo el ancho al final. */
 export function Footer() {
   const hasAddress = Boolean(
     siteConfig.contact.address.streetAddress || siteConfig.contact.address.addressLocality
   );
 
   return (
-    <footer className="border-t border-line bg-paper py-12">
-      <Container>
-        <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
-          <div className="flex flex-col items-center gap-3 md:items-start">
+    <footer className="relative overflow-hidden bg-black pt-20 sm:pt-28">
+      <PhotoSlot asset="footerFondo" fallbackClassName="bg-sheen" />
+      <Container className="relative">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="flex flex-col gap-6 lg:col-span-5">
             <BrandLogo markClassName="h-8 w-8" />
-            <p className="max-w-md text-center text-xs text-ink-mute md:text-left leading-relaxed">
+            <p className="max-w-md text-xl leading-snug text-ink sm:text-2xl">
               Diseñamos y construimos software a la medida, páginas web, automatizaciones e
               integraciones para que tu empresa venda y opere mejor.
             </p>
 
             {/* Datos de contacto y ubicación visibles solo si están definidos en siteConfig */}
-            <div className="flex flex-col sm:flex-row flex-wrap items-center md:items-start gap-x-4 gap-y-1.5 text-xs text-ink-soft pt-1">
+            <div className="flex flex-col gap-2 text-sm text-ink-soft">
               {siteConfig.contact.email && (
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="inline-flex items-center gap-1.5 hover:text-signal transition-colors font-mono"
+                  className="inline-flex items-center gap-2 font-mono transition-colors hover:text-ink"
                 >
                   <FaEnvelope className="h-3 w-3 text-ink-mute" />
                   <span>{siteConfig.contact.email}</span>
@@ -36,7 +42,7 @@ export function Footer() {
               {siteConfig.contact.phoneDisplay && (
                 <a
                   href={`tel:${siteConfig.contact.phone}`}
-                  className="inline-flex items-center gap-1.5 hover:text-signal transition-colors font-mono"
+                  className="inline-flex items-center gap-2 font-mono transition-colors hover:text-ink"
                 >
                   <FaPhoneAlt className="h-3 w-3 text-ink-mute" />
                   <span>{siteConfig.contact.phoneDisplay}</span>
@@ -44,7 +50,7 @@ export function Footer() {
               )}
 
               {hasAddress && (
-                <span className="inline-flex items-center gap-1.5 text-ink-mute font-mono">
+                <span className="inline-flex items-center gap-2 font-mono text-ink-mute">
                   <FaMapMarkerAlt className="h-3 w-3" />
                   <span>
                     {siteConfig.contact.address.streetAddress
@@ -60,14 +66,14 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-col items-center gap-3 md:items-end">
+          <div className="flex flex-col gap-4 lg:order-last lg:col-span-3">
             <div className="flex items-center gap-2">
               {siteConfig.social.instagram && (
                 <a
                   href={siteConfig.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-sm border border-line bg-card text-ink-soft hover:text-signal hover:border-signal/50 transition-colors"
+                  className={socialClass}
                   aria-label="Instagram"
                 >
                   <FaInstagram className="h-4 w-4" />
@@ -79,7 +85,7 @@ export function Footer() {
                   href={siteConfig.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-sm border border-line bg-card text-ink-soft hover:text-signal hover:border-signal/50 transition-colors"
+                  className={socialClass}
                   aria-label="LinkedIn"
                 >
                   <FaLinkedin className="h-4 w-4" />
@@ -91,7 +97,7 @@ export function Footer() {
                   href={siteConfig.contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-sm border border-line bg-card text-ink-soft hover:text-signal hover:border-signal/50 transition-colors"
+                  className={socialClass}
                   aria-label="WhatsApp"
                   data-analytics-event="whatsapp_click"
                 >
@@ -104,76 +110,89 @@ export function Footer() {
                 href={siteConfig.contact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-mono text-ink-soft hover:text-signal underline decoration-signal/50 underline-offset-4 transition-colors"
+                className="font-mono text-label uppercase tracking-[0.05em] text-ink-soft underline decoration-signal underline-offset-4 transition-colors hover:text-ink"
                 data-analytics-event="whatsapp_click"
               >
                 Iniciar canal en WhatsApp →
               </a>
             )}
           </div>
+
+          <nav aria-label="Soluciones" className="flex flex-col gap-1 lg:col-span-4">
+            <span className="mb-3 font-mono text-label tracking-[0.05em] text-ink-mute">SOLUCIONES</span>
+            {services.map((service) => (
+              <Link
+                key={service.slug}
+                href={`/soluciones/${service.slug}`}
+                className="w-fit font-display text-2xl font-semibold uppercase leading-tight tracking-[0.01em] text-ink transition-colors hover:text-signal"
+              >
+                <span className="roll">
+                  <span>{service.shortName}</span>
+                </span>
+              </Link>
+            ))}
+            <Link
+              href="/plataforma"
+              className="w-fit font-display text-2xl font-semibold uppercase leading-tight tracking-[0.01em] text-ink transition-colors hover:text-signal"
+            >
+              <span className="roll">
+                <span>Plataforma NexoBite</span>
+              </span>
+            </Link>
+          </nav>
         </div>
 
-        <nav
-          aria-label="Soluciones"
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-line pt-6 md:justify-start"
-        >
-          <span className="font-mono text-label text-copper">SOLUCIONES</span>
-          {services.map((service) => (
-            <Link
-              key={service.slug}
-              href={`/soluciones/${service.slug}`}
-              className="text-xs text-ink-soft transition-colors hover:text-ink"
-            >
-              {service.shortName}
-            </Link>
-          ))}
-          <Link href="/plataforma" className="text-xs text-ink-soft transition-colors hover:text-ink">
-            Plataforma NexoBite
-          </Link>
-        </nav>
-
-        <div className="mt-6 border-t border-line pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs font-mono text-ink-mute text-center md:text-left">
+        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 lg:flex-row lg:items-center">
+          <p className="font-mono text-label text-ink-mute">
             © {new Date().getFullYear()} NexoBite · Software, web, automatización e integraciones
           </p>
-          <div className="flex flex-wrap gap-4 justify-center md:justify-end text-xs font-mono">
+          <div className="flex flex-wrap gap-x-4 gap-y-2 font-mono text-label">
             <Link
               href="/#soluciones"
-              className="text-ink-mute hover:text-ink transition-colors"
+              className="text-ink-mute transition-colors hover:text-ink"
             >
               Todas las soluciones
             </Link>
-            <span className="text-line-strong hidden md:inline">/</span>
+            <span className="hidden text-line-strong md:inline">/</span>
             <Link
               href="/plataforma#precios"
-              className="text-ink-mute hover:text-ink transition-colors"
+              className="text-ink-mute transition-colors hover:text-ink"
             >
               Planes de la plataforma
             </Link>
-            <span className="text-line-strong hidden md:inline">/</span>
+            <span className="hidden text-line-strong md:inline">/</span>
             <Link
               href="/#faq"
-              className="text-ink-mute hover:text-ink transition-colors"
+              className="text-ink-mute transition-colors hover:text-ink"
             >
               Preguntas Frecuentes (FAQ)
             </Link>
-            <span className="text-line-strong hidden md:inline">/</span>
+            <span className="hidden text-line-strong md:inline">/</span>
             <Link
               href="/politica-de-privacidad"
-              className="text-ink-mute hover:text-ink transition-colors"
+              className="text-ink-mute transition-colors hover:text-ink"
             >
               Política de Privacidad
             </Link>
-            <span className="text-line-strong hidden md:inline">/</span>
+            <span className="hidden text-line-strong md:inline">/</span>
             <Link
               href="/condiciones-del-servicio"
-              className="text-ink-mute hover:text-ink transition-colors"
+              className="text-ink-mute transition-colors hover:text-ink"
             >
               Condiciones del Servicio
             </Link>
           </div>
         </div>
       </Container>
+
+      {/* Marca a todo el ancho (decorativa: el nombre ya está en el logo) */}
+      <div
+        className="pointer-events-none relative mt-10 select-none overflow-hidden px-2 text-center font-display font-semibold uppercase leading-[0.8] tracking-[0.01em] text-white/[0.06]"
+        style={{ fontSize: "clamp(4rem, 20.5vw, 22rem)" }}
+        aria-hidden="true"
+      >
+        Nexobite
+      </div>
     </footer>
   );
 }

@@ -13,7 +13,7 @@ function MockupFrame({
 }) {
   return (
     <div>
-      <div className="instrument overflow-hidden rounded-md border border-line bg-card shadow-lg">
+      <div className="instrument overflow-hidden">
         <div className="flex items-center justify-between border-b border-line px-4 py-3">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
@@ -21,7 +21,7 @@ function MockupFrame({
             </span>
             <span className="font-mono text-xs font-medium text-ink">{title}</span>
           </div>
-          <span className="rounded-sm border border-line bg-paper px-2 py-0.5 font-mono text-label text-ink-mute">
+          <span className="rounded-full bg-white/5 px-2.5 py-0.5 font-mono text-label text-ink-mute">
             {tag}
           </span>
         </div>
@@ -86,7 +86,7 @@ function WebMockup() {
           <div className="h-3 w-4/5 rounded-sm bg-ink/80" />
           <div className="h-3 w-3/5 rounded-sm bg-ink/80" />
           <div className="h-2 w-2/3 rounded-sm bg-line-strong" />
-          <div className="mt-3 inline-flex items-center gap-1.5 rounded-sm bg-signal px-3 py-1.5 text-label font-semibold text-paper">
+          <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-signal px-3.5 py-1.5 text-label font-semibold text-on-signal">
             Escríbenos por WhatsApp →
           </div>
         </div>
@@ -158,7 +158,7 @@ function SoftwareMockup() {
           <span className="font-mono text-label text-copper">TOTAL ESTIMADO</span>
           <span className="tnum font-mono text-sm font-semibold text-ink">$ ———</span>
         </div>
-        <div className="inline-flex items-center gap-1.5 rounded-sm bg-signal px-3 py-1.5 text-label font-semibold text-paper">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-signal px-3.5 py-1.5 text-label font-semibold text-on-signal">
           Enviar cotización →
         </div>
       </div>

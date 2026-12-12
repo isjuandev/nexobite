@@ -8,7 +8,7 @@ export function TeamSection({ eyebrow }: { eyebrow: string }) {
   if (team.length === 0) return null;
 
   return (
-    <section id="equipo" className="border-b border-line bg-card/30 py-20 sm:py-28">
+    <section id="equipo" className="bg-black py-24 sm:py-32">
       <Container size="lg">
         <AnimatedSection>
           <div className="mb-3">
@@ -16,7 +16,7 @@ export function TeamSection({ eyebrow }: { eyebrow: string }) {
           </div>
           <h2 className="mb-12 max-w-3xl text-balance display-2 text-ink">
             Las personas detrás{" "}
-            <span className="text-signal">de cada proyecto</span>
+            <span className="accent-dim">de cada proyecto</span>
           </h2>
         </AnimatedSection>
 
@@ -24,7 +24,7 @@ export function TeamSection({ eyebrow }: { eyebrow: string }) {
           <ul className="stagger grid grid-cols-2 gap-6 lg:grid-cols-4">
             {team.map((member) => (
               <li key={member.name}>
-                <div className="relative mb-3 aspect-[4/5] overflow-hidden rounded-md border border-line bg-card">
+                <div className="relative mb-3 aspect-[4/5] overflow-hidden rounded-md bg-card">
                   <Image
                     src={member.photo}
                     alt={`${member.name}, ${member.role}`}

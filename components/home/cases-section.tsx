@@ -7,7 +7,7 @@ export function CasesSection({ eyebrow }: { eyebrow: string }) {
   if (cases.length === 0) return null;
 
   return (
-    <section id="casos" className="border-b border-line bg-paper py-20 sm:py-28">
+    <section id="casos" className="tone-light py-24 sm:py-32">
       <Container size="lg">
         <AnimatedSection>
           <div className="mb-3">
@@ -15,14 +15,14 @@ export function CasesSection({ eyebrow }: { eyebrow: string }) {
           </div>
           <h2 className="mb-12 max-w-3xl text-balance display-2 text-ink">
             Proyectos que ya están{" "}
-            <span className="text-signal">funcionando</span>
+            <span className="accent-dim">funcionando</span>
           </h2>
         </AnimatedSection>
 
         <AnimatedSection delay={150}>
           <ul className="stagger grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {cases.map((c) => (
-              <li key={c.slug} className="flex flex-col rounded-md border border-line bg-card p-6">
+              <li key={c.slug} className="flex flex-col rounded-md bg-card p-6 sm:p-8">
                 <div className="mb-4 flex items-center justify-between gap-2">
                   <span className="font-semibold text-ink">{c.client}</span>
                   <span className="rounded-sm border border-line px-2 py-0.5 font-mono text-micro text-copper">

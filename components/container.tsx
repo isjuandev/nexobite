@@ -9,8 +9,9 @@ interface ContainerProps {
 const sizeVariants = {
   sm: "max-w-3xl",
   md: "max-w-5xl",
-  lg: "max-w-7xl",
-  xl: "max-w-[1400px]",
+  // OperatorX: contenido a lo ancho con márgenes laterales de 60px en escritorio
+  lg: "max-w-[1440px]",
+  xl: "max-w-[1600px]",
   full: "max-w-full",
 };
 
@@ -22,7 +23,7 @@ export function Container({
   return (
     <div
       className={cn(
-        "mx-auto w-full px-4 sm:px-6 lg:px-8",
+        "mx-auto w-full px-5 sm:px-8 lg:px-[60px]",
         sizeVariants[size],
         className
       )}

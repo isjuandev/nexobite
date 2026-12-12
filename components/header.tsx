@@ -158,100 +158,103 @@ export function Header() {
   }, [isOnBase, navItems]);
 
   return (
-    <header id="main-header" className="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
-      {/* Backdrop decorativo sin interceptar clicks */}
-      <div className="absolute inset-0 -z-10 backdrop-blur-sm pointer-events-none" />
-
+    <header id="main-header" className="fixed top-0 left-0 right-0 z-50">
+      {/* OperatorX: transparente sobre el hero; al bajar, negro translúcido con desenfoque y filo inferior */}
       <div
-        className={`mx-auto max-w-7xl transition-all duration-300 ${
-          isScrolled
-            ? "bg-card/95 backdrop-blur-xl border border-line-strong shadow-xs"
-            : "bg-card/85 backdrop-blur-md border border-line"
-        } rounded-md`}
+        className={`transition-[background-color,border-color,backdrop-filter] duration-300 border-b ${
+          isScrolled || isMenuOpen
+            ? "bg-black/80 backdrop-blur-xl border-white/10"
+            : "bg-transparent border-white/10"
+        }`}
       >
-        <div className="flex h-14 items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-[60px]">
           <Link
             href="/"
             className="group flex items-center gap-2 transition-opacity hover:opacity-90"
             aria-label="NexoBite - Inicio"
           >
-            <BrandLogo markClassName="h-8 w-8" />
+            <BrandLogo markClassName="h-7 w-7" />
           </Link>
 
-          {/* Navegación Desktop */}
-          <nav
-            className="hidden items-center gap-4 lg:gap-6 md:flex"
-            aria-label="Navegación principal"
-          >
-            {navItems.map((item) => {
-              const isActive = item.id ? activeSection === item.id : pathname === item.href;
+          {/* Navegación Desktop: enlaces con número en superíndice y texto que rueda al pasar el cursor */}
+          <div className="hidden items-center gap-8 md:flex">
+            <nav
+              className="flex items-center gap-5 lg:gap-7"
+              aria-label="Navegación principal"
+            >
+              {navItems.map((item, index) => {
+                const isActive = item.id ? activeSection === item.id : pathname === item.href;
 
-              return (
-                <Link
-                  key={item.label}
-                  href={hrefFor(item)}
-                  onClick={(e) => handleNavClick(e, item)}
-                  aria-current={isActive ? (item.id ? "location" : "page") : undefined}
-                  className={`group relative whitespace-nowrap text-xs lg:text-sm font-medium transition-colors ${
-                    isActive
-                      ? "text-ink"
-                      : "text-ink-soft hover:text-ink"
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  <span
-                    className={`absolute -bottom-1 left-1/2 h-0.5 bg-signal transition-all duration-300 transform -translate-x-1/2 ${
-                      isActive
-                        ? "w-full scale-x-100"
-                        : "w-0 scale-x-0 group-hover:w-full group-hover:scale-x-100"
+                return (
+                  <Link
+                    key={item.label}
+                    href={hrefFor(item)}
+                    onClick={(e) => handleNavClick(e, item)}
+                    aria-current={isActive ? (item.id ? "location" : "page") : undefined}
+                    className={`relative inline-flex items-start gap-1 whitespace-nowrap text-sm lg:text-[15px] font-medium transition-colors ${
+                      isActive ? "text-white" : "text-white/80 hover:text-white"
                     }`}
-                    style={{ transformOrigin: "center" }}
-                  />
-                </Link>
-              );
-            })}
-          </nav>
+                  >
+                    <span className="roll">
+                      <span>{item.label}</span>
+                    </span>
+                    <span
+                      className={`font-mono text-[10px] leading-none tracking-[0.05em] ${
+                        isActive ? "text-signal" : "text-white/50"
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </Link>
+                );
+              })}
+            </nav>
 
-          {/* Acciones del Header */}
-          <div className="hidden items-center gap-3 md:flex">
-            <a
-              href={siteConfig.appLoginUrl}
-              className="hidden whitespace-nowrap text-sm font-medium text-ink-soft transition-colors hover:text-ink lg:inline"
-              data-analytics-event="login_click"
-            >
-              Iniciar sesión
-            </a>
-            <Button
-              variant="signal"
-              size="sm"
-              asChild
-              className="rounded-sm font-medium text-xs px-3.5"
-            >
+            {/* Acciones del Header */}
+            <div className="flex items-center gap-5">
               <a
-                href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(DIAGNOSIS_MESSAGE)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-analytics-event="whatsapp_click"
+                href={siteConfig.appLoginUrl}
+                className="hidden whitespace-nowrap text-sm lg:text-[15px] font-medium text-white/80 transition-colors hover:text-white lg:inline-flex"
+                data-analytics-event="login_click"
               >
-                <span>Diagnóstico gratis</span>
+                <span className="roll">
+                  <span>Iniciar sesión</span>
+                </span>
               </a>
-            </Button>
+              <Button
+                size="sm"
+                asChild
+                className="bg-white text-black hover:bg-white/85"
+              >
+                <a
+                  href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(DIAGNOSIS_MESSAGE)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-analytics-event="whatsapp_click"
+                >
+                  <span className="roll">
+                    <span>Diagnóstico gratis</span>
+                  </span>
+                </a>
+              </Button>
+            </div>
           </div>
 
           {/* Botón Menú Móvil */}
           <div className="md:hidden">
             <button
               type="button"
-              className="relative rounded-sm p-2 text-ink transition-colors hover:bg-card border border-line"
+              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10"
               onClick={() => setIsMenuOpen((prev) => !prev)}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-nav-menu"
               aria-label={isMenuOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
             >
               {isMenuOpen ? (
-                <FaTimes className="h-5 w-5" />
+                <FaTimes className="h-4 w-4" />
               ) : (
-                <FaBars className="h-5 w-5" />
+                <FaBars className="h-4 w-4" />
               )}
             </button>
           </div>
@@ -261,13 +264,13 @@ export function Header() {
         {isMenuOpen && (
           <div
             id="mobile-nav-menu"
-            className="border-t border-line bg-card/98 backdrop-blur-md md:hidden rounded-b-md motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2 motion-safe:duration-200"
+            className="border-t border-white/10 md:hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2 motion-safe:duration-200"
           >
             <nav
-              className="flex flex-col gap-3 p-4"
+              className="flex flex-col gap-1 px-5 pb-6 pt-4 sm:px-8"
               aria-label="Navegación móvil"
             >
-              {navItems.map((item) => {
+              {navItems.map((item, index) => {
                 const isActive = item.id ? activeSection === item.id : pathname === item.href;
 
                 return (
@@ -276,26 +279,30 @@ export function Header() {
                     href={hrefFor(item)}
                     onClick={(e) => handleNavClick(e, item)}
                     aria-current={isActive ? (item.id ? "location" : "page") : undefined}
-                    className={`text-sm py-2 transition-colors ${
-                      isActive
-                        ? "text-ink font-semibold underline decoration-signal decoration-2 underline-offset-4"
-                        : "text-ink-soft font-medium hover:text-ink"
+                    className={`flex items-start gap-1.5 py-2 font-display text-3xl font-semibold uppercase tracking-[0.01em] transition-colors ${
+                      isActive ? "text-white" : "text-white/70 hover:text-white"
                     }`}
                   >
                     {item.label}
+                    <span
+                      className={`font-mono text-[10px] font-medium ${isActive ? "text-signal" : "text-white/50"}`}
+                      aria-hidden="true"
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </Link>
                 );
               })}
 
               <a
                 href={siteConfig.appLoginUrl}
-                className="block px-1 py-2 text-sm font-medium text-ink-soft hover:text-ink"
+                className="block py-3 text-sm font-medium text-white/70 hover:text-white"
                 data-analytics-event="login_click"
               >
                 Iniciar sesión
               </a>
 
-              <Button variant="signal" asChild className="w-full rounded-sm mt-2">
+              <Button variant="signal" size="lg" asChild className="mt-2 w-full">
                 <a
                   href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(DIAGNOSIS_MESSAGE)}`}
                   target="_blank"

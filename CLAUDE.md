@@ -26,15 +26,15 @@ No hay pruebas automáticas: antes de dar un cambio por terminado, ejecuta `pnpm
 
 ## Reglas de diseño (resumen)
 
-- **Solo modo oscuro.** Nada de tema claro ni selector de tema.
-- Usa los tokens de `app/globals.css` (`bg-paper`, `bg-card`, `border-line`, `text-ink`, `text-ink-soft`, `text-ink-mute`, `signal`, `signal-deep`, `copper`, `alert`). No escribas hex sueltos en componentes.
-- Un solo acento: el naranja de la logomarca (`signal`, `#FF7400`); `copper` es arena (dato secundario), no un segundo acento. Fuentes Geist / Geist Mono.
-- Botones con `rounded-sm` (6px), nunca píldora. Variante `signal` para CTAs comerciales.
-- Bordes de 1px (`border-line`); casi sin sombras.
-- Titulares con `.display-1` (h1 de la home) y `.display-2` (h2 de sección), peso 500 y tracking cerrado; eyebrows `[0N] TEXTO`.
-- Precios y cifras con `.tnum`; precios de planes en `font-display font-extrabold`; etiquetas técnicas en `font-mono` con `text-micro` (10px) o `text-label` (11px).
-- `.instrument` (cruces de registro naranjas) solo para el elemento principal de una vista (franja del método en el Hero de la home, calculadora de costo manual, simulador del Hero de `/plataforma`, plan recomendado).
-- Prohibido: robots/cerebros/circuitos, canvas de partículas, telemetría falsa (`p95`, `tenant_id`), precios tachados, gradientes estridentes o neón (el único degradado es `glow-top` en los heroes).
+- Sistema **"Estudio"** (adaptado de OperatorX): secciones que alternan negro (por defecto) y blanco (`.tone-light`, que invierte los tokens dentro de la sección). No hay selector de tema.
+- Usa los tokens de `app/globals.css` (`bg-paper`, `bg-card`, `border-line`, `text-ink`, `text-ink-soft`, `text-ink-mute`, `signal`, `signal-deep`, `on-signal`, `alert`). No escribas hex sueltos en componentes.
+- Un solo acento: el naranja de la logomarca (`signal`, `#FF7400`), con texto negro encima (`text-on-signal`). Nunca como texto sobre blanco. Fuentes: Clash Grotesk (titulares), Inter (cuerpo), Geist Mono (etiquetas).
+- Botones píldora (`rounded-full`, base de `button.tsx`). Variante `signal` para CTAs de WhatsApp; `default` (blanco en oscuro, negro en claro) para el resto.
+- Tarjetas `bg-card` con radio de 4px y sin borde; bordes de 1px solo en divisores. `.glass` para paneles sobre fondos oscuros o fotos.
+- Titulares en Clash 600 mayúsculas con `.display-1` (h1 de la home) y `.display-2` (h2 de sección); la frase final del h2 en `.accent-dim`. Eyebrows `[0N] TEXTO`.
+- Precios y cifras con `.tnum`; precios de planes en `font-display font-bold`; etiquetas en `font-mono` con `text-micro` (10px) o `text-label` (12px).
+- Fotos con `PhotoSlot` y `lib/visual-assets.ts` (fondo neutro mientras `src` sea `null`; pendientes en `docs/clones/operatorx/IMAGENES-PENDIENTES.md`).
+- Prohibido: robots/cerebros/circuitos, canvas de partículas, telemetría falsa (`p95`, `tenant_id`), precios tachados, gradientes estridentes o neón, testimonios o cifras inventadas.
 - Se muestra producto real (simuladores, maquetas) en lugar de ilustraciones abstractas.
 
 ## Contenido y copy

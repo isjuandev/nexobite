@@ -8,7 +8,7 @@ import { getAttribution, trackEvent } from "@/lib/analytics";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const inputClass =
-  "w-full rounded-sm border border-line px-3 py-2 text-sm text-ink placeholder:text-ink-mute focus:border-signal focus:outline-none";
+  "w-full rounded-md border border-transparent bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-mute focus:border-signal focus:outline-none";
 
 /** Opciones del campo "¿Qué te interesa?"; si no se pasan, el campo no aparece. */
 export type SolutionOption = { value: string; label: string };
@@ -74,25 +74,25 @@ export function LeadForm({ solutionOptions }: { solutionOptions?: SolutionOption
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block text-xs text-ink-soft">
           Nombre
-          <input name="name" required minLength={2} maxLength={120} autoComplete="name" className={`${inputClass} mt-1`} />
+          <input name="name" required minLength={2} maxLength={120} autoComplete="name" className={`${inputClass} mt-1.5`} />
         </label>
         <label className="block text-xs text-ink-soft">
           WhatsApp
-          <input name="phone" type="tel" required autoComplete="tel" placeholder="+57 300 000 0000" className={`${inputClass} mt-1`} />
+          <input name="phone" type="tel" required autoComplete="tel" placeholder="+57 300 000 0000" className={`${inputClass} mt-1.5`} />
         </label>
         <label className="block text-xs text-ink-soft">
           Correo
-          <input name="email" type="email" required maxLength={160} autoComplete="email" className={`${inputClass} mt-1`} />
+          <input name="email" type="email" required maxLength={160} autoComplete="email" className={`${inputClass} mt-1.5`} />
         </label>
         <label className="block text-xs text-ink-soft">
           Tu empresa (opcional)
-          <input name="business" maxLength={120} autoComplete="organization" className={`${inputClass} mt-1`} />
+          <input name="business" maxLength={120} autoComplete="organization" className={`${inputClass} mt-1.5`} />
         </label>
       </div>
       {showSolutionField && (
         <label className="block text-xs text-ink-soft">
           ¿Qué te interesa?
-          <select name="solution" required defaultValue="" className={`${inputClass} mt-1 bg-card`}>
+          <select name="solution" required defaultValue="" className={`${inputClass} mt-1.5`}>
             <option value="" disabled>
               Elige una opción
             </option>
@@ -106,7 +106,7 @@ export function LeadForm({ solutionOptions }: { solutionOptions?: SolutionOption
       )}
       <label className="block text-xs text-ink-soft">
         {showSolutionField ? "Cuéntanos tu reto" : "¿Qué quieres mejorar en tu atención?"}
-        <textarea name="message" required minLength={10} maxLength={2000} rows={3} className={`${inputClass} mt-1 resize-none`} />
+        <textarea name="message" required minLength={10} maxLength={2000} rows={3} className={`${inputClass} mt-1.5 resize-none`} />
       </label>
 
       {/* Honeypot anti-spam: oculto para personas y lectores de pantalla */}
@@ -123,7 +123,7 @@ export function LeadForm({ solutionOptions }: { solutionOptions?: SolutionOption
         </p>
       )}
 
-      <Button type="submit" variant="outline" disabled={status === "sending"} className="w-full rounded-sm font-medium">
+      <Button type="submit" size="lg" disabled={status === "sending"} className="w-full">
         {status === "sending" ? "Enviando..." : "Quiero que me contacten"}
         <FaArrowRight className="ml-2 h-3 w-3" />
       </Button>

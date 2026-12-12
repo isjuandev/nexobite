@@ -1,0 +1,29 @@
+Política de Privacidad y Seguridad | NexoBite
+viewport=width=device-width, initial-scale=1
+next-size-adjust=
+description=Conoce cómo NexoBite recopila, utiliza y protege los datos personales y comerciales de sus clientes y usuarios.
+author=NexoBite
+keywords=desarrollo de software a la medida colombia,empresa de desarrollo de software armenia,diseño de páginas web armenia eje cafetero,automatización de procesos empresas,integración de sistemas empresas,chatbot whatsapp empresas,NexoBite
+creator=NexoBite
+publisher=NexoBite
+robots=index, follow
+googlebot=index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1
+og:title=Política de Privacidad | NexoBite
+og:description=Conoce cómo NexoBite recopila, utiliza y protege los datos personales y comerciales de sus clientes y usuarios.
+og:url=https://www.nexobite.com/politica-de-privacidad
+og:image:alt=NexoBite · Política de privacidad
+og:image:type=image/png
+og:image=http://localhost:3000/politica-de-privacidad/opengraph-image?4f2c458f5a0cc5a2
+og:image:width=1200
+og:image:height=630
+twitter:card=summary_large_image
+twitter:title=NexoBite | Software a la medida, páginas web y automatización
+twitter:description=Diseñamos y construimos software a la medida, páginas web, automatizaciones e integraciones para que tu empresa venda y opere mejor. Desde Armenia para todo Colombia.
+twitter:image:alt=NexoBite · Política de privacidad
+twitter:image:type=image/png
+twitter:image=http://localhost:3000/politica-de-privacidad/opengraph-image?4f2c458f5a0cc5a2
+twitter:image:width=1200
+twitter:image:height=630
+{"@context":"https://schema.org","@type":"Organization","name":"NexoBite","legalName":"NexoBite","url":"https://www.nexobite.com","logo":"https://www.nexobite.com/nexobite-logo.png","description":"Diseñamos y construimos software a la medida, páginas web, automatizaciones e integraciones para que tu empresa venda y opere mejor. Desde Armenia para todo Colombia.","email":"contacto@nexobite.com","telephone":"+573009459026","address":{"@type":"PostalAddress","streetAddress":"Calle 32 #24-43, Piso 3","addressLocality":"Armenia","addressRegion":"Quindío","postalCode":"63001","addressCountry":"CO"},"contactPoint":{"@type":"ContactPoint","telephone":"+573009459026","email":"contacto@nexobite.com","contactType":"customer service","availableLanguage":["Spanish"]},"sameAs":["https://instagram.com/nexobite"],"areaServed":[{"@type":"AdministrativeArea","name":"Colombia"},{"@type":"AdministrativeArea","name":"Eje Cafetero"},{"@type":"AdministrativeArea","name":"Armenia"},{"@type":"AdministrativeArea","name":"Pereira"},{"@type":"AdministrativeArea","name":"Manizales"},{"@type":"AdministrativeArea","name":"Quindío"},{"@type":"AdministrativeArea","name":"Risaralda"},{"@type":"AdministrativeArea","name":"Caldas"}],"knowsAbout":["Automatización de WhatsApp","Chatbots con Inteligencia Artificial","Desarrollo Web para Empresas","Sistemas CRM y Pipelines de Ventas","Integración de APIs Comerciales"]}
+{"@context":"https://schema.org","@type":"WebSite","name":"NexoBite","url":"https://www.nexobite.com","description":"Diseñamos y construimos software a la medida, páginas web, automatizaciones e integraciones para que tu empresa venda y opere mejor. Desde Armenia para todo Colombia.","inLanguage":"es-CO"}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"NexoBite","url":"https://www.nexobite.com","telephone":"+573009459026","email":"contacto@nexobite.com","description":"Diseñamos y construimos software a la medida, páginas web, automatizaciones e integraciones para que tu empresa venda y opere mejor. Desde Armenia para todo Colombia.","sameAs":["https://instagram.com/nexobite"],"address":{"@type":"PostalAddress","streetAddress":"Calle 32 #24-43, Piso 3","addressLocality":"Armenia","addressRegion":"Quindío","postalCode":"63001","addressCountry":"CO"},"areaServed":[{"@type":"AdministrativeArea","name":"Colombia"},{"@type":"AdministrativeArea","name":"Eje Cafetero"},{"@type":"AdministrativeArea","name":"Armenia"},{"@type":"AdministrativeArea","name":"Pereira"},{"@type":"AdministrativeArea","name":"Manizales"},{"@type":"AdministrativeArea","name":"Quindío"},{"@type":"AdministrativeArea","name":"Risaralda"},{"@type":"AdministrativeArea","name":"Caldas"}],"priceRange":"$$","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}}

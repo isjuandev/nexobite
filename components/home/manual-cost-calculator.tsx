@@ -5,6 +5,7 @@ import { FaArrowRight } from "react-icons/fa";
 import { Container } from "@/components/container";
 import { AnimatedSection } from "@/components/animated-section";
 import { Button } from "@/components/ui/button";
+import { PhotoSlot } from "@/components/photo-slot";
 import { formatCOP } from "@/lib/plans";
 import { siteConfig } from "@/lib/site-config";
 
@@ -81,24 +82,26 @@ export function ManualCostCalculator({ eyebrow }: { eyebrow: string }) {
   const ctaUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(message)}`;
 
   return (
-    <section id="costo" className="border-b border-line bg-paper py-20 sm:py-28">
-      <Container size="lg">
+    <section id="costo" className="relative overflow-hidden bg-black py-24 sm:py-32">
+      <PhotoSlot asset="calculadoraFondo" fallbackClassName="bg-sheen" />
+      <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
+      <Container size="lg" className="relative">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <AnimatedSection className="lg:col-span-6">
-            <div className="mb-4">
+            <div className="mb-6">
               <span className="eyebrow">{eyebrow}</span>
             </div>
-            <h2 className="display-2 mb-5 text-balance text-ink">
-              ¿Cuánto le cuesta a tu empresa <span className="text-signal">hacerlo a mano?</span>
+            <h2 className="display-2 mb-8 text-balance text-ink">
+              ¿Cuánto le cuesta a tu empresa <span className="accent-dim">hacerlo a mano?</span>
             </h2>
-            <p className="mb-8 max-w-lg text-pretty text-base text-ink-soft">
+            <p className="mb-10 max-w-lg text-pretty text-base text-ink-soft">
               Personas capaces pasan horas en tareas que una herramienta bien hecha resolvería sola. Ese tiempo no
               aparece en ninguna factura, pero se paga todos los meses.
             </p>
-            <ul className="space-y-3 border-t border-line pt-6">
+            <ul className="divide-y divide-line border-y border-line">
               {examples.map((example) => (
-                <li key={example} className="flex items-center gap-3 text-sm text-ink">
-                  <span className="h-1.5 w-1.5 shrink-0 bg-signal" aria-hidden="true" />
+                <li key={example} className="flex items-center gap-4 py-4 text-base text-ink">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal" aria-hidden="true" />
                   {example}
                 </li>
               ))}
@@ -106,9 +109,9 @@ export function ManualCostCalculator({ eyebrow }: { eyebrow: string }) {
           </AnimatedSection>
 
           <AnimatedSection delay={150} className="lg:col-span-6">
-            <div className="instrument p-6 sm:p-8">
-              <div className="mb-6 flex items-center gap-2 font-mono text-label uppercase tracking-[0.08em] text-ink-soft">
-                <span className="h-1.5 w-1.5 bg-signal" aria-hidden="true" />
+            <div className="glass p-6 sm:p-10">
+              <div className="mb-8 flex items-center gap-2 font-mono text-label uppercase tracking-[0.05em] text-ink-soft">
+                <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
                 Costo del trabajo manual
               </div>
 
@@ -142,19 +145,19 @@ export function ManualCostCalculator({ eyebrow }: { eyebrow: string }) {
                 />
               </div>
 
-              <dl className="mt-8 grid gap-px sm:grid-cols-2 overflow-hidden rounded-sm border border-line bg-line">
-                <div className="bg-paper p-4">
-                  <dt className="font-mono text-micro uppercase tracking-[0.08em] text-ink-mute">Horas al año</dt>
-                  <dd className="mt-1 text-3xl font-medium tracking-[-0.04em] text-ink tnum sm:text-4xl" aria-live="polite">
+              <dl className="mt-10 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-md bg-black/50 p-5">
+                  <dt className="font-mono text-micro uppercase tracking-[0.05em] text-ink-mute">Horas al año</dt>
+                  <dd className="mt-2 font-display text-3xl font-semibold tracking-[0.01em] text-ink tnum sm:text-4xl 2xl:text-5xl" aria-live="polite">
                     {hoursYear.toLocaleString("es-CO")}
                   </dd>
                   <dd className="mt-1 font-mono text-micro text-ink-mute tnum">
                     ≈ {workDays.toLocaleString("es-CO")} jornadas de 8 h
                   </dd>
                 </div>
-                <div className="bg-paper p-4">
-                  <dt className="font-mono text-micro uppercase tracking-[0.08em] text-ink-mute">Costo al año (COP)</dt>
-                  <dd className="mt-1 text-3xl font-medium tracking-[-0.04em] text-signal tnum sm:text-4xl" aria-live="polite">
+                <div className="rounded-md bg-black/50 p-5">
+                  <dt className="font-mono text-micro uppercase tracking-[0.05em] text-ink-mute">Costo al año (COP)</dt>
+                  <dd className="mt-2 font-display text-3xl font-semibold tracking-[0.01em] text-signal tnum sm:text-4xl 2xl:text-5xl" aria-live="polite">
                     {formatCOP(costYear)}
                   </dd>
                   <dd className="mt-1 font-mono text-micro text-ink-mute">en tiempo de tu equipo</dd>

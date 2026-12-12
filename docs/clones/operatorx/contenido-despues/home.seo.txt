@@ -1,0 +1,33 @@
+NexoBite | Software a la medida, páginas web y automatización
+viewport=width=device-width, initial-scale=1
+next-size-adjust=
+description=Diseñamos y construimos software a la medida, páginas web, automatizaciones e integraciones para que tu empresa venda y opere mejor. Desde Armenia para todo Colombia.
+author=NexoBite
+keywords=desarrollo de software a la medida colombia,empresa de desarrollo de software armenia,diseño de páginas web armenia eje cafetero,automatización de procesos empresas,integración de sistemas empresas,chatbot whatsapp empresas,NexoBite
+creator=NexoBite
+publisher=NexoBite
+robots=index, follow
+googlebot=index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1
+og:title=NexoBite | Software a la medida, páginas web y automatización
+og:description=Diseñamos y construimos software a la medida, páginas web, automatizaciones e integraciones para que tu empresa venda y opere mejor. Desde Armenia para todo Colombia.
+og:url=https://www.nexobite.com
+og:site_name=NexoBite
+og:locale=es_CO
+og:image:alt=NexoBite · Entendemos tu reto. Construimos la solución.
+og:image:type=image/png
+og:image=http://localhost:3000/opengraph-image?a7fb095fb102f340
+og:image:width=1200
+og:image:height=630
+og:type=website
+twitter:card=summary_large_image
+twitter:title=NexoBite | Software a la medida, páginas web y automatización
+twitter:description=Diseñamos y construimos software a la medida, páginas web, automatizaciones e integraciones para que tu empresa venda y opere mejor. Desde Armenia para todo Colombia.
+twitter:image:alt=NexoBite · Entendemos tu reto. Construimos la solución.
+twitter:image:type=image/png
+twitter:image=http://localhost:3000/opengraph-image?a7fb095fb102f340
+twitter:image:width=1200
+twitter:image:height=630
+{"@context":"https://schema.org","@type":"Organization","name":"NexoBite","legalName":"NexoBite","url":"https://www.nexobite.com","logo":"https://www.nexobite.com/nexobite-logo.png","description":"Diseñamos y construimos software a la medida, páginas web, automatizaciones e integraciones para que tu empresa venda y opere mejor. Desde Armenia para todo Colombia.","email":"contacto@nexobite.com","telephone":"+573009459026","address":{"@type":"PostalAddress","streetAddress":"Calle 32 #24-43, Piso 3","addressLocality":"Armenia","addressRegion":"Quindío","postalCode":"63001","addressCountry":"CO"},"contactPoint":{"@type":"ContactPoint","telephone":"+573009459026","email":"contacto@nexobite.com","contactType":"customer service","availableLanguage":["Spanish"]},"sameAs":["https://instagram.com/nexobite"],"areaServed":[{"@type":"AdministrativeArea","name":"Colombia"},{"@type":"AdministrativeArea","name":"Eje Cafetero"},{"@type":"AdministrativeArea","name":"Armenia"},{"@type":"AdministrativeArea","name":"Pereira"},{"@type":"AdministrativeArea","name":"Manizales"},{"@type":"AdministrativeArea","name":"Quindío"},{"@type":"AdministrativeArea","name":"Risaralda"},{"@type":"AdministrativeArea","name":"Caldas"}],"knowsAbout":["Automatización de WhatsApp","Chatbots con Inteligencia Artificial","Desarrollo Web para Empresas","Sistemas CRM y Pipelines de Ventas","Integración de APIs Comerciales"]}
+{"@context":"https://schema.org","@type":"WebSite","name":"NexoBite","url":"https://www.nexobite.com","description":"Diseñamos y construimos software a la medida, páginas web, automatizaciones e integraciones para que tu empresa venda y opere mejor. Desde Armenia para todo Colombia.","inLanguage":"es-CO"}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"NexoBite","url":"https://www.nexobite.com","telephone":"+573009459026","email":"contacto@nexobite.com","description":"Diseñamos y construimos software a la medida, páginas web, automatizaciones e integraciones para que tu empresa venda y opere mejor. Desde Armenia para todo Colombia.","sameAs":["https://instagram.com/nexobite"],"address":{"@type":"PostalAddress","streetAddress":"Calle 32 #24-43, Piso 3","addressLocality":"Armenia","addressRegion":"Quindío","postalCode":"63001","addressCountry":"CO"},"areaServed":[{"@type":"AdministrativeArea","name":"Colombia"},{"@type":"AdministrativeArea","name":"Eje Cafetero"},{"@type":"AdministrativeArea","name":"Armenia"},{"@type":"AdministrativeArea","name":"Pereira"},{"@type":"AdministrativeArea","name":"Manizales"},{"@type":"AdministrativeArea","name":"Quindío"},{"@type":"AdministrativeArea","name":"Risaralda"},{"@type":"AdministrativeArea","name":"Caldas"}],"priceRange":"$$","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Con qué tipo de empresas trabajan?","acceptedAnswer":{"@type":"Answer","text":"Con empresas que quieren vender y operar mejor con tecnología: desde negocios que necesitan su primera página web hasta empresas que requieren un sistema propio o conectar las herramientas que ya usan. Atendemos de forma presencial en el Eje Cafetero y de forma remota en toda Colombia."}},{"@type":"Question","name":"¿Cómo es el diagnóstico gratuito?","acceptedAnswer":{"@type":"Answer","text":"Es una conversación sin costo ni compromiso en la que entendemos tu reto, revisamos cómo trabaja hoy tu empresa y te decimos qué solución tiene sentido para tu caso."}},{"@type":"Question","name":"¿Cuánto cuesta un proyecto?","acceptedAnswer":{"@type":"Answer","text":"Depende del alcance, por eso cada proyecto se cotiza después del diagnóstico. Recibes una propuesta por escrito con lo que incluye, el plazo y el valor antes de empezar. La Plataforma NexoBite sí tiene planes publicados en pesos colombianos."}},{"@type":"Question","name":"¿Cómo se paga?","acceptedAnswer":{"@type":"Answer","text":"En dos partes: un anticipo al empezar y el saldo cuando recibes todo funcionando y lo has revisado."}},{"@type":"Question","name":"¿Qué pasa después de la entrega?","acceptedAnswer":{"@type":"Answer","text":"Te acompañamos con soporte y mantenimiento mensual: vigilamos que todo funcione, guardamos copias de seguridad, hacemos ajustes pequeños y te ayudamos cuando algo se presente."}},{"@type":"Question","name":"¿Necesito saber de tecnología para trabajar con ustedes?","acceptedAnswer":{"@type":"Answer","text":"No. Hablamos en términos de tu negocio, te explicamos cada decisión en lenguaje claro y capacitamos a tu equipo para usar lo que construimos."}}]}

@@ -43,37 +43,39 @@ const challenges: { icon: IconType; text: string; href: string; cta: string }[] 
   },
 ];
 
-/** Entradas por reto: el visitante se reconoce en un problema y llega a la solución que lo resuelve. */
+/** Entradas por reto (sección blanca, como "Our work" de OperatorX): el visitante se reconoce en un problema. */
 export function ChallengesSection({ eyebrow }: { eyebrow: string }) {
   return (
-    <section id="retos" className="border-b border-line bg-card/30 py-20 sm:py-28">
+    <section id="retos" className="tone-light py-24 sm:py-32">
       <Container size="lg">
         <AnimatedSection>
-          <div className="mb-3">
+          <div className="mb-6">
             <span className="eyebrow">{eyebrow}</span>
           </div>
-          <h2 className="mb-4 max-w-3xl text-balance display-2 text-ink">
-            Empieza por el problema,{" "}
-            <span className="text-copper">no por la tecnología</span>
-          </h2>
-          <p className="mb-12 max-w-2xl text-pretty text-base text-ink-soft">
-            Elige la frase que más se parece a lo que vive tu empresa.
-          </p>
+          <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
+            <h2 className="text-balance display-2 text-ink lg:col-span-7">
+              Empieza por el problema,{" "}
+              <span className="accent-dim">no por la tecnología</span>
+            </h2>
+            <p className="max-w-md text-pretty text-base text-ink-soft lg:col-span-4 lg:col-start-9">
+              Elige la frase que más se parece a lo que vive tu empresa.
+            </p>
+          </div>
         </AnimatedSection>
 
         <AnimatedSection delay={150}>
-          <ul className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {challenges.map((c) => (
               <li key={c.text}>
                 <Link
                   href={c.href}
-                  className="group flex h-full flex-col rounded-md border border-line bg-card p-5 transition-colors hover:border-signal/50"
+                  className="group flex h-full min-h-[280px] flex-col rounded-md bg-card p-6 transition-colors hover:bg-line sm:p-8"
                 >
-                  <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-sm border border-copper/30 bg-copper-soft text-copper">
+                  <span className="mb-10 flex h-11 w-11 items-center justify-center rounded-full bg-ink text-paper transition-colors group-hover:bg-signal group-hover:text-on-signal">
                     <c.icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <span className="flex-1 text-base font-medium text-ink">&ldquo;{c.text}&rdquo;</span>
-                  <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs text-signal">
+                  <span className="flex-1 text-xl font-medium leading-snug text-ink">&ldquo;{c.text}&rdquo;</span>
+                  <span className="mt-8 inline-flex items-center gap-2 font-mono text-label uppercase tracking-[0.05em] text-ink">
                     {c.cta}
                     <FaArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>

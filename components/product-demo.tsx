@@ -116,7 +116,7 @@ function DemoChat({ useCase }: { useCase: UseCase }) {
   const { ref, shown, done } = useRevealSequence(useCase.chat.length + 1, 850);
 
   return (
-    <div ref={ref} className="overflow-hidden rounded-md border border-line shadow-inner">
+    <div ref={ref} className="overflow-hidden rounded-md bg-paper ring-1 ring-line">
       <div className="flex items-center justify-between border-b border-line bg-card px-4 py-2.5 font-mono text-xs text-ink-mute">
         <span className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-signal" />
@@ -215,15 +215,15 @@ export function ProductDemo() {
   const currentCase = useCases.find((c) => c.id === activeTab) || useCases[0];
 
   return (
-    <section id="demo" className="border-b border-line bg-card/20 py-20 sm:py-28">
+    <section id="demo" className="tone-light py-24 sm:py-32">
       <Container size="lg">
         <AnimatedSection>
-          <div className="mb-3">
+          <div className="mb-6">
             <span className="eyebrow">[03] MÍRALO EN ACCIÓN</span>
           </div>
-          <h2 className="mb-4 max-w-3xl text-balance display-2 text-ink">
+          <h2 className="mb-6 max-w-4xl text-balance display-2 text-ink">
             Así te escriben tus clientes y así{" "}
-            <span className="text-signal">responde el asistente</span>
+            <span className="accent-dim">responde el asistente</span>
           </h2>
           <p className="mb-10 max-w-2xl text-pretty text-base text-ink-soft">
             Mira tres situaciones comunes: pedir un precio, reservar una cita y resolver dudas.
@@ -239,10 +239,10 @@ export function ProductDemo() {
                 type="button"
                 aria-pressed={activeTab === c.id}
                 onClick={() => setActiveTab(c.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-sm text-xs font-mono transition-all ${
+                className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-mono transition-colors ${
                   activeTab === c.id
-                    ? "bg-signal text-paper font-semibold"
-                    : "bg-card border border-line text-ink-soft hover:text-ink hover:border-line-strong"
+                    ? "bg-ink text-paper font-semibold"
+                    : "bg-card text-ink-soft hover:text-ink hover:bg-line"
                 }`}
               >
                 <c.icon className="h-3.5 w-3.5" />
@@ -254,20 +254,20 @@ export function ProductDemo() {
 
         {/* Panel Interactivo del Mockup */}
         <AnimatedSection delay={200}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-md border border-line bg-card p-6 sm:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-md bg-card p-6 sm:p-10">
             {/* Descripción del flujo */}
             <div className="lg:col-span-5 space-y-4">
-              <span className="font-mono text-xs text-copper px-2 py-0.5 rounded-sm bg-copper-soft border border-copper/30">
+              <span className="font-mono text-xs text-ink-soft px-3 py-1 rounded-full bg-paper">
                 EJEMPLO
               </span>
-              <h3 className="text-2xl font-semibold text-ink">
+              <h3 className="text-3xl leading-none text-ink sm:text-4xl">
                 {currentCase.title}
               </h3>
               <p className="text-sm text-ink-soft leading-relaxed">
                 {currentCase.description}
               </p>
               <div className="pt-2">
-                <Button size="sm" variant="signal" asChild className="rounded-sm">
+                <Button size="sm" variant="signal" asChild>
                   <a
                     href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
                       "Hola NexoBite. Quiero probar una demostración de este flujo por WhatsApp."

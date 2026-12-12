@@ -1,7 +1,7 @@
 import { Container } from "@/components/container";
 import { siteConfig } from "@/lib/site-config";
 import { AnimatedSection } from "@/components/animated-section";
-import { FaChevronDown } from "react-icons/fa";
+import { FaPlus } from "react-icons/fa";
 import { faqs, type FaqItem } from "@/lib/faqs";
 
 interface FaqSectionProps {
@@ -12,6 +12,7 @@ interface FaqSectionProps {
   intro?: string;
 }
 
+/** Preguntas frecuentes (OperatorX): titular a dos tonos a la izquierda y lista con divisores a la derecha. */
 export function FaqSection({
   items = faqs,
   eyebrow = "[06] TUS DUDAS",
@@ -20,62 +21,65 @@ export function FaqSection({
   intro = "Todo lo que necesitas saber sobre tu número, los tiempos, los pagos y el soporte.",
 }: FaqSectionProps) {
   return (
-    <section id="faq" className="border-b border-line bg-paper py-20 sm:py-28">
-      <Container size="md">
-        <AnimatedSection>
-          <div className="mb-3 text-center">
-            <span className="eyebrow">{eyebrow}</span>
-          </div>
-          <h2 className="mb-4 text-center text-balance display-2 text-ink">
-            {titleLead}{" "}
-            <span className="text-signal">{titleAccent}</span>
-          </h2>
-          <p className="mx-auto mb-14 max-w-xl text-center text-pretty text-base text-ink-soft">
-            {intro}
-          </p>
-        </AnimatedSection>
+    <section id="faq" className="bg-black py-24 sm:py-32">
+      <Container size="lg">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <AnimatedSection className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <div className="mb-6">
+                <span className="eyebrow">{eyebrow}</span>
+              </div>
+              <h2 className="mb-6 text-balance display-2 text-ink">
+                {titleLead}{" "}
+                <span className="accent-dim">{titleAccent}</span>
+              </h2>
+              <p className="max-w-md text-pretty text-base text-ink-soft">
+                {intro}
+              </p>
+            </div>
+          </AnimatedSection>
 
-        <AnimatedSection delay={150}>
-          <div className="space-y-3">
-            {items.map((faq, index) => (
-              <details
-                key={index}
-                className="group rounded-md border border-line bg-card overflow-hidden transition-colors"
-                {...(index === 0 ? { open: true } : {})}
-              >
-                <summary className="w-full py-4 px-6 text-left flex items-center justify-between gap-4 font-medium text-ink hover:text-signal transition-colors cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
-                  <span className="text-sm sm:text-base font-semibold">
-                    {faq.q}
-                  </span>
-                  <FaChevronDown
-                    className="h-3.5 w-3.5 text-ink-mute shrink-0 transition-transform duration-200 group-open:rotate-180 group-open:text-signal"
-                  />
-                </summary>
-                <div className="px-6 pb-5 pt-1 text-sm text-ink-soft leading-relaxed border-t border-line/50">
-                  {faq.a}
-                </div>
-              </details>
-            ))}
-          </div>
+          <AnimatedSection delay={150} className="lg:col-span-7">
+            <div className="border-t border-line">
+              {items.map((faq, index) => (
+                <details
+                  key={index}
+                  className="group border-b border-line"
+                  {...(index === 0 ? { open: true } : {})}
+                >
+                  <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-ink transition-colors select-none hover:text-ink-soft [&::-webkit-details-marker]:hidden">
+                    <span className="text-base font-medium sm:text-lg">
+                      {faq.q}
+                    </span>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5 transition-colors group-open:bg-signal group-open:text-on-signal">
+                      <FaPlus className="h-3 w-3 transition-transform duration-300 group-open:rotate-45" />
+                    </span>
+                  </summary>
+                  <div className="max-w-2xl pb-6 pr-14 text-sm leading-relaxed text-ink-soft sm:text-base">
+                    {faq.a}
+                  </div>
+                </details>
+              ))}
+            </div>
 
-          <div className="mt-8 text-center">
-            <p className="text-xs font-mono text-ink-mute">
-              ¿Tienes una duda específica sobre tu caso?{" "}
-              <a
-                href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
-                  "Hola, tengo una pregunta específica sobre mi negocio antes de iniciar."
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-signal underline underline-offset-4"
-              >
-                Pregúntanos directo por WhatsApp →
-              </a>
-            </p>
-          </div>
-        </AnimatedSection>
+            <div className="mt-8">
+              <p className="font-mono text-label text-ink-mute">
+                ¿Tienes una duda específica sobre tu caso?{" "}
+                <a
+                  href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
+                    "Hola, tengo una pregunta específica sobre mi negocio antes de iniciar."
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ink underline decoration-signal underline-offset-4 hover:text-signal"
+                >
+                  Pregúntanos directo por WhatsApp →
+                </a>
+              </p>
+            </div>
+          </AnimatedSection>
+        </div>
       </Container>
     </section>
   );
 }
-

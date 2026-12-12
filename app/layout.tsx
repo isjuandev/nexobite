@@ -1,6 +1,7 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SchemaMarkup } from "../components/schema-markup";
@@ -9,12 +10,23 @@ import { ConversionTracker } from "../components/conversion-tracker";
 import { ChatbotWidget } from "../components/chatbot-widget";
 import "./globals.css";
 
-// Tipografía de la identidad "Operaciones": Geist (texto y titulares) + Geist Mono (etiquetas y datos)
-const geist = Geist({
+// Tipografía de la identidad "Estudio": Clash Grotesk (titulares), Inter (texto) y Geist Mono (etiquetas y datos)
+const clashGrotesk = localFont({
+  src: [
+    { path: "../public/fonts/clash-grotesk/ClashGrotesk-Semibold.woff2", weight: "600", style: "normal" },
+    { path: "../public/fonts/clash-grotesk/ClashGrotesk-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-display",
+  display: "swap",
+  preload: true,
+});
+
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
   preload: true,
+  axes: ["opsz"],
 });
 
 const geistMono = Geist_Mono({
@@ -87,8 +99,7 @@ export default function RootLayout({
   return (
     <html lang="es" className="dark">
       <body
-        className={`${geist.variable} ${geistMono.variable} font-sans antialiased`}
-        style={{ ["--font-display" as string]: "var(--font-sans)" }}
+        className={`${inter.variable} ${clashGrotesk.variable} ${geistMono.variable} font-sans antialiased`}
       >
         <SchemaMarkup />
         {children}
