@@ -247,9 +247,11 @@ Mono 12px en mayúsculas, `ink-mute`, numerado entre corchetes: `[01] SOLUCIONES
 Píldoras mono de 12px con punto de color: `.b-active` / `.b-completed` (naranja), `.b-waiting` (neutro).
 
 ### Espacios de imagen (`PhotoSlot` + `lib/visual-assets.ts`)
-Cada foto del diseño es una entrada de `visualAssets` (`heroHome`, `introFondo`, `servicioSoftware`, `servicioWeb`, `servicioAutomatizacion`, `servicioIntegracion`, `calculadoraFondo`, `planesFondo`, `contactoFondo`, `footerFondo`). Con `src: null` se dibuja el fondo de respaldo; con una ruta, `next/image` con `fill` y `object-cover`. El navegador elige la variante vertical con `picture` y `mobileSrc` por debajo de 768 px. La portada usa la proporción de la pantalla (hasta 4:5) y planes cambia por debajo de 1024 px al apilarse las tarjetas. La tarjeta de diagnóstico conserva la foto horizontal con `useAlternateSources={false}`. El inventario de las diez fotos ilustrativas y sus seis variantes está en `docs/clones/operatorx/IMAGENES-PENDIENTES.md`.
+Cada foto se registra en `visualAssets` con `photo(archivo, anchoBase, anchoHD)`. Con `src: null` se muestra el fondo de respaldo. El navegador elige el WebP en un `picture` con `srcSet`, según el recorte, el espacio que ocupa y la densidad de pantalla. Se usa `next/image` con `fill`, `object-cover` y `unoptimized` para evitar recomprimir los archivos.
 
-Para los fondos de ancho completo, `wideSrc` ofrece un WebP de 2880 px desde 1536 px de ancho o desde 1024 px con densidad de 1,5 o superior. En `picture` se evalúa primero el encuadre móvil, luego el fondo de alta resolución y finalmente `next/image` para los demás tamaños. Las tarjetas conservan sus tamaños adaptativos.
+Las 47 fotos y recortes tienen una variante en `hd/` de 1800, 2160 o 2880 px de ancho. Las 16 de 2880 px también tienen una de 3840 px en `uhd/`. Mantener las rutas relativas y declarar los anchos reales. Consultar el inventario en `docs/clones/operatorx/IMAGENES-PENDIENTES.md`.
+
+El encuadre `mobile` se activa por debajo de 768 px salvo que se defina `mobileMedia`. Las portadas de inicio y soluciones usan una proporción de hasta 4:5. Calculadora, planes y pie cambian por debajo de 1024 px. El diagnóstico usa `useMobileCrop={false}` para conservar la foto horizontal. Ajustar `sizes` y `mobileSizes` al ancho que necesita la foto para cubrir también la altura. En planes, en la calculadora móvil y en el pie móvil, la foto tiene una altura máxima y se funde con el negro para evitar ampliaciones al crecer el contenido.
 
 ### Home de soluciones (orden en `app/page.tsx`)
 Los eyebrows se numeran solo con las secciones visibles.
@@ -336,6 +338,7 @@ Cuando el navegador tiene JavaScript desactivado, las secciones y listas se mues
 | Fecha | Cambio |
 | --- | --- |
 | 2026-10-15 | Auditoría v6.1: eliminados `ParticleField`, componentes huérfanos, utilidades y badges sin uso; tamaños mono a `text-micro`/`text-label`. |
+| 2026-12-12 | Fotos adaptativas en todo el sitio comercial, con fondos de hasta 3840 px y altura limitada en secciones largas. |
 | 2026-12-11 | v7.0 "Operaciones": negro cálido, naranja del logo, arena, Geist / Geist Mono, radios 6/10/16, cruces de registro. |
 | 2026-12-11 | Páginas de solución simplificadas: *Cómo trabajamos* y *Cómo cotizamos* se unen en una sola sección; *Lo que incluye* pasa a lista en dos columnas; sin la etiqueta "CUELLO"; numeración `[01]`–`[06]`. |
 | 2026-12-11 | Fotos de portada, implementación y cierre en `/plataforma`. Portada y cierre con variantes verticales. |
@@ -349,4 +352,4 @@ Cuando el navegador tiene JavaScript desactivado, las secciones y listas se mues
 
 ---
 
-**Versión:** 8.0 "Estudio" (sincronizada con el código el 2026-12-11) · **Stack:** Next.js 16 · React 19 · Tailwind CSS v4 · shadcn/ui + Radix
+**Versión:** 8.0 "Estudio" (sincronizada con el código el 2026-12-12) · **Stack:** Next.js 16 · React 19 · Tailwind CSS v4 · shadcn/ui + Radix

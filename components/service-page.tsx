@@ -50,7 +50,8 @@ function Hero({ service }: { service: Service }) {
     <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-black text-white">
       <PhotoSlot
         asset={serviceImages[service.slug].hero}
-        sizes="(orientation: portrait) 150svh, 100vw"
+        sizes="max(150svh, 100vw)"
+        mobileSizes="max(57svh, 100vw)"
         priority
         fallbackClassName="glow-top"
       />
@@ -126,7 +127,7 @@ function Problem({ service }: { service: Service }) {
           {/* La foto de "El reto" aparece cuando exista; mientras tanto no se deja un hueco vacío */}
           {visualAssets[reto].src && (
             <div className="relative aspect-[4/5] overflow-hidden rounded-md md:aspect-[4/3] lg:aspect-auto lg:min-h-72">
-              <PhotoSlot asset={reto} sizes="(min-width: 1024px) 42vw, 100vw" />
+              <PhotoSlot asset={reto} sizes="(min-width: 1024px) min(42vw, 565px), 100vw" />
             </div>
           )}
         </AnimatedSection>
@@ -349,7 +350,7 @@ function RelatedServices({ current }: { current: Service }) {
                   <div className="absolute inset-0">
                     <PhotoSlot
                       asset={serviceImageKey[s.slug]}
-                      sizes="(min-width: 768px) 33vw, 100vw"
+                      sizes="(min-width: 768px) min(33vw, 425px), 100vw"
                       fallbackClassName="bg-sheen"
                     />
                   </div>

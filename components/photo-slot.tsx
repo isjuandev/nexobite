@@ -9,8 +9,9 @@ interface PhotoSlotProps {
   fallbackClassName?: string;
   sizes?: string;
   priority?: boolean;
-  /** Las fotos reutilizadas dentro de una tarjeta conservan el tamaño de la tarjeta. */
-  useAlternateSources?: boolean;
+  /** Omitir el recorte vertical cuando el fondo se reutiliza en una tarjeta horizontal. */
+  useMobileCrop?: boolean;
+  mobileSizes?: string;
   /** Contenido opcional que se pinta encima del fondo neutro (p. ej. un icono grande). */
   children?: React.ReactNode;
 }
@@ -26,10 +27,11 @@ export function PhotoSlot({
   fallbackClassName = "bg-sheen",
   sizes = "100vw",
   priority = false,
-  useAlternateSources = true,
+  useMobileCrop = true,
+  mobileSizes = sizes,
   children,
 }: PhotoSlotProps) {
-  const { src, alt, position, wideSrc, mobileSrc, mobileMedia = "(width < 768px)" }: VisualAsset =
+  const { src, srcSet, alt, position, mobile, mobileMedia = "(width < 768px)" }: VisualAsset =
     visualAssets[asset];
 
   if (!src) {
@@ -42,18 +44,15 @@ export function PhotoSlot({
 
   return (
     <picture className={cn("absolute inset-0", className)}>
-      {useAlternateSources && mobileSrc && <source media={mobileMedia} srcSet={mobileSrc} />}
-      {useAlternateSources && wideSrc && (
-        <source
-          media="(min-width: 1536px), (min-width: 1024px) and (min-resolution: 1.5dppx)"
-          srcSet={wideSrc}
-        />
+      {useMobileCrop && mobile && (
+        <source media={mobileMedia} srcSet={mobile.srcSet} sizes={mobileSizes} />
       )}
+      {srcSet && <source srcSet={srcSet} sizes={sizes} />}
       <Image
         src={src}
         alt={alt}
         fill
-        sizes={sizes}
+        unoptimized
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : undefined}
         className="object-cover"

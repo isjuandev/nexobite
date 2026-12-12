@@ -1,19 +1,18 @@
-/**
- * Imágenes del diseño "Estudio" (clon visual de OperatorX).
- *
- * Cada espacio tiene un `src` vacío mientras la imagen no exista: el componente `PhotoSlot`
- * muestra entonces un fondo neutro. Para activar una foto, guárdala en `public/images/estudio/`
- * con el nombre indicado y escribe su ruta en `src` (por ejemplo "/images/estudio/hero-home.webp").
- * La lista completa, con medidas y descripción, está en `docs/clones/operatorx/IMAGENES-PENDIENTES.md`.
- */
 import type { ServiceSlug } from "@/lib/services";
 
+/** Los fondos de 2880 px también tienen una versión de 3840 px. */
+function photo(file: string, width: number, hdWidth: 1800 | 2160 | 2880) {
+  const root = "/images/estudio";
+  const src = `${root}/${file}`;
+  const candidates = [`${src} ${width}w`, `${root}/hd/${file} ${hdWidth}w`];
+  if (hdWidth === 2880) candidates.push(`${root}/uhd/${file} 3840w`);
+  return { src, srcSet: candidates.join(", ") };
+}
+
 export type VisualAsset = {
-  /** Ruta pública de la imagen, o null mientras no exista. */
   src: string | null;
-  /** Exportación directa para fondos anchos y pantallas de alta densidad. */
-  wideSrc?: string;
-  mobileSrc?: string;
+  srcSet?: string;
+  mobile?: ReturnType<typeof photo>;
   mobileMedia?: string;
   /** Texto alternativo. Vacío si la imagen es decorativa (fondo). */
   alt: string;
@@ -23,165 +22,151 @@ export type VisualAsset = {
 
 export const visualAssets = {
   heroHome: {
-    src: "/images/estudio/hero-home.webp",
-    wideSrc: "/images/estudio/hd/hero-home.webp",
-    mobileSrc: "/images/estudio/hero-home-movil.webp",
+    ...photo("hero-home.webp", 1536, 2880),
+    mobile: photo("hero-home-movil.webp", 941, 1800),
     mobileMedia: "(max-aspect-ratio: 4/5)",
     alt: "",
     position: "54% top",
   },
   introFondo: {
-    src: "/images/estudio/intro-fondo.webp",
-    wideSrc: "/images/estudio/hd/intro-fondo.webp",
-    mobileSrc: "/images/estudio/intro-fondo-movil.webp",
+    ...photo("intro-fondo.webp", 1672, 2880),
+    mobile: photo("intro-fondo-movil.webp", 941, 1800),
     alt: "",
     position: "right center",
   },
   servicioSoftware: {
-    src: "/images/estudio/servicio-software.webp",
+    ...photo("servicio-software.webp", 1448, 2160),
     alt: "Aplicación de inventario de muebles en un monitor de escritorio",
   },
   servicioWeb: {
-    src: "/images/estudio/servicio-web.webp",
+    ...photo("servicio-web.webp", 1448, 2160),
     alt: "Ficha de unos tenis en una tienda en línea vista desde un celular",
   },
   servicioAutomatizacion: {
-    src: "/images/estudio/servicio-automatizacion.webp",
+    ...photo("servicio-automatizacion.webp", 1448, 2160),
     alt: "Hombre consultando su celular mientras empaca pedidos de café",
   },
   servicioIntegracion: {
-    src: "/images/estudio/servicio-integracion.webp",
+    ...photo("servicio-integracion.webp", 1448, 2160),
     alt: "Agenda semanal en una tableta y notificación en un celular sobre el mismo escritorio",
   },
   calculadoraFondo: {
-    src: "/images/estudio/calculadora-fondo.webp",
-    wideSrc: "/images/estudio/hd/calculadora-fondo.webp",
-    mobileSrc: "/images/estudio/calculadora-fondo-movil.webp",
+    ...photo("calculadora-fondo.webp", 1536, 2880),
+    mobile: photo("calculadora-fondo-movil.webp", 941, 1800),
+    mobileMedia: "(width < 1024px)",
     alt: "",
   },
   plataformaHero: {
-    src: "/images/estudio/plataforma/hero.webp",
-    wideSrc: "/images/estudio/hd/plataforma/hero.webp",
-    mobileSrc: "/images/estudio/plataforma/hero-movil.webp",
+    ...photo("plataforma/hero.webp", 2160, 2880),
+    mobile: photo("plataforma/hero-movil.webp", 1008, 1800),
     alt: "",
     position: "60% top",
   },
   plataformaDiagnostico: {
-    src: "/images/estudio/plataforma/diagnostico.webp",
+    ...photo("plataforma/diagnostico.webp", 1080, 1800),
     alt: "Dos personas conversan y toman notas en un taller de cerámica",
   },
   plataformaPruebas: {
-    src: "/images/estudio/plataforma/pruebas.webp",
+    ...photo("plataforma/pruebas.webp", 1080, 1800),
     alt: "Una persona revisa una conversación en el celular junto al computador",
   },
   plataformaActivacion: {
-    src: "/images/estudio/plataforma/activacion.webp",
+    ...photo("plataforma/activacion.webp", 1080, 1800),
     alt: "Dos personas del taller revisan juntas el portátil",
   },
   plataformaCierre: {
-    src: "/images/estudio/plataforma/cierre.webp",
-    wideSrc: "/images/estudio/hd/plataforma/cierre.webp",
-    mobileSrc: "/images/estudio/plataforma/cierre-movil.webp",
+    ...photo("plataforma/cierre.webp", 2160, 2880),
+    mobile: photo("plataforma/cierre-movil.webp", 1008, 1800),
     alt: "",
   },
   planesFondo: {
-    src: "/images/estudio/planes-fondo.webp",
-    wideSrc: "/images/estudio/hd/planes-fondo.webp",
-    mobileSrc: "/images/estudio/planes-fondo-movil.webp",
+    ...photo("planes-fondo.webp", 1536, 2880),
+    mobile: photo("planes-fondo-movil.webp", 941, 1800),
     mobileMedia: "(width < 1024px)",
     alt: "",
   },
   contactoFondo: {
-    src: "/images/estudio/contacto-fondo.webp",
-    wideSrc: "/images/estudio/hd/contacto-fondo.webp",
-    mobileSrc: "/images/estudio/contacto-fondo-movil.webp",
+    ...photo("contacto-fondo.webp", 1536, 2880),
+    mobile: photo("contacto-fondo-movil.webp", 941, 1800),
     alt: "",
     position: "right center",
   },
   footerFondo: {
-    src: "/images/estudio/footer-fondo.webp",
-    wideSrc: "/images/estudio/hd/footer-fondo.webp",
-    mobileSrc: "/images/estudio/footer-fondo-movil.webp",
+    ...photo("footer-fondo.webp", 1774, 2880),
+    mobile: photo("footer-fondo-movil.webp", 941, 1800),
+    mobileMedia: "(width < 1024px)",
     alt: "",
   },
   // software: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
   softwareHero: {
-    src: "/images/estudio/soluciones/software-hero.webp",
-    wideSrc: "/images/estudio/hd/soluciones/software-hero.webp",
-    mobileSrc: "/images/estudio/soluciones/software-hero-movil.webp",
+    ...photo("soluciones/software-hero.webp", 1536, 2880),
+    mobile: photo("soluciones/software-hero-movil.webp", 948, 1800),
     mobileMedia: "(max-aspect-ratio: 4/5)",
     alt: "",
     position: "60% top",
   },
   softwareReto: {
-    src: "/images/estudio/soluciones/software-reto.webp",
-    mobileSrc: "/images/estudio/soluciones/software-reto-movil.webp",
+    ...photo("soluciones/software-reto.webp", 1448, 2160),
+    mobile: photo("soluciones/software-reto-movil.webp", 1122, 2160),
     alt: "Manos revisando hojas impresas en un escritorio con cuaderno, calculadora y notas",
   },
   softwareCierre: {
-    src: "/images/estudio/soluciones/software-cierre.webp",
-    wideSrc: "/images/estudio/hd/soluciones/software-cierre.webp",
-    mobileSrc: "/images/estudio/soluciones/software-cierre-movil.webp",
+    ...photo("soluciones/software-cierre.webp", 1536, 2880),
+    mobile: photo("soluciones/software-cierre-movil.webp", 948, 1800),
     alt: "",
   },
   // web: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
   webHero: {
-    src: "/images/estudio/soluciones/web-hero.webp",
-    wideSrc: "/images/estudio/hd/soluciones/web-hero.webp",
-    mobileSrc: "/images/estudio/soluciones/web-hero-movil.webp",
+    ...photo("soluciones/web-hero.webp", 2160, 2880),
+    mobile: photo("soluciones/web-hero-movil.webp", 1008, 1800),
     position: "right top",
     mobileMedia: "(max-aspect-ratio: 4/5)",
     alt: "",
   },
   webReto: {
-    src: "/images/estudio/soluciones/web-reto.webp",
-    mobileSrc: "/images/estudio/soluciones/web-reto-movil.webp",
+    ...photo("soluciones/web-reto.webp", 1536, 2160),
+    mobile: photo("soluciones/web-reto-movil.webp", 1024, 2160),
     alt: "Persona mirando la pantalla en blanco de su celular en un paradero",
   },
   webCierre: {
-    src: "/images/estudio/soluciones/web-cierre.webp",
-    wideSrc: "/images/estudio/hd/soluciones/web-cierre.webp",
-    mobileSrc: "/images/estudio/soluciones/web-cierre-movil.webp",
+    ...photo("soluciones/web-cierre.webp", 2160, 2880),
+    mobile: photo("soluciones/web-cierre-movil.webp", 1008, 1800),
     alt: "",
   },
   // automatizacion: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
   automatizacionHero: {
-    src: "/images/estudio/soluciones/automatizacion-hero.webp",
-    wideSrc: "/images/estudio/hd/soluciones/automatizacion-hero.webp",
-    mobileSrc: "/images/estudio/soluciones/automatizacion-hero-movil.webp",
+    ...photo("soluciones/automatizacion-hero.webp", 2160, 2880),
+    mobile: photo("soluciones/automatizacion-hero-movil.webp", 1008, 1800),
     position: "70% top",
     mobileMedia: "(max-aspect-ratio: 4/5)",
     alt: "",
   },
   automatizacionReto: {
-    src: "/images/estudio/soluciones/automatizacion-reto.webp",
-    mobileSrc: "/images/estudio/soluciones/automatizacion-reto-movil.webp",
+    ...photo("soluciones/automatizacion-reto.webp", 1536, 2160),
+    mobile: photo("soluciones/automatizacion-reto-movil.webp", 1024, 2160),
     alt: "Persona revisando el celular en el mostrador después de cerrar el negocio",
   },
   automatizacionCierre: {
-    src: "/images/estudio/soluciones/automatizacion-cierre.webp",
-    wideSrc: "/images/estudio/hd/soluciones/automatizacion-cierre.webp",
-    mobileSrc: "/images/estudio/soluciones/automatizacion-cierre-movil.webp",
+    ...photo("soluciones/automatizacion-cierre.webp", 2160, 2880),
+    mobile: photo("soluciones/automatizacion-cierre-movil.webp", 1008, 1800),
     alt: "",
   },
   // integracion: ver docs/clones/operatorx/PROMPTS-SOLUCIONES.md
   integracionHero: {
-    src: "/images/estudio/soluciones/integracion-hero.webp",
-    wideSrc: "/images/estudio/hd/soluciones/integracion-hero.webp",
-    mobileSrc: "/images/estudio/soluciones/integracion-hero-movil.webp",
+    ...photo("soluciones/integracion-hero.webp", 2160, 2880),
+    mobile: photo("soluciones/integracion-hero-movil.webp", 1008, 1800),
     position: "70% top",
     mobileMedia: "(max-aspect-ratio: 4/5)",
     alt: "",
   },
   integracionReto: {
-    src: "/images/estudio/soluciones/integracion-reto.webp",
-    mobileSrc: "/images/estudio/soluciones/integracion-reto-movil.webp",
+    ...photo("soluciones/integracion-reto.webp", 1536, 2160),
+    mobile: photo("soluciones/integracion-reto-movil.webp", 1024, 2160),
     alt: "Persona copiando datos del celular al computador junto a varias hojas impresas",
   },
   integracionCierre: {
-    src: "/images/estudio/soluciones/integracion-cierre.webp",
-    wideSrc: "/images/estudio/hd/soluciones/integracion-cierre.webp",
-    mobileSrc: "/images/estudio/soluciones/integracion-cierre-movil.webp",
+    ...photo("soluciones/integracion-cierre.webp", 2160, 2880),
+    mobile: photo("soluciones/integracion-cierre-movil.webp", 1008, 1800),
     alt: "",
   },
 } satisfies Record<string, VisualAsset>;

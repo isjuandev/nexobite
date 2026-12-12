@@ -17,7 +17,13 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-black pt-20 sm:pt-28">
-      <PhotoSlot asset="footerFondo" className="opacity-35" fallbackClassName="bg-sheen" />
+      <PhotoSlot
+        asset="footerFondo"
+        sizes="max(100vw, 1600px)"
+        mobileSizes="max(100vw, 600px)"
+        className="opacity-35 max-lg:max-h-[1050px] max-lg:mask-b-from-75%"
+        fallbackClassName="bg-sheen"
+      />
       <Container className="relative">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="flex flex-col gap-6 lg:col-span-5">

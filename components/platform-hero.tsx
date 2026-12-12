@@ -15,7 +15,7 @@ export function PlatformHero() {
   return (
     <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-black">
       <div className="absolute inset-x-0 top-0 h-[150vw] md:h-[70vw] lg:top-10 lg:bottom-0 lg:h-auto lg:-translate-x-[9%]">
-        <PhotoSlot asset="plataformaHero" priority sizes="100vw" fallbackClassName="glow-top" />
+        <PhotoSlot asset="plataformaHero" priority sizes="(min-width: 1024px) max(150svh, 100vw), 100vw" fallbackClassName="glow-top" />
         <div className="absolute inset-0 bg-linear-to-b from-black via-transparent via-25% to-black" />
         <div className="absolute inset-0 bg-linear-to-t from-black via-black/50 to-transparent to-65% lg:bg-linear-to-r lg:from-black/90 lg:via-transparent lg:to-black lg:to-100%" />
       </div>

@@ -83,7 +83,13 @@ export function ManualCostCalculator({ eyebrow }: { eyebrow: string }) {
 
   return (
     <section id="costo" className="relative overflow-hidden bg-black py-24 sm:py-32">
-      <PhotoSlot asset="calculadoraFondo" fallbackClassName="bg-sheen" />
+      <PhotoSlot
+        asset="calculadoraFondo"
+        sizes="max(100vw, 1600px)"
+        mobileSizes="(max-width: 639px) min(135vw, 600px), max(100vw, 880px)"
+        className="max-sm:max-h-[min(240vw,1050px)] max-sm:mask-b-from-70%"
+        fallbackClassName="bg-sheen"
+      />
       <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
       <Container size="lg" className="relative">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">

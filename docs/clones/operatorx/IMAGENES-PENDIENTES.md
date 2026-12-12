@@ -24,13 +24,15 @@ La serie activa consta de diez imágenes originales y seis versiones verticales 
 | contacto-fondo | 1536 × 1024 | Conversación a los lados de la tarjeta central. |
 | footer-fondo | 1774 × 887 | Ciudad de montaña al anochecer. |
 
-### Fondos para pantallas grandes
+### Variantes de alta resolución
 
-Las 16 variantes de `public/images/estudio/hd/` conservan la ruta relativa de su foto base. Son exportaciones ampliadas a 2880 px de ancho desde los PNG originales, salvo las dos de software que parten de los WebP disponibles. Si se cambia una foto de fondo, actualizar también su variante de alta resolución o retirar `wideSrc`. Revisar el recorte a 2560 × 1440 y comprobar que el navegador solicita un solo archivo por espacio.
+En `public/images/estudio/hd/` se conserva la ruta relativa de cada una de las 47 fotos y recortes. Los 16 fondos horizontales tienen 2880 px de ancho y una segunda exportación de 3840 px en `uhd/`. Los fondos verticales y los pasos de plataforma tienen 1800 px. Las tarjetas de soluciones y los retos en ambos encuadres tienen 2160 px.
+
+Son ampliaciones de los PNG originales o, para software a la medida, de los WebP disponibles. Al sustituir una foto, exportar todas sus variantes desde la fuente de mayor resolución disponible y revisar los anchos en `lib/visual-assets.ts`. Comprobar a 375, 1440, 2560 y 3840 px que el navegador solicita un solo archivo por espacio y que el recorte cubre la sección sin estirarse.
 
 ### Variantes verticales
 
-Los fondos de portada, introducción, calculadora, planes, contacto y pie tienen una versión `-movil.webp` de 941 × 1672 px. La portada deja la mesa libre para el titular. En contacto se ve la mesa de la reunión desde arriba. La tarjeta de diagnóstico mantiene la conversación horizontal. Las cuatro imágenes de servicios mantienen el encuadre original con tamaños adaptativos de Next.js.
+Los fondos de portada, introducción, calculadora, planes, contacto y pie tienen una versión `-movil.webp` de 941 × 1672 px. La portada deja la mesa libre para el titular. En contacto se ve la mesa de la reunión desde arriba. La tarjeta de diagnóstico mantiene la conversación horizontal. Las cuatro imágenes de servicios mantienen el encuadre original con tamaños adaptativos de `PhotoSlot`.
 
 Al sustituir una imagen, revisa su recorte a 375 y 1440 px. Las cuatro tarjetas de soluciones llevan texto alternativo descriptivo. Los fondos son decorativos y llevan `alt=""`.
 

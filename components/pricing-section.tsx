@@ -34,7 +34,13 @@ export function PricingSection({ eyebrow = "[04] PLANES" }: { eyebrow?: string }
 
   return (
     <section id="precios" className="relative overflow-hidden bg-black py-24 sm:py-32">
-      <PhotoSlot asset="planesFondo" fallbackClassName="bg-sheen" />
+      <PhotoSlot
+        asset="planesFondo"
+        sizes="max(100vw, 1920px)"
+        mobileSizes="max(100vw, min(135vw, 900px))"
+        className="max-h-[min(240vw,1600px)] mask-b-from-70% lg:max-h-[max(1280px,66.66vw)]"
+        fallbackClassName="bg-sheen"
+      />
       <div className="absolute inset-0 bg-black/70" aria-hidden="true" />
       <div className="relative">
         <Container size="lg">

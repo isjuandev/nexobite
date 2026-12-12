@@ -16,7 +16,12 @@ export function SolutionsList({ eyebrow }: { eyebrow: string }) {
     <section id="soluciones" className="bg-black">
       {/* Introducción: tarjeta blanca sobre foto */}
       <div className="relative overflow-hidden py-24 sm:py-32">
-        <PhotoSlot asset="introFondo" fallbackClassName="bg-gradient-to-b from-neutral-200 via-neutral-300 to-neutral-500" />
+        <PhotoSlot
+          asset="introFondo"
+          sizes="max(100vw, 1200px)"
+          mobileSizes="max(100vw, 440px)"
+          fallbackClassName="bg-gradient-to-b from-neutral-200 via-neutral-300 to-neutral-500"
+        />
         <Container size="lg" className="relative">
           <AnimatedSection>
             <div className="tone-light mx-auto max-w-[640px] rounded-md px-6 py-12 sm:px-12 sm:py-16">
@@ -66,7 +71,7 @@ export function SolutionsList({ eyebrow }: { eyebrow: string }) {
                     <div className="zoom-media absolute inset-0">
                       <PhotoSlot
                         asset={serviceImageKey[s.slug]}
-                        sizes="(min-width: 1024px) min(45vw, 628px), (min-width: 640px) calc(100vw - 88px), calc(100vw - 64px)"
+                        sizes="(min-width: 1024px) max(560px, min(47vw, 680px)), (min-width: 640px) calc(100vw - 48px), max(365px, 100vw)"
                         fallbackClassName="bg-sheen"
                       >
                         <s.icon className="absolute bottom-6 right-6 h-24 w-24 text-white/10" />

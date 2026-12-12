@@ -36,6 +36,8 @@ export function CtaSection({
     <section id={id} className="relative overflow-hidden bg-black py-24 sm:py-36">
       <PhotoSlot
         asset={asset}
+        sizes="max(100vw, 1620px)"
+        mobileSizes="max(100vw, 540px)"
         className="max-lg:[&_img]:object-center!"
         fallbackClassName="bg-gradient-to-b from-neutral-600 via-neutral-800 to-black"
       />
