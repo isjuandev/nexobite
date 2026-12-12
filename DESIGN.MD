@@ -282,15 +282,14 @@ Start `$1.190.000` + `$140.000`/mes; Sales `$1.890.000` + `$220.000`/mes; Scale 
 Botón flotante circular de 56px (`signal`). Sin cambios con la v8.
 
 ### Páginas de solución (`app/soluciones/[slug]`)
-Plantilla `components/service-page.tsx` + `lib/services.ts`:
-1. **Hero** (`glow-top`, `90svh`) — h1 Clash con frase en `signal`, badges, CTA `signal` + píldora blanca, maqueta `.instrument` (`service-mockups.tsx`, leyenda "Maqueta ilustrativa").
-2. **`[01] EL PROBLEMA`** (blanco) — 3 tarjetas con icono negro redondo.
-3. **`[02] LO QUE INCLUYE`** (negro) — 6 tarjetas con check.
-4. **`[03] CÓMO TRABAJAMOS`** (`#proceso`, blanco) — 3 pasos con chip píldora y `ENTREGABLE`.
-5. **Precios** (`bg-sheen`) — *Cómo cotizamos* en tarjetas `.glass`; recuadros hacia `/plataforma` o el Plan Scale.
-6. **`[05] TUS DUDAS`**, **`[06] HABLEMOS`** y **`[07] OTRAS SOLUCIONES`** (blanco, tarjetas con icono que se vuelve naranja al hover).
+Plantilla `components/service-page.tsx` + contenido en `lib/services.ts` (cambia solo `lib/services.ts` para editar una solución). Simplificada el 2026-12-11; alterna negro y blanco:
+1. **Hero** (negro, `glow-top`, `90svh`) — eyebrow con la categoría, h1 Clash con frase en `signal`, párrafo, badges, CTA `signal` a WhatsApp + píldora blanca *Cómo trabajamos y precios* (`#proceso`) y maqueta `.instrument` (`service-mockups.tsx`, leyenda "Maqueta ilustrativa").
+2. **`[01] EL RETO`** (blanco) — 3 tarjetas con icono negro redondo, número, título y descripción.
+3. **`[02] LO QUE RECIBES`** (`#incluye`, negro) — lista en dos columnas con divisores y check naranja redondo.
+4. **`[03] CÓMO TRABAJAMOS`** (`#proceso`, blanco) — 3 pasos (chip en píldora, título, descripción y lo que recibes) y, en la misma sección, la franja negra *¿Cuánto cuesta?* (`#precios`: diagnóstico gratis, propuesta por escrito, pago en dos partes; sin precios inventados). En Automatización e IA y Páginas web, un recuadro hacia la plataforma o el Plan Scale con precios de `lib/plans.ts`.
+5. **`[04] TUS DUDAS`**, **`[05] HABLEMOS`** y **`[06] OTRAS SOLUCIONES`** (tarjetas-enlace con icono que se vuelve naranja al hover).
 
-El encabezado de sección (`SectionHeading`) pone el h2 a la izquierda y el párrafo en la columna derecha.
+`pricing: "plans"` en `lib/services.ts` añade `PricingSection` después del paso 4. El encabezado de sección (`SectionHeading`) pone el h2 a la izquierda y el párrafo a la derecha. Cada página emite `Service`, `BreadcrumbList` y `FAQPage` en JSON-LD.
 
 ### Páginas legales
 Hero negro con `glow-top`, h1 Clash con `.accent-dim`; contenido en sección blanca con tarjetas `card` e icono negro redondo; caja de contacto negra con botones píldora.
@@ -332,6 +331,7 @@ Presentaciones a pantalla completa, `noindex`, con **estilo propio** que no sigu
 | --- | --- |
 | 2026-10-15 | Auditoría v6.1: eliminados `ParticleField`, componentes huérfanos, utilidades y badges sin uso; tamaños mono a `text-micro`/`text-label`. |
 | 2026-12-11 | v7.0 "Operaciones": negro cálido, naranja del logo, arena, Geist / Geist Mono, radios 6/10/16, cruces de registro. |
+| 2026-12-11 | Páginas de solución simplificadas: *Cómo trabajamos* y *Cómo cotizamos* se unen en una sola sección; *Lo que incluye* pasa a lista en dos columnas; sin la etiqueta "CUELLO"; numeración `[01]`–`[06]`. |
 | 2026-12-11 | `/plataforma` simplificada: 5 bloques (beneficios con antes/después, demo, pasos, planes, dudas); se eliminan `platform-problem`, `platform-flow` y `plan-charts`; `FaqSection` acepta `tone="light"`. |
 | 2026-12-11 | **v8.0 "Estudio"** (clon visual de operatorx.framer.website, rama `feat/clon-visual-operatorx`): secciones negro/blanco con `.tone-light`; Clash Grotesk + Inter + Geist Mono; radio único de 4px; botones píldora; tarjetas sin borde; `.glass`; titulares en dos tonos (`.accent-dim`); `.instrument` sin cruces; header de 72px con números y `.roll`; tarjetas apiladas en soluciones; footer con palabra gigante; espacios de foto (`PhotoSlot`). Se eliminan las reglas "solo modo oscuro" y "sin píldoras". Contenido, enlaces, eventos de analítica y SEO verificados idénticos contra `docs/clones/operatorx/contenido-antes/`. |
 
