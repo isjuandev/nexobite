@@ -84,7 +84,7 @@ export function ManualCostCalculator({ eyebrow }: { eyebrow: string }) {
   return (
     <section id="costo" className="relative overflow-hidden bg-black py-24 sm:py-32">
       <PhotoSlot asset="calculadoraFondo" fallbackClassName="bg-sheen" />
-      <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
       <Container size="lg" className="relative">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <AnimatedSection className="lg:col-span-6">

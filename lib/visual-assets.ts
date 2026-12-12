@@ -16,16 +16,28 @@ export type VisualAsset = {
 };
 
 export const visualAssets = {
-  heroHome: { src: null, alt: "", position: "center 30%" },
-  introFondo: { src: null, alt: "" },
-  servicioSoftware: { src: null, alt: "" },
-  servicioWeb: { src: null, alt: "" },
-  servicioAutomatizacion: { src: null, alt: "" },
-  servicioIntegracion: { src: null, alt: "" },
-  calculadoraFondo: { src: null, alt: "" },
-  planesFondo: { src: null, alt: "" },
-  contactoFondo: { src: null, alt: "" },
-  footerFondo: { src: null, alt: "" },
+  heroHome: { src: "/images/hero-home.webp", alt: "", position: "center 30%" },
+  introFondo: { src: "/images/intro-fondo.webp", alt: "", position: "right center" },
+  servicioSoftware: {
+    src: "/images/servicio-software.webp",
+    alt: "Persona revisando un tablero de control en un monitor de escritorio",
+  },
+  servicioWeb: {
+    src: "/images/servicio-web.webp",
+    alt: "Una página web vista en un celular y en un portátil sobre la mesa de un café",
+  },
+  servicioAutomatizacion: {
+    src: "/images/servicio-automatizacion.webp",
+    alt: "Dueña de un negocio respondiendo mensajes de clientes desde el celular",
+  },
+  servicioIntegracion: {
+    src: "/images/servicio-integracion.webp",
+    alt: "Escritorio con portátil, tablet y celular junto a un diagrama de flujo dibujado a mano",
+  },
+  calculadoraFondo: { src: "/images/calculadora-fondo.webp", alt: "" },
+  planesFondo: { src: "/images/planes-fondo.webp", alt: "" },
+  contactoFondo: { src: "/images/contacto-fondo.webp", alt: "", position: "right center" },
+  footerFondo: { src: "/images/footer-fondo.webp", alt: "" },
 } satisfies Record<string, VisualAsset>;
 
 export type VisualAssetKey = keyof typeof visualAssets;
