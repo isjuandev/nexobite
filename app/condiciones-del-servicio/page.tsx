@@ -192,7 +192,7 @@ export default function CondicionesDelServicio() {
                 )}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="px-5 py-2.5 rounded-full bg-signal text-on-signal font-semibold text-xs hover:bg-signal-deep transition-colors flex items-center gap-2"
+                                            className="px-5 py-2.5 rounded-full bg-signal text-white font-semibold text-xs hover:bg-signal-deep transition-colors flex items-center gap-2"
                                         >
                                             <FaWhatsapp className="w-4 h-4" />
                                             Contactar Asesor

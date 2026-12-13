@@ -7,8 +7,12 @@ import { getAttribution, trackEvent } from "@/lib/analytics";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+/**
+ * Campos con borde visible (≥ 3:1 sobre el fondo) y foco doble: borde `ink` + anillo `signal`.
+ * El select muestra "Elige una opción" en gris mientras no haya una opción elegida.
+ */
 const inputClass =
-  "w-full rounded-md border border-transparent bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-mute focus:border-signal focus:outline-none";
+  "w-full rounded-md border border-ink-mute/80 bg-paper px-3.5 py-2.5 text-sm text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-ink-mute hover:border-ink-soft focus:border-ink focus:outline-none focus:ring-2 focus:ring-signal/50 [&:has(option[value='']:checked)]:text-ink-mute";
 
 /** Opciones del campo "¿Qué te interesa?"; si no se pasan, el campo no aparece. */
 export type SolutionOption = { value: string; label: string };
@@ -72,39 +76,39 @@ export function LeadForm({ solutionOptions }: { solutionOptions?: SolutionOption
   return (
     <form onSubmit={onSubmit} className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block text-xs text-ink-soft">
+        <label className="block text-xs font-medium text-ink">
           Nombre
           <input name="name" required minLength={2} maxLength={120} autoComplete="name" className={`${inputClass} mt-1.5`} />
         </label>
-        <label className="block text-xs text-ink-soft">
+        <label className="block text-xs font-medium text-ink">
           WhatsApp
           <input name="phone" type="tel" required autoComplete="tel" placeholder="+57 300 000 0000" className={`${inputClass} mt-1.5`} />
         </label>
-        <label className="block text-xs text-ink-soft">
+        <label className="block text-xs font-medium text-ink">
           Correo
           <input name="email" type="email" required maxLength={160} autoComplete="email" className={`${inputClass} mt-1.5`} />
         </label>
-        <label className="block text-xs text-ink-soft">
+        <label className="block text-xs font-medium text-ink">
           Tu empresa (opcional)
           <input name="business" maxLength={120} autoComplete="organization" className={`${inputClass} mt-1.5`} />
         </label>
       </div>
       {showSolutionField && (
-        <label className="block text-xs text-ink-soft">
+        <label className="block text-xs font-medium text-ink">
           ¿Qué te interesa?
           <select name="solution" required defaultValue="" className={`${inputClass} mt-1.5`}>
             <option value="" disabled>
               Elige una opción
             </option>
             {solutionOptions?.map((o) => (
-              <option key={o.value} value={o.value}>
+              <option key={o.value} value={o.value} className="text-ink">
                 {o.label}
               </option>
             ))}
           </select>
         </label>
       )}
-      <label className="block text-xs text-ink-soft">
+      <label className="block text-xs font-medium text-ink">
         {showSolutionField ? "Cuéntanos tu reto" : "¿Qué quieres mejorar en tu atención?"}
         <textarea name="message" required minLength={10} maxLength={2000} rows={3} className={`${inputClass} mt-1.5 resize-none`} />
       </label>

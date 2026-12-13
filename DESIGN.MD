@@ -161,10 +161,10 @@ Tokens como variables CSS expuestos a Tailwind v4 (`bg-*`, `text-*`, `border-*`)
 | --- | --- | --- |
 | `signal` | `#FF7400` | **Único acento.** Botón `signal`, palabra final del h1, checks, estado activo, foco, `::selection`, launcher del chat |
 | `signal-deep` | `#E05F00` | Hover del botón `signal` |
-| `on-signal` | `#000000` | Texto sobre naranja (8,6:1) |
+| `on-signal` | `#000000` | Texto sobre naranja en etiquetas, insignias y nodos (8,6:1). Los CTAs de WhatsApp y los íconos redondos con hover usan blanco |
 | `signal-soft` | `#2A1708` | Fondos tenues naranjas (burbujas del asistente) |
 | `copper` | `#D4D4D4` | Neutro claro para datos secundarios (ya no es arena) |
-| `alert` / `alert-soft` | `#E5484D` / `#35181A` | Operación manual en gráficos, errores |
+| `alert` / `alert-soft` | `#E5484D` / `#35181A` (en `.tone-light`: `#C62F35` / `#FDECEC`, 5,4:1 sobre blanco) | Operación manual en gráficos, errores |
 | `amber` / `amber-soft` | `#F2B441` / `#33270F` | Advertencias |
 
 Variables shadcn: `--primary = signal`, `--primary-foreground = on-signal`, `--accent = copper`, `--destructive = alert`, `--ring = signal`, `--border = line`.
@@ -216,7 +216,7 @@ Base: `rounded-full`, `text-sm font-semibold`, anillo de foco naranja. Tamaños:
 
 | Variante | Estilo |
 | --- | --- |
-| `signal` | Naranja con texto negro; hover `signal-deep`. CTAs de WhatsApp |
+| `signal` | Naranja con texto blanco; hover `signal-deep`. CTAs de WhatsApp (decisión de marca: contraste 2,7:1, por debajo de WCAG AA para texto normal) |
 | `default` / `primary` | Fondo `ink`, texto `paper` (blanco en oscuro, negro en claro); hover `ink/85` |
 | `outline` | Borde `line-strong`; hover invierte (fondo `ink`, texto `paper`) |
 | `secondary` | Fondo `card` |
@@ -265,7 +265,7 @@ Los eyebrows se numeran solo con las secciones visibles.
 7. **`[05] PRODUCTO PROPIO`** (`#plataforma`, `bg-sheen`) — checklist con divisores, CTA `signal`, `HeroChat` dentro de `.glass` con el mensaje del cliente visible desde el inicio.
 8. **Equipo** — oculta mientras `lib/team.ts` esté vacío.
 9. **`[06] PREGUNTAS`** (`#faq`, negro) — rejilla 5/7: título fijo a la izquierda, lista de preguntas con divisores y `+` redondo que gira.
-10. **`[07] HABLEMOS`** (`#contacto`) — tarjeta blanca sobre `contactoFondo` con WhatsApp (botón `signal` a todo el ancho) y `LeadForm` plegado (campos `bg-card` sin borde, envío en píldora negra).
+10. **`[07] HABLEMOS`** (`#contacto`) — tarjeta blanca sobre `contactoFondo` con WhatsApp (botón `signal` a todo el ancho) y `LeadForm` plegado (campos `bg-paper` con borde `ink-mute/80` de ≥ 3:1, hover `ink-soft`, foco con borde `ink` y anillo `signal/50`; etiquetas `text-ink` en 12px; el select muestra su opción vacía en `ink-mute`; envío en píldora negra).
 11. **Footer** (negro, `footerFondo` al 35 % de opacidad) — logo, párrafo grande y contacto; enlaces de soluciones grandes en Clash mayúsculas con `.roll`; redes en botones redondos; enlaces legales y la palabra "Nexobite" gigante (`aria-hidden`, blanco al 6 %).
 
 ### Plataforma NexoBite (`app/plataforma`)
@@ -311,7 +311,7 @@ Presentaciones a pantalla completa, `noindex`, con **estilo propio** que no sigu
 Cuando el navegador tiene JavaScript desactivado, las secciones y listas se muestran sin esperar al observador de desplazamiento.
 - **Entrada del hero** (`.intro`): los hijos suben 16px con opacidad (`rise-lg`, 500ms, `--ease-out`, 120ms entre uno y otro). El h1 no se anima porque es el elemento LCP.
 - **Letras que ruedan** (`.roll`): al pasar el cursor por enlaces del header y del footer, el texto sube y entra su copia (`text-shadow`, 260ms, `--ease-roll`).
-- **Tarjetas apiladas** de soluciones: `position: sticky` con `top` escalonado; sin JavaScript.
+- **Tarjetas apiladas** de soluciones: `position: sticky` con `top` escalonado. `StackScrollEffects` (`components/home/stack-scroll-effects.tsx`) añade con el scroll, calculado sobre la posición natural de cada tarjeta para que el movimiento no se congele mientras está fija: parallax continuo de la foto (hasta 36px dentro de un marco con 48px de holgura) y, en escritorio, la tarjeta cubierta se encoge hasta un 6 % y se oscurece con un velo negro hasta un 70 %; la tarjeta entrante proyecta una sombra degradada hacia arriba. Durante el scroll se desactiva el hover de las tarjetas para que no disparen el zoom al pasar bajo el cursor. Sin JavaScript o con `prefers-reduced-motion` quedan estáticas. Al pasar el cursor, el botón redondo de la flecha pasa a fondo `signal` y la flecha se mantiene blanca (excepción decidida a la regla de texto negro sobre `signal`; igual en los íconos redondos de la lista de retos).
 - **Zoom de imagen** (`.zoom-media`): la foto escala a 1.04 al pasar el cursor por su tarjeta (600ms).
 - `AnimatedSection` (fade + 12px, 500ms), `.stagger` (cascada de 70ms), `.stagger-enter` (cambio de pestaña), `.draw-x` (barras y flechas), simuladores de chat con `.typing-dots`, FAQ con altura + opacidad y el `+` que gira 45°.
 - Con `prefers-reduced-motion` las entradas pasan a solo opacidad o se muestran de inmediato, y se desactivan el desplazamiento suave, el escalado al pulsar, `.roll` y `.zoom-media`. Los dos últimos requieren un puntero preciso con hover.

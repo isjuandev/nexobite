@@ -16,7 +16,7 @@ const buttonVariants = cva(
       variant: {
         default: "bg-ink text-paper hover:bg-ink/85",
         primary: "bg-ink text-paper hover:bg-ink/85",
-        signal: "bg-signal text-on-signal hover:bg-signal-deep",
+        signal: "bg-signal text-white hover:bg-signal-deep",
         destructive: "bg-alert/80 text-white hover:bg-alert focus-visible:ring-alert/40",
         outline: "border border-line-strong bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-paper",
         secondary: "bg-card text-ink hover:bg-line",

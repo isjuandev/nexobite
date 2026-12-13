@@ -28,7 +28,7 @@ No hay pruebas automáticas: antes de dar un cambio por terminado, ejecuta `pnpm
 
 - Sistema **"Estudio"** (adaptado de OperatorX): secciones que alternan negro (por defecto) y blanco (`.tone-light`, que invierte los tokens dentro de la sección). No hay selector de tema.
 - Usa los tokens de `app/globals.css` (`bg-paper`, `bg-card`, `border-line`, `text-ink`, `text-ink-soft`, `text-ink-mute`, `signal`, `signal-deep`, `on-signal`, `alert`). No escribas hex sueltos en componentes.
-- Un solo acento: el naranja de la logomarca (`signal`, `#FF7400`), con texto negro encima (`text-on-signal`). Nunca como texto sobre blanco. Fuentes: Clash Grotesk (titulares), Inter (cuerpo), Geist Mono (etiquetas).
+- Un solo acento: el naranja de la logomarca (`signal`, `#FF7400`), con texto negro encima (`text-on-signal`) en etiquetas e insignias; los CTAs de WhatsApp (variante `signal`) y los íconos redondos con hover van en blanco. Nunca como texto sobre blanco. Fuentes: Clash Grotesk (titulares), Inter (cuerpo), Geist Mono (etiquetas).
 - Botones píldora (`rounded-full`, base de `button.tsx`). Variante `signal` para CTAs de WhatsApp; `default` (blanco en oscuro, negro en claro) para el resto.
 - Tarjetas `bg-card` con radio de 4px y sin borde; bordes de 1px solo en divisores. `.glass` para paneles sobre fondos oscuros o fotos.
 - Titulares en Clash 600 mayúsculas con `.display-1` (h1 de la home) y `.display-2` (h2 de sección); la frase final del h2 en `.accent-dim`. Eyebrows `[0N] TEXTO`.

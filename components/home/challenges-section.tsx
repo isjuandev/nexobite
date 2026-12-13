@@ -62,7 +62,7 @@ export function ChallengesSection({ eyebrow }: { eyebrow: string }) {
                   href={c.href}
                   className="group flex w-full items-center gap-3 py-5 focus-visible:outline-2 focus-visible:outline-signal sm:gap-5 sm:py-6"
                 >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-paper transition-colors group-hover:bg-signal group-hover:text-on-signal group-focus-visible:bg-signal group-focus-visible:text-on-signal sm:size-12">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-paper transition-colors group-hover:bg-signal group-focus-visible:bg-signal sm:size-12">
                     <c.icon className="size-4 sm:size-5" aria-hidden="true" />
                   </span>
                   <span className="flex-1">

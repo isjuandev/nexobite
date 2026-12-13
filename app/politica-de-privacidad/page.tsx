@@ -150,7 +150,7 @@ export default function PoliticaDePrivacidad() {
                 )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-full bg-signal text-on-signal font-semibold text-xs hover:bg-signal-deep transition-colors flex items-center gap-2 whitespace-nowrap"
+              className="px-4 py-2 rounded-full bg-signal text-white font-semibold text-xs hover:bg-signal-deep transition-colors flex items-center gap-2 whitespace-nowrap"
             >
               <FaWhatsapp className="w-3.5 h-3.5" />
               Contactar Soporte
