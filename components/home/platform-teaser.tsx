@@ -4,12 +4,13 @@ import { Container } from "@/components/container";
 import { AnimatedSection } from "@/components/animated-section";
 import { Button } from "@/components/ui/button";
 import { HeroChat } from "@/components/hero-chat";
-import { plans } from "@/lib/plans";
-
-const start = plans.find((p) => p.id === "start");
+import { entryPlan } from "@/lib/plans";
+import { getPlans } from "@/lib/plans.server";
 
 /** Producto propio (sección negra con brillo, como "Why choose us" de OperatorX). */
-export function PlatformTeaser({ eyebrow }: { eyebrow: string }) {
+export async function PlatformTeaser({ eyebrow }: { eyebrow: string }) {
+  const start = entryPlan(await getPlans());
+
   return (
     <section id="plataforma" className="bg-sheen py-24 sm:py-32">
       <Container size="lg">
@@ -44,14 +45,12 @@ export function PlatformTeaser({ eyebrow }: { eyebrow: string }) {
                   <FaArrowRight className="ml-1 h-3 w-3" />
                 </Link>
               </Button>
-              {start && (
-                <Link
+              <Link
                   href="/plataforma#precios"
                   className="font-mono text-label text-ink-soft underline decoration-white/30 underline-offset-4 transition-colors hover:text-ink"
                 >
                   Planes desde <span className="tnum">{start.setupPrice}</span> + <span className="tnum">{start.monthlyPrice}</span>/mes
                 </Link>
-              )}
             </div>
           </AnimatedSection>
 

@@ -344,7 +344,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "¿La página incluye dirección web y alojamiento?",
-        a: "Sí, nos encargamos de la dirección web propia, el candado de seguridad y el alojamiento. En el Plan Scale el primer año de alojamiento ya va incluido; para una página contratada sola, lo dejamos escrito en la propuesta.",
+        a: "Sí, nos encargamos de la dirección web propia, el candado de seguridad y el alojamiento. Lo que incluye cada página, y por cuánto tiempo, lo dejamos escrito en la propuesta.",
       },
       {
         q: "¿Se ve bien en el celular?",
@@ -352,8 +352,8 @@ export const services: Service[] = [
       },
       {
         q: "¿Puedo pedir solo la página, sin el asistente de WhatsApp?",
-        a: "Sí. Puedes contratar solo lo que necesitas hoy y sumar más cuando tu negocio crezca. Si quieres la web conectada al asistente y al registro de clientes, el plan Scale incluye los tres.",
-        link: { href: "/plataforma#precios", label: "Consultar el precio y el alcance de Scale" },
+        a: "Sí. Puedes contratar solo lo que necesitas hoy y sumar más cuando tu negocio crezca. Si después quieres la web conectada a WhatsApp y al registro de clientes, le sumas cualquier plan de la Plataforma NexoBite.",
+        link: { href: "/plataforma#precios", label: "Consultar los planes de la plataforma" },
       },
       {
         q: "¿Cómo sé si la página me está trayendo clientes?",
@@ -509,7 +509,7 @@ export const services: Service[] = [
       },
       {
         q: "¿Tienen un asistente de WhatsApp listo para usar?",
-        a: "Sí. La Plataforma NexoBite incluye respuestas frecuentes y el paso a un asesor. Los planes Sales y Scale también permiten agendar citas.",
+        a: "Sí. La Plataforma NexoBite responde con la información de tu negocio y pasa el chat a un asesor. Los planes Sales y Scale también agendan citas, envían recordatorios y hacen seguimiento.",
         link: { href: "/plataforma#precios", label: "Comparar planes del asistente de WhatsApp" },
       },
       {

@@ -44,8 +44,8 @@ export function PlatformBenefits() {
               Cómo funciona el <span className="accent-dim">asistente de WhatsApp</span>
             </h2>
             <p className="max-w-md text-pretty text-base text-ink-soft lg:col-span-4 lg:col-start-9">
-              Start responde consultas y pasa el chat a un asesor. Sales añade citas y seguimiento.
-              Scale integra tu página web y un sistema de ventas.
+              Start responde consultas y pasa el chat a un asesor. Sales añade citas, recordatorios y
+              seguimiento. Scale suma campañas, varias líneas, Instagram e integraciones.
             </p>
           </div>
         </AnimatedSection>

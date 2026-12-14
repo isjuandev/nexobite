@@ -37,7 +37,7 @@ const useCases = [
       {
         sender: "bot",
         time: "11:16 AM",
-        text: "Excelente. La Solución Completa junta Página web + WhatsApp + registro de clientes desde $3.490.000 COP. ¿Para qué empresa o sector sería?",
+        text: "Excelente. La Solución Completa junta página web + WhatsApp + registro de clientes y la cotizamos tras un diagnóstico gratis. ¿Para qué empresa o sector sería?",
       },
     ],
     panel: { view: "Clientes", title: "Cliente nuevo", meta: "Solución completa · llegó por WhatsApp", status: "Interesado" },

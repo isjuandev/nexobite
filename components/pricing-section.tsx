@@ -6,16 +6,17 @@ import { AnimatedSection } from "@/components/animated-section";
 import { Button } from "@/components/ui/button";
 import { FaCheck, FaArrowRight, FaInfoCircle, FaChevronDown } from "react-icons/fa";
 
-import { plans, featureComparison } from "@/lib/plans";
+import Link from "next/link";
+import {
+  buildFeatureComparison,
+  fallbackPlans,
+  planAddOns,
+  shortPlanName as shortName,
+  type Plan,
+} from "@/lib/plans";
 import { siteConfig } from "@/lib/site-config";
 import { PhotoSlot } from "@/components/photo-slot";
 import { cn } from "@/lib/utils";
-
-/** Nombre corto del plan ("[01] START" → "Start"). */
-const shortName = (name: string) => {
-  const raw = name.replace(/^\[\d+\]\s*/, "");
-  return raw.charAt(0) + raw.slice(1).toLowerCase();
-};
 
 /**
  * Conexión de WhatsApp: siempre por la plataforma oficial de Meta, con cualquier plan.
@@ -29,8 +30,18 @@ const connectionPoints = [
   { ok: false, text: "Hay que verificar tu negocio ante Meta; te acompañamos en el trámite" },
 ];
 
-export function PricingSection({ eyebrow = "[04] PLANES" }: { eyebrow?: string }) {
+const addOnWhatsappMessage = (title: string) =>
+  `Hola NexoBite. Quiero saber más sobre este adicional de la plataforma: ${title}.`;
+
+interface PricingSectionProps {
+  eyebrow?: string;
+  /** Planes leídos del SaaS en el servidor (`getPlans`); sin ellos se usa el respaldo local. */
+  plans?: Plan[];
+}
+
+export function PricingSection({ eyebrow = "[04] PLANES", plans = fallbackPlans }: PricingSectionProps) {
   const [showMatrix, setShowMatrix] = useState(false);
+  const featureComparison = buildFeatureComparison(plans);
 
   return (
     <section id="precios" className="relative overflow-hidden bg-black py-24 sm:py-32">
@@ -97,6 +108,7 @@ export function PricingSection({ eyebrow = "[04] PLANES" }: { eyebrow?: string }
                     <p className="mt-1 text-sm text-ink-soft">
                       Listo en <span className="text-ink tnum">{p.timeframe}</span>
                     </p>
+                    <p className="mt-1 text-sm text-ink-soft">{p.implementation}</p>
                   </div>
 
                   <ul className="mb-8 space-y-3">
@@ -121,6 +133,41 @@ export function PricingSection({ eyebrow = "[04] PLANES" }: { eyebrow?: string }
                   </Button>
                 </article>
               ))}
+            </div>
+          </AnimatedSection>
+
+          {/* Adicionales: se contratan aparte con cualquier plan, sin precio publicado */}
+          <AnimatedSection delay={100}>
+            <div className="mt-16">
+              <h3 className="mb-6 text-3xl leading-none text-ink sm:text-4xl">Adicionales</h3>
+              <ul className="grid gap-3 md:grid-cols-3">
+                {planAddOns.map((addOn) => (
+                  <li key={addOn.title} className="glass flex flex-col p-6">
+                    <p className="mb-2 font-display text-lg font-semibold uppercase leading-tight text-ink">{addOn.title}</p>
+                    <p className="mb-5 text-sm leading-relaxed text-ink-soft">{addOn.text}</p>
+                    {addOn.href ? (
+                      <Link
+                        href={addOn.href}
+                        className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-ink underline-offset-4 hover:underline"
+                      >
+                        {addOn.linkLabel}
+                        <FaArrowRight className="h-3 w-3" aria-hidden="true" />
+                      </Link>
+                    ) : (
+                      <a
+                        href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(addOnWhatsappMessage(addOn.title))}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-analytics-event="whatsapp_click"
+                        className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-ink underline-offset-4 hover:underline"
+                      >
+                        Preguntar por WhatsApp
+                        <FaArrowRight className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
           </AnimatedSection>
 

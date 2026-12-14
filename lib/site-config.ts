@@ -34,6 +34,8 @@ export interface SiteConfig {
   };
   /** Panel de la plataforma (inicio de sesión de clientes). */
   appLoginUrl: string;
+  /** API pública del SaaS (planes y precios). Se puede cambiar con NEXT_PUBLIC_SAAS_API_URL. */
+  saasApiUrl: string;
   social: {
     instagram: string;
     linkedin: string; // Vacío: NexoBite no tiene página de LinkedIn
@@ -70,6 +72,7 @@ export const siteConfig: SiteConfig = {
     },
   },
   appLoginUrl: "https://app.nexobite.com/login",
+  saasApiUrl: process.env.NEXT_PUBLIC_SAAS_API_URL ?? "https://api.nexobite.com/api/v1",
   social: {
     instagram: "https://instagram.com/nexobite",
     linkedin: "",

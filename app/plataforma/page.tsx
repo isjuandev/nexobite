@@ -8,7 +8,8 @@ import { FaqSection } from "@/components/faq-section";
 import { CtaSection } from "@/components/cta-section";
 import { Footer } from "@/components/footer";
 import { FaqSchema, ServiceSchema } from "@/components/schema-markup";
-import { faqs } from "@/lib/faqs";
+import { buildPlatformFaqs } from "@/lib/faqs";
+import { getPlans } from "@/lib/plans.server";
 
 // Carga diferida de componentes interactivos bajo el pliegue (reduce el bundle JS inicial)
 const ProductDemo = dynamic(() => import("@/components/product-demo").then((mod) => mod.ProductDemo));
@@ -23,7 +24,10 @@ export const metadata = pageMetadata(
   description,
 );
 
-export default function PlatformPage() {
+export default async function PlatformPage() {
+  const plans = await getPlans();
+  const faqs = buildPlatformFaqs(plans);
+
   return (
     <main className="min-h-screen bg-paper text-ink">
       <Header />
@@ -31,8 +35,9 @@ export default function PlatformPage() {
       <PlatformBenefits />
       <ProductDemo />
       <PlatformSteps />
-      <PricingSection />
+      <PricingSection plans={plans} />
       <FaqSection
+        items={faqs}
         tone="light"
         eyebrow="[05] TUS DUDAS"
         titleLead="Preguntas frecuentes sobre"

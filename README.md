@@ -15,13 +15,15 @@ La copy está escrita en lenguaje sin tecnicismos, pensada para dueños de negoc
 - **Home de soluciones** (`/`): Hero fotográfico, Soluciones, ¿Qué necesitas resolver?, Calculadora del trabajo manual, Cómo trabajamos, Casos (ocultos hasta tener casos reales con permiso), Producto propio, Equipo (oculto hasta tener fotos reales), FAQ y contacto.
 - **Plataforma NexoBite** (`/plataforma`): Hero (simulador de WhatsApp), El problema, Cómo funciona, Demo, Planes, FAQ y CTA.
 - **4 páginas de solución** optimizadas para SEO, generadas desde una plantilla (`/soluciones/[slug]`): `software-a-medida`, `paginas-web-para-empresas`, `automatizacion-e-ia` e `integracion-de-herramientas`. Cada una tiene Hero fotográfico, problema, qué incluye, proceso, cotización, FAQ, CTA y JSON-LD. Las URL antiguas `/servicios/*` redirigen de forma permanente.
-- **Planes Start / Sales / Scale**, con implementación y mensualidad en COP y conexión oficial de WhatsApp a través de Meta:
+- **Planes Start / Sales / Scale**, con implementación y mensualidad en COP y conexión oficial de WhatsApp a través de Meta. Se leen del SaaS (`GET /public/plans`, revalidado cada hora, en `lib/plans.server.ts`); si la API no responde se usa el respaldo de `lib/plans.ts`. Valores al 2026-12-13:
 
-  | Plan | Implementación | Mensualidad | Entrega |
-  | --- | --- | --- | --- |
-  | Start | $1.190.000 | $140.000 | 5–7 días |
-  | Sales (recomendado) | $1.890.000 | $220.000 | 10–14 días |
-  | Scale | $3.490.000 | $290.000 | 20–25 días |
+  | Plan | Para qué | Implementación | Mensualidad | Entrega |
+  | --- | --- | --- | --- | --- |
+  | Start | Que ningún cliente se quede sin respuesta | $790.000 | $149.000 | 5–7 días |
+  | Sales (recomendado) | Que cada chat termine en una cita | $1.490.000 | $249.000 | 10–14 días |
+  | Scale | Que tu equipo venda más con menos esfuerzo | $2.490.000 | $449.000 | 15–20 días |
+
+  La página web ya no forma parte de Scale: es un adicional que se cotiza (`/soluciones/paginas-web-para-empresas`). La URL de la API se cambia con `NEXT_PUBLIC_SAAS_API_URL`.
 
 - **Widget de chat NexoBite** (OmniChat) montado en el layout, con tenant `nexobite` y estilos propios inyectados en su Shadow DOM.
 - **Captura de leads** vía `POST /api/leads` → webhook de n8n, con honeypot, límite por IP, timeout y **firma HMAC v2**.
