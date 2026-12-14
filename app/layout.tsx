@@ -51,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es-CO" className="dark">
+    <html lang="es-CO" className="dark" data-scroll-behavior="smooth">
       <body
         className={`${inter.variable} ${clashGrotesk.variable} ${geistMono.variable} font-sans antialiased`}
       >
