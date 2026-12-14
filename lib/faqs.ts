@@ -29,11 +29,11 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "¿Qué plan necesito para agendar citas y hacer seguimiento?",
-    a: "Sales conecta el asistente con tu calendario y permite retomar la conversación con los interesados. Si además necesitas una página web y un sistema para registrar y organizar las ventas, revisa Scale.",
+    a: "Sales permite que el asistente agende citas en tu agenda NexoBite y haga seguimiento automático a los interesados. Si además necesitas una página web y un panel de clientes con etapas de venta y avisos a tu equipo, revisa Scale.",
   },
   {
     q: "¿Qué cubre la mensualidad?",
-    a: "Incluye el mantenimiento del asistente, la revisión de su funcionamiento y soporte. Los ajustes y tiempos de atención dependen del plan. En Scale también mantenemos la página web y el sistema de ventas.",
+    a: "Incluye el mantenimiento del asistente, la revisión de su funcionamiento y soporte. Los ajustes y tiempos de atención dependen del plan. En Scale también mantenemos la página web y el panel de clientes.",
   },
   {
     q: "¿Cuánto tarda la implementación y cómo se paga?",
