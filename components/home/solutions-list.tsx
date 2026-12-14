@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
 import { Container } from "@/components/container";
@@ -50,8 +51,8 @@ export function SolutionsList({ eyebrow }: { eyebrow: string }) {
               <li
                 key={s.slug}
                 data-stack-item
-                className="relative lg:[@media(min-height:700px)]:sticky"
-                style={{ top: `${90 + index * 22}px` }}
+                className="relative lg:[@media(min-height:700px)]:sticky lg:[@media(min-height:700px)]:top-(--stack-top)"
+                style={{ "--stack-top": `${90 + index * 22}px` } as CSSProperties}
               >
                 <AnimatedSection className="relative">
                   {/* Sombra que proyecta la tarjeta entrante sobre la anterior */}

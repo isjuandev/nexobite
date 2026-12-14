@@ -55,7 +55,7 @@ export function StackScrollEffects({ children }: { children: ReactNode }) {
         offsets.push(y);
         y += h + gap;
       });
-      stickyTops = items.map((item) => parseFloat(item.style.top) || 0);
+      stickyTops = items.map((item) => parseFloat(item.style.getPropertyValue("--stack-top")) || 0);
     };
 
     const write = (el: HTMLElement | null, prop: "transform" | "opacity", value: string, cache: { [k: string]: string }, key: string) => {
