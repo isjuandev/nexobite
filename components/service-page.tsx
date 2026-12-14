@@ -12,7 +12,8 @@ import { ServiceMockup } from "@/components/service-mockups";
 import { PhotoSlot } from "@/components/photo-slot";
 import { FaqSchema, ServiceSchema } from "@/components/schema-markup";
 import { siteConfig } from "@/lib/site-config";
-import { plans } from "@/lib/plans";
+import { entryPlan, type Plan } from "@/lib/plans";
+import { getPlans } from "@/lib/plans.server";
 import { services, type Service } from "@/lib/services";
 import { serviceImageKey, serviceImages, visualAssets } from "@/lib/visual-assets";
 
@@ -185,11 +186,10 @@ function Includes({ service }: { service: Service }) {
 }
 
 /** Recuadro hacia un producto con precio publicado, solo en las soluciones donde aplica. */
-function ProductLink({ service }: { service: Service }) {
-  const scale = plans.find((p) => p.id === "scale");
-  const start = plans.find((p) => p.id === "start");
+function ProductLink({ service, plans }: { service: Service; plans: Plan[] }) {
+  const start = entryPlan(plans);
 
-  if (service.slug === "automatizacion-e-ia" && start) {
+  if (service.slug === "automatizacion-e-ia") {
     return (
       <div className="mt-3 flex flex-col gap-5 rounded-md bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
@@ -214,20 +214,20 @@ function ProductLink({ service }: { service: Service }) {
     );
   }
 
-  if (service.slug === "paginas-web-para-empresas" && scale) {
+  if (service.slug === "paginas-web-para-empresas") {
     return (
       <div className="mt-3 flex flex-col gap-5 rounded-md bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
           <p className="mb-2 font-display text-xl font-semibold uppercase leading-tight text-ink">
-            ¿La quieres conectada al asistente y al registro de clientes?
+            ¿La quieres conectada a WhatsApp?
           </p>
           <p className="text-sm text-ink-soft">
-            El Plan Scale incluye página web, asistente de WhatsApp y registro de clientes, con entrega en{" "}
-            {scale.timeframe}.
+            Suma la Plataforma NexoBite: el chat de tu página y tu WhatsApp llegan a la misma bandeja y cada
+            cliente queda registrado.
           </p>
           <p className="mt-2 text-sm text-ink-soft">
-            <span className="font-semibold text-ink tnum">{scale.setupPrice}</span> pago único ·{" "}
-            <span className="tnum">{scale.monthlyPrice}</span> / mes
+            Planes desde <span className="font-semibold text-ink tnum">{start.setupPrice}</span> pago único ·{" "}
+            <span className="tnum">{start.monthlyPrice}</span> / mes
           </p>
         </div>
         <Button asChild className="shrink-0">
@@ -244,7 +244,7 @@ function ProductLink({ service }: { service: Service }) {
 }
 
 /** [03] Cómo trabajamos y cuánto cuesta: los 3 pasos del proyecto y cómo se cotiza, en una sola sección. */
-function Process({ service }: { service: Service }) {
+function Process({ service, plans }: { service: Service; plans: Plan[] }) {
   const { process } = service;
   return (
     <section id="proceso" className="tone-light py-24 sm:py-32">
@@ -322,7 +322,7 @@ function Process({ service }: { service: Service }) {
             </ul>
           </div>
 
-          <ProductLink service={service} />
+          <ProductLink service={service} plans={plans} />
         </AnimatedSection>
       </Container>
     </section>
@@ -373,15 +373,16 @@ function RelatedServices({ current }: { current: Service }) {
   );
 }
 
-export function ServicePage({ service }: { service: Service }) {
+export async function ServicePage({ service }: { service: Service }) {
+  const plans = await getPlans();
   return (
     <main className="min-h-screen bg-paper text-ink">
       <Header />
       <Hero service={service} />
       <Problem service={service} />
       <Includes service={service} />
-      <Process service={service} />
-      {service.pricing === "plans" && <PricingSection eyebrow="Planes" />}
+      <Process service={service} plans={plans} />
+      {service.pricing === "plans" && <PricingSection eyebrow="Planes" plans={plans} />}
       <FaqSection
         items={service.faqs}
         eyebrow="[04] Tus dudas"

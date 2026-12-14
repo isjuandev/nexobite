@@ -1,4 +1,4 @@
-import { plans } from "@/lib/plans";
+import { entryPlan, fallbackPlans, type Plan } from "@/lib/plans";
 import { siteConfig } from "@/lib/site-config";
 
 export interface FaqItem {
@@ -7,44 +7,53 @@ export interface FaqItem {
   link?: { href: string; label: string };
 }
 
-const start = plans.find((plan) => plan.id === "start");
-if (!start) throw new Error("Falta el plan Start para la FAQ de precios.");
 const { addressLocality, addressRegion } = siteConfig.contact.address;
 
-/** Preguntas de la Plataforma NexoBite (página /plataforma). */
-export const faqs: FaqItem[] = [
-  {
-    q: "¿Cuánto cuesta automatizar WhatsApp con NexoBite?",
-    a: `El plan Start cuesta ${start.setupPrice} de implementación y ${start.monthlyPrice} al mes, en pesos colombianos. Incluye un número, hasta 15 respuestas frecuentes y el paso a un asesor. Los cargos de Meta por los mensajes de WhatsApp se pagan aparte.`,
-    link: { href: "#precios", label: "Comparar Start, Sales y Scale" },
-  },
-  {
-    q: "¿Puedo seguir usando mi número de WhatsApp?",
-    a: "Sí. Conectamos tu número por la plataforma oficial de Meta, siguiendo las políticas de WhatsApp Business. Antes de empezar revisamos contigo los requisitos y te acompañamos en la verificación de tu negocio.",
-  },
-  {
-    q: "¿Cuándo pasa la conversación a una persona?",
-    a: "El asistente recoge los datos básicos y responde las preguntas que preparas con nosotros. Si el cliente pide hablar con alguien o necesita una respuesta fuera de esa información, el caso pasa a tu equipo.",
-    link: { href: "#demo", label: "Probar una conversación en el simulador" },
-  },
-  {
-    q: "¿Qué plan necesito para agendar citas y hacer seguimiento?",
-    a: "Sales permite que el asistente agende citas en tu agenda NexoBite y haga seguimiento automático a los interesados. Si además necesitas una página web y un panel de clientes con etapas de venta y avisos a tu equipo, revisa Scale.",
-  },
-  {
-    q: "¿Qué cubre la mensualidad?",
-    a: "Incluye el mantenimiento del asistente, la revisión de su funcionamiento y soporte. Los ajustes y tiempos de atención dependen del plan. En Scale también mantenemos la página web y el panel de clientes.",
-  },
-  {
-    q: "¿Cuánto tarda la implementación y cómo se paga?",
-    a: "Según el plan, toma entre 5 y 25 días hábiles. Definimos el alcance por escrito. Pagas un anticipo al empezar y el saldo cuando revisas la entrega. Te enseñamos a usar el asistente con tu equipo.",
-  },
-  {
-    q: "¿Puedo automatizar tareas fuera de WhatsApp?",
-    a: "Sí. Si necesitas coordinar avisos internos, recordatorios o respuestas en Instagram, revisamos el proceso y cotizamos la automatización por separado.",
-    link: { href: "/soluciones/automatizacion-e-ia", label: "Explorar la automatización de procesos" },
-  },
-];
+/** Preguntas de la Plataforma NexoBite (página /plataforma), con los precios y planes vigentes. */
+export function buildPlatformFaqs(plans: Plan[]): FaqItem[] {
+  const start = entryPlan(plans);
+  return [
+    {
+      q: "¿Cuánto cuesta automatizar WhatsApp con NexoBite?",
+      a: `El plan Start cuesta ${start.setupPrice} de implementación y ${start.monthlyPrice} al mes, en pesos colombianos. Incluye un número de WhatsApp, un asistente que conoce tu negocio y el paso a un asesor. Los cargos de Meta por los mensajes de WhatsApp se pagan aparte.`,
+      link: { href: "#precios", label: "Comparar Start, Sales y Scale" },
+    },
+    {
+      q: "¿Puedo seguir usando mi número de WhatsApp?",
+      a: "Sí. Conectamos tu número por la plataforma oficial de Meta, siguiendo las políticas de WhatsApp Business. Antes de empezar revisamos contigo los requisitos y te acompañamos en la verificación de tu negocio.",
+    },
+    {
+      q: "¿Cuándo pasa la conversación a una persona?",
+      a: "El asistente recoge los datos básicos y responde las preguntas que preparas con nosotros. Si el cliente pide hablar con alguien o necesita una respuesta fuera de esa información, el caso pasa a tu equipo.",
+      link: { href: "#demo", label: "Probar una conversación en el simulador" },
+    },
+    {
+      q: "¿Qué plan necesito para agendar citas y hacer seguimiento?",
+      a: "Sales: el asistente agenda, confirma y reprograma citas en tu agenda NexoBite, envía recordatorios y hace seguimiento automático a los clientes que no responden. Si además necesitas campañas, varias líneas, Instagram o conectar tus otros sistemas, revisa Scale.",
+    },
+    {
+      q: "¿La página web está incluida en algún plan?",
+      a: "No. La página web es un adicional que cotizamos después del diagnóstico y se conecta al chat de la plataforma. Así pagas solo lo que tu negocio necesita.",
+      link: { href: "/soluciones/paginas-web-para-empresas", label: "Ver páginas web para empresas" },
+    },
+    {
+      q: "¿Qué cubre la mensualidad?",
+      a: "Incluye la plataforma, el mantenimiento del asistente, la revisión de su funcionamiento y soporte. Los tiempos de atención y los ajustes dependen del plan.",
+    },
+    {
+      q: "¿Cuánto tarda la implementación y cómo se paga?",
+      a: `Toma ${start.timeframe} en Start y hasta ${(plans.find((plan) => plan.id === "scale") ?? start).timeframe} en Scale. Definimos el alcance por escrito. Pagas un anticipo al empezar y el saldo cuando revisas la entrega. Te enseñamos a usar el asistente con tu equipo.`,
+    },
+    {
+      q: "¿Puedo automatizar tareas fuera de WhatsApp?",
+      a: "Sí. Si necesitas coordinar avisos internos, recordatorios u otros procesos de tu empresa, revisamos el proceso y cotizamos la automatización por separado.",
+      link: { href: "/soluciones/automatizacion-e-ia", label: "Explorar la automatización de procesos" },
+    },
+  ];
+}
+
+/** Respaldo con los planes locales (la página /plataforma usa `buildPlatformFaqs(await getPlans())`). */
+export const faqs: FaqItem[] = buildPlatformFaqs(fallbackPlans);
 
 export const companyFaqs: FaqItem[] = [
   {

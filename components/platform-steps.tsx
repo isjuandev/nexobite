@@ -32,7 +32,7 @@ export function PlatformSteps() {
               Lo dejamos funcionando <span className="accent-dim">en tres pasos</span>
             </h2>
             <p className="max-w-md text-pretty text-base text-ink-soft lg:col-span-4 lg:col-start-9">
-              Tú no tienes que configurar nada. Toma de <span className="text-ink tnum">5 a 25 días hábiles</span>, según el
+              Tú no tienes que configurar nada. Toma de <span className="text-ink tnum">5 a 20 días hábiles</span>, según el
               plan.
             </p>
           </div>
