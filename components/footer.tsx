@@ -10,7 +10,7 @@ const socialClass =
   "flex h-11 w-11 items-center justify-center rounded-full bg-white/5 text-ink transition-colors hover:bg-signal hover:text-on-signal";
 
 /** Pie de página (OperatorX): texto grande, enlaces en mayúsculas y la marca a todo el ancho al final. */
-export function Footer() {
+export function Footer({ localFaq = false }: { localFaq?: boolean }) {
   const hasAddress = Boolean(
     siteConfig.contact.address.streetAddress || siteConfig.contact.address.addressLocality
   );
@@ -119,7 +119,7 @@ export function Footer() {
                 className="font-mono text-label uppercase tracking-[0.05em] text-ink-soft underline decoration-signal underline-offset-4 transition-colors hover:text-ink"
                 data-analytics-event="whatsapp_click"
               >
-                Iniciar canal en WhatsApp →
+                Hablar por WhatsApp →
               </a>
             )}
           </div>
@@ -168,10 +168,10 @@ export function Footer() {
             </Link>
             <span className="hidden text-line-strong md:inline">/</span>
             <Link
-              href="/#faq"
+              href={localFaq ? "#faq" : "/#faq"}
               className="text-ink-mute transition-colors hover:text-ink"
             >
-              Preguntas Frecuentes (FAQ)
+              {localFaq ? "Preguntas frecuentes" : "Preguntas sobre NexoBite"}
             </Link>
             <span className="hidden text-line-strong md:inline">/</span>
             <Link

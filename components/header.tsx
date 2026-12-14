@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site-config";
 
 /** Un ítem lleva a una sección (`id`) de la página base del menú o a otra ruta (`href`). */
 type NavItem = { label: string } & ({ id: string; href?: never } | { href: string; id?: never });
-/** `base`: página donde viven las secciones; `null` = la página actual (propuestas). */
+/** `base`: página donde viven las secciones; `null` = la página actual (soluciones y propuestas). */
 type NavSet = { base: string | null; items: NavItem[] };
 
 const HOME_NAV: NavSet = {
@@ -18,6 +18,16 @@ const HOME_NAV: NavSet = {
   items: [
     { id: "soluciones", label: "Soluciones" },
     { id: "como-trabajamos", label: "Cómo trabajamos" },
+    { href: "/plataforma", label: "Plataforma" },
+    { id: "faq", label: "Preguntas" },
+  ],
+};
+
+const SERVICE_NAV: NavSet = {
+  base: null,
+  items: [
+    { href: "/#soluciones", label: "Soluciones" },
+    { id: "proceso", label: "Cómo trabajamos" },
     { href: "/plataforma", label: "Plataforma" },
     { id: "faq", label: "Preguntas" },
   ],
@@ -50,12 +60,13 @@ export function Header() {
   const [activeSection, setActiveSection] = useState("");
   const pathname = usePathname();
 
-  // Menú según la página: propuestas, plataforma o el de la home (también en el resto de páginas)
   const navSet = pathname?.startsWith("/propuesta")
     ? PROPOSAL_NAV
     : pathname === "/plataforma"
       ? PLATFORM_NAV
-      : HOME_NAV;
+      : pathname?.startsWith("/soluciones/")
+        ? SERVICE_NAV
+        : HOME_NAV;
   const navItems = navSet.items;
   // ¿Las secciones del menú están en esta página? Si no, los enlaces llevan a `base#seccion`.
   const isOnBase = navSet.base === null || pathname === navSet.base;
@@ -69,16 +80,8 @@ export function Header() {
       // Rutas y secciones de otra página: navegación normal del enlace
       if (!item.id || !isOnBase) return;
       e.preventDefault();
-      const sectionId = item.id;
-
-      const el = document.getElementById(sectionId);
-      if (el) {
-        const headerEl = document.getElementById("main-header");
-        const headerHeight = headerEl ? headerEl.offsetHeight : 72;
-        const targetY =
-          el.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
-        window.scrollTo({ top: Math.max(0, targetY) });
-      }
+      // El scroll-padding de la página ya reserva espacio para la barra fija.
+      document.getElementById(item.id)?.scrollIntoView({ block: "start" });
     },
     [isOnBase]
   );
@@ -124,8 +127,7 @@ export function Header() {
         return;
       }
 
-      const headerEl = document.getElementById("main-header");
-      const headerHeight = headerEl ? headerEl.offsetHeight : 72;
+      const headerHeight = document.getElementById("header-bar")?.clientHeight ?? 72;
       const offsetThreshold = headerHeight + 64;
       const scrollPosition = currentScrollY + offsetThreshold;
 
@@ -167,7 +169,7 @@ export function Header() {
             : "bg-transparent border-white/10"
         }`}
       >
-        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-[60px]">
+        <div id="header-bar" className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-[60px]">
           <Link
             href="/"
             className="group flex items-center gap-2 transition-opacity hover:opacity-90"
@@ -176,13 +178,13 @@ export function Header() {
             <BrandLogo markClassName="h-7 w-7" />
           </Link>
 
-          {/* Navegación Desktop: enlaces con número en superíndice y texto que rueda al pasar el cursor */}
+          {/* Navegación Desktop: enlaces con texto que rueda al pasar el cursor */}
           <div className="hidden items-center gap-5 min-[900px]:flex xl:gap-8">
             <nav
               className="flex items-center gap-4 xl:gap-7"
               aria-label="Navegación principal"
             >
-              {navItems.map((item, index) => {
+              {navItems.map((item) => {
                 const isActive = item.id ? activeSection === item.id : pathname === item.href;
 
                 return (
@@ -192,19 +194,11 @@ export function Header() {
                     onClick={(e) => handleNavClick(e, item)}
                     aria-current={isActive ? (item.id ? "location" : "page") : undefined}
                     className={`relative inline-flex items-start gap-1 whitespace-nowrap text-sm xl:text-[15px] font-medium transition-colors ${
-                      isActive ? "text-white" : "text-white/80 hover:text-white"
+                      isActive ? "text-white underline decoration-signal underline-offset-8" : "text-white/80 hover:text-white"
                     }`}
                   >
                     <span className="roll">
                       <span>{item.label}</span>
-                    </span>
-                    <span
-                      className={`font-mono text-[10px] leading-none tracking-[0.05em] ${
-                        isActive ? "text-signal" : "text-white/50"
-                      }`}
-                      aria-hidden="true"
-                    >
-                      {String(index + 1).padStart(2, "0")}
                     </span>
                   </Link>
                 );
@@ -270,7 +264,7 @@ export function Header() {
               className="flex flex-col gap-1 px-5 pb-6 pt-4 sm:px-8"
               aria-label="Navegación móvil"
             >
-              {navItems.map((item, index) => {
+              {navItems.map((item) => {
                 const isActive = item.id ? activeSection === item.id : pathname === item.href;
 
                 return (
@@ -280,16 +274,10 @@ export function Header() {
                     onClick={(e) => handleNavClick(e, item)}
                     aria-current={isActive ? (item.id ? "location" : "page") : undefined}
                     className={`flex items-start gap-1.5 py-2 font-display text-3xl font-semibold uppercase tracking-[0.01em] transition-colors ${
-                      isActive ? "text-white" : "text-white/70 hover:text-white"
+                      isActive ? "text-white underline decoration-signal underline-offset-8" : "text-white/70 hover:text-white"
                     }`}
                   >
                     {item.label}
-                    <span
-                      className={`font-mono text-[10px] font-medium ${isActive ? "text-signal" : "text-white/50"}`}
-                      aria-hidden="true"
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
                   </Link>
                 );
               })}

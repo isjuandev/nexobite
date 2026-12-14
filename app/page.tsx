@@ -78,7 +78,7 @@ export default function Home() {
         message="Hola NexoBite. Quiero agendar un diagnóstico gratuito para mi empresa."
         showSolutionField
       />
-      <Footer />
+      <Footer localFaq />
       <FaqSchema items={companyFaqs} />
     </main>
   );

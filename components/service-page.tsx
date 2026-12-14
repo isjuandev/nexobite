@@ -85,7 +85,7 @@ function Hero({ service }: { service: Service }) {
               </a>
             </Button>
             <Button size="lg" asChild className="bg-white text-black hover:bg-white/85 xl:px-5">
-              <a href="#proceso">Cómo trabajamos y precios</a>
+              <a href="#proceso">Cómo cotizamos tu proyecto</a>
             </Button>
           </div>
           <p className="mt-4 font-mono text-label text-white/70">Sin costo · Diagnóstico sin compromiso.</p>
@@ -399,7 +399,7 @@ export async function ServicePage({ service }: { service: Service }) {
         message={service.finalCta.message}
       />
       <RelatedServices current={service} />
-      <Footer />
+      <Footer localFaq />
       <ServiceSchema name={service.shortName} description={service.metaDescription} path={`/soluciones/${service.slug}`} />
       <FaqSchema items={service.faqs} />
     </main>

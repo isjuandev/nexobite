@@ -66,7 +66,7 @@ Robots, cerebros digitales, redes neuronales, neón, partículas y telemetría f
 | --- | --- | --- | --- |
 | Naranja | `--signal` | `#FF7400` | CTAs de WhatsApp, palabra final del h1, checks, estado activo, foco |
 | Naranja profundo | `--signal-deep` | `#E05F00` | Hover |
-| Texto sobre naranja | `--on-signal` | `#000000` | Negro en etiquetas e insignias; los CTAs de WhatsApp van con texto blanco |
+| Texto sobre naranja | `--on-signal` | `#000000` | Negro en etiquetas, insignias y botones de WhatsApp |
 | Alerta | `--alert` | `#E5484D` | Operación manual en gráficos, errores |
 
 ### Proporción de uso
@@ -81,7 +81,7 @@ Blanco y negro ocupan casi todo. El naranja aparece poco: CTA, palabra clave y c
 | **Titulares** | Clash Grotesk 600 | Mayúsculas, interlineado ~0.95. h1 hasta 104px, h2 hasta 60px |
 | **Precios y cifras** | Clash Grotesk 700 | `tnum` |
 | **Cuerpo** | Inter 500 | 16px, interlineado 1.5, tracking 0.01em |
-| **Etiquetas y datos** | Geist Mono | 10–12px, mayúsculas: eyebrows `[01] SOLUCIONES`, chips, números del menú |
+| **Etiquetas y datos** | Geist Mono | 10–12px, mayúsculas: eyebrows `[01] SOLUCIONES`, chips |
 
 Clash Grotesk es de Fontshare (licencia libre de uso comercial) y vive en `public/fonts/clash-grotesk/`.
 
@@ -97,12 +97,12 @@ Clash Grotesk es de Fontshare (licencia libre de uso comercial) y vive en `publi
 2. **Tarjeta blanca sobre foto** (intro de soluciones y contacto).
 3. **Tarjetas apiladas** de soluciones que se superponen al hacer scroll, con número `.0N /`, nombre grande y foto.
 4. **Vidrio** (`.glass`): paneles translúcidos con desenfoque sobre fondos oscuros (calculadora, planes).
-5. **Menú numerado** `01–04` en superíndice y letras que ruedan al pasar el cursor.
+5. **Menú sin números** con subrayado naranja en la sección activa y letras que ruedan al pasar el cursor.
 6. **Iconos en círculo** negro sobre tarjetas claras (naranja al pasar el cursor).
 7. **Simuladores y maquetas** con leyenda "Ejemplo ilustrativo" / "Maqueta ilustrativa".
 8. **Antes / Con NexoBite**: el contraste entre la operación a mano y con la plataforma, en tarjetas claras y negras (página de la plataforma).
 9. **Footer editorial**: enlaces grandes en mayúsculas y la palabra "Nexobite" gigante.
-10. **Botones píldora**: naranja con texto blanco (WhatsApp), blanco o negro (acciones generales), contorno que se invierte.
+10. **Botones píldora**: naranja con texto negro (WhatsApp), blanco o negro (acciones generales), contorno que se invierte.
 
 ---
 

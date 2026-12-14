@@ -25,6 +25,7 @@ export function HowWeWorkSteps({ steps }: { steps: WorkStep[] }) {
     const list = listRef.current;
     if (!list) return;
 
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const desktop = window.matchMedia("(min-width: 1024px)");
     let cleanupMode: () => void = () => {};
 
@@ -75,14 +76,21 @@ export function HowWeWorkSteps({ steps }: { steps: WorkStep[] }) {
 
     const apply = () => {
       cleanupMode();
+      if (reduced.matches) {
+        setActive(-1);
+        cleanupMode = () => {};
+        return;
+      }
       setActive(0);
       cleanupMode = desktop.matches ? startDesktop() : startMobile();
     };
 
     apply();
+    reduced.addEventListener("change", apply);
     desktop.addEventListener("change", apply);
     return () => {
       cleanupMode();
+      reduced.removeEventListener("change", apply);
       desktop.removeEventListener("change", apply);
     };
   }, [steps.length]);

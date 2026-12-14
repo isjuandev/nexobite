@@ -41,7 +41,7 @@ No hay pruebas automáticas: antes de dar un cambio por terminado, ejecuta `pnpm
 
 - Todo el texto del sitio va en **español de Colombia**, en lenguaje claro y sin tecnicismos (retos y resultados: atender, ordenar, vender). La empresa vende **soluciones**; la plataforma es un producto más, no el centro de la home.
 - Los CTAs terminan en WhatsApp (`siteConfig.contact.whatsappUrl`) con mensaje precargado; el CTA general es el **diagnóstico gratis**. Los datos de contacto y URLs viven en `lib/site-config.ts`; no los repitas en componentes.
-- Planes y precios (COP) de la plataforma están en `lib/plans.ts` (los muestra `components/pricing-section.tsx` en `/plataforma`). Las soluciones a la medida no tienen precio publicado: se cotizan tras el diagnóstico. Start $1.190.000 + $140.000/mes, Sales $1.890.000 + $220.000/mes, Scale $3.490.000 + $290.000/mes. Si cambian, actualiza también FAQ (`lib/faqs.ts`), README y `DESIGN.MD`.
+- Los planes en COP de /plataforma vienen del SaaS mediante getPlans() en `lib/plans.server.ts`. El respaldo está en `lib/plans.ts`. Al cambiar tarifas, sincroniza el respaldo, la FAQ, README y DESIGN.MD. Las soluciones a la medida se cotizan tras el diagnóstico.
 - Las FAQ viven en `lib/faqs.ts` (`companyFaqs` para la home, `faqs` para la plataforma) y alimentan tanto la UI como el JSON-LD.
 - No inventes testimonios, casos, clientes, equipo, cifras ni descuentos. `CasesSection` y `TeamSection` devuelven `null` mientras `lib/cases.ts` y `lib/team.ts` estén vacíos.
 

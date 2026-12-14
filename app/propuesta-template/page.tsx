@@ -57,8 +57,6 @@ const proposals = [
     name: "NOMBRE PLAN 1",                   // Ej: "Lanzamiento Digital"
     description: "DESCRIPCIÓN CORTA",        // Ej: "Ideal para negocios que arrancan"
     price: "$0.000.000",                     // Precio final con descuento
-    originalPrice: "$0.000.000",             // Precio original (tachado)
-    savings: "Ahorras $000.000 (15%)",       // Texto del badge de ahorro
     highlighted: false,
     features: [
       "Característica 1",
@@ -72,11 +70,9 @@ const proposals = [
     name: "NOMBRE PLAN 2",                   // Ej: "Presencia Completa"
     description: "DESCRIPCIÓN CORTA",
     price: "$0.000.000",
-    originalPrice: "$0.000.000",
-    savings: "Ahorras $000.000 (20%)",
     highlighted: true,                       // ← Este es el plan destacado "Más Popular"
     features: [
-      "✅ Todo lo del Plan 1 incluido",
+      "Todo lo del Plan 1 incluido",
       "Característica exclusiva 1",
       "Característica exclusiva 2",
       // Agrega o elimina según el plan
@@ -87,11 +83,9 @@ const proposals = [
     name: "NOMBRE PLAN 3",                   // Ej: "Transformación Total"
     description: "DESCRIPCIÓN CORTA",
     price: "$0.000.000",
-    originalPrice: "$0.000.000",
-    savings: "Ahorras $000.000 (25%)",
     highlighted: false,
     features: [
-      "✅ Todo lo del Plan 2 incluido",
+      "Todo lo del Plan 2 incluido",
       "Característica exclusiva 1",
       "Característica exclusiva 2",
       // Agrega o elimina según el plan
@@ -295,11 +289,7 @@ export default function PropuestaCliente() {
                       </CardHeader>
                       <CardContent className="flex-1">
                         <div className="mb-6 flex flex-col items-start gap-1">
-                          <span className="text-xs font-mono text-ink-mute line-through">{p.originalPrice}</span>
                           <span className="text-3xl font-semibold font-mono tnum text-ink">{p.price}</span>
-                          <div className="badge b-copper font-mono text-label mt-1">
-                            {p.savings}
-                          </div>
                         </div>
                         <ul className="space-y-2.5">
                           {p.features.map((f, i) => (
@@ -348,11 +338,7 @@ export default function PropuestaCliente() {
                   </CardHeader>
                   <CardContent className="flex-1">
                     <div className="mb-6 flex flex-col items-start gap-1">
-                      <span className="text-xs font-mono text-ink-mute line-through">{p.originalPrice}</span>
                       <span className="text-3xl font-semibold font-mono tnum text-ink">{p.price}</span>
-                      <div className="badge b-copper font-mono text-label mt-1">
-                        {p.savings}
-                      </div>
                     </div>
                     <ul className="space-y-2.5">
                       {p.features.map((f, i) => (

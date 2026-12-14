@@ -24,7 +24,7 @@
   --signal: #FF7400;
   --signal-deep: #E05F00;    /* Hover / presionado */
   --signal-soft: #2A1708;    /* Fondo tenue naranja */
-  --on-signal: #000000;      /* Texto sobre naranja (contraste 8,6:1) */
+  --on-signal: #000000;      /* Texto sobre naranja (contraste 7,8:1) */
   /* Dato secundario: gris claro neutro (antes arena) */
   --copper: #D4D4D4;
   --copper-soft: #1A1A1A;

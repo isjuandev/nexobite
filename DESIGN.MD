@@ -82,7 +82,7 @@ typography:
   mono-micro:
     fontFamily: "Geist Mono, monospace"
     fontSize: 10px / 12px
-    usage: "Chips, etiquetas de datos, timestamps, números del menú"
+    usage: "Chips, etiquetas de datos, timestamps"
 
 spacing:
   container-max: 1440px
@@ -114,7 +114,7 @@ Principios:
 
 - **Blanco y negro alternados.** Las secciones alternan negro puro (`#000`) y blanco (`#FFF`). La clase `.tone-light` invierte los tokens dentro de su sección, así que los componentes usan siempre `bg-paper`, `bg-card`, `text-ink`… y se adaptan solos.
 - **Titulares en dos tonos.** Clash Grotesk 600 en mayúsculas; la última frase del h2 va en `.accent-dim` (la tinta al 50 %), no en color.
-- **Naranja = el único acento** (`#FF7400`, de la logomarca): CTAs de WhatsApp (`signal`), la palabra final del h1, checks, estado activo, foco. Sobre blanco el naranja solo decora (iconos, barras, anillos), nunca es texto: su contraste allí es 2,6:1.
+- **Naranja = el único acento** (`#FF7400`, de la logomarca): CTAs de WhatsApp (`signal`), la palabra final del h1, checks, estado activo, foco. Sobre blanco el naranja solo decora (iconos, barras, anillos), nunca es texto: su contraste allí es 2,7:1.
 - **Tarjetas sin borde**: superficies `card` con radio de 4px. Los bordes de 1px quedan para divisores de listas y tablas.
 - **Vidrio sobre imagen** (`.glass`): paneles translúcidos con desenfoque sobre fondos fotográficos u oscuros (calculadora, planes, gráficos).
 - **Fotografía a sangre** en hero, intro, soluciones, calculadora, contacto y footer, mediante `PhotoSlot` (`components/photo-slot.tsx` + `lib/visual-assets.ts`). Mientras no haya foto, cada espacio muestra un fondo neutro.
@@ -161,7 +161,7 @@ Tokens como variables CSS expuestos a Tailwind v4 (`bg-*`, `text-*`, `border-*`)
 | --- | --- | --- |
 | `signal` | `#FF7400` | **Único acento.** Botón `signal`, palabra final del h1, checks, estado activo, foco, `::selection`, launcher del chat |
 | `signal-deep` | `#E05F00` | Hover del botón `signal` |
-| `on-signal` | `#000000` | Texto sobre naranja en etiquetas, insignias y nodos (8,6:1). Los CTAs de WhatsApp y los íconos redondos con hover usan blanco |
+| `on-signal` | `#000000` | Texto sobre naranja en etiquetas, insignias y nodos (7,8:1) y en los CTAs de WhatsApp. Los íconos redondos con hover usan blanco |
 | `signal-soft` | `#2A1708` | Fondos tenues naranjas (burbujas del asistente) |
 | `copper` | `#D4D4D4` | Neutro claro para datos secundarios (ya no es arena) |
 | `alert` / `alert-soft` | `#E5484D` / `#35181A` (en `.tone-light`: `#C62F35` / `#FDECEC`, 5,4:1 sobre blanco) | Operación manual en gráficos, errores |
@@ -177,7 +177,7 @@ Fuentes en `app/layout.tsx`:
 
 - **Clash Grotesk** (Fontshare, licencia libre; `next/font/local`, `public/fonts/clash-grotesk/`, pesos 600 y 700) → `--font-display`. Titulares h1–h6, precios y cifras grandes.
 - **Inter** (`next/font/google`, eje `opsz`) → `--font-sans`. Texto corrido, peso base 500 y tracking 0.01em (equivalente a Inter Display de la referencia).
-- **Geist Mono** → `--font-mono`. Eyebrows, chips, etiquetas, números del menú.
+- **Geist Mono** → `--font-mono`. Eyebrows, chips, etiquetas.
 
 | Rol | Tamaño / peso | Notas |
 | --- | --- | --- |
@@ -209,14 +209,14 @@ Radios: 4px en todo (`--radius-sm/md/lg`). Píldora (`rounded-full`) en botones,
 ## 5. Componentes y patrones
 
 ### Header (`header.tsx`)
-Logo (`BrandLogo`: monograma + palabra "NEXOBITE" en Clash bold mayúsculas), navegación con números mono en superíndice (`01`–`04`, `aria-hidden`, en `signal` cuando el enlace está activo), `Iniciar sesión` y botón píldora blanco `Diagnóstico gratis`. Los textos usan `.roll` (las letras ruedan hacia arriba al pasar el cursor). Menú por página: home `Soluciones · Cómo trabajamos · Plataforma · Preguntas`; `/plataforma` `Soluciones · Cómo funciona · Demo · Planes`. En móvil, botón redondo y menú a pantalla completa con ítems grandes en Clash.
+Logo (`BrandLogo`: monograma + palabra "NEXOBITE" en Clash bold mayúsculas), navegación sin numeración con subrayado naranja en la sección activa, `Iniciar sesión` y botón píldora blanco `Diagnóstico gratis`. Los textos usan `.roll` (las letras ruedan hacia arriba al pasar el cursor). Menú por página: home `Soluciones · Cómo trabajamos · Plataforma · Preguntas`; `/plataforma` `Soluciones · Cómo funciona · Demo · Planes`. En móvil, botón redondo y menú a pantalla completa con ítems grandes en Clash.
 
 ### Botones (`components/ui/button.tsx`)
 Base: `rounded-full`, `text-sm font-semibold`, anillo de foco naranja. Tamaños: `default h-10`, `sm h-9`, `lg h-12`, `icon`.
 
 | Variante | Estilo |
 | --- | --- |
-| `signal` | Naranja con texto blanco; hover `signal-deep`. CTAs de WhatsApp (decisión de marca: contraste 2,7:1, por debajo de WCAG AA para texto normal) |
+| `signal` | Naranja con texto negro `on-signal` para WhatsApp. Hover `signal-deep` |
 | `default` / `primary` | Fondo `ink`, texto `paper` (blanco en oscuro, negro en claro); hover `ink/85` |
 | `outline` | Borde `line-strong`; hover invierte (fondo `ink`, texto `paper`) |
 | `secondary` | Fondo `card` |
@@ -287,7 +287,7 @@ Botón flotante circular de 56px (`signal`). En móvil se oculta cuando coincide
 
 ### Páginas de solución (`app/soluciones/[slug]`)
 Plantilla `components/service-page.tsx` + contenido en `lib/services.ts` (cambia solo `lib/services.ts` para editar una solución). Sigue la composición del home y alterna negro y blanco:
-1. **Hero** (foto propia a sangre + `photo-veil`, `100svh`) — categoría y h1 Clash con frase en `signal` abajo a la izquierda; a la derecha párrafo, CTA `signal` a WhatsApp, píldora blanca *Cómo trabajamos y precios* (`#proceso`) y nota de diagnóstico.
+1. **Hero** (foto propia a sangre + `photo-veil`, `100svh`) — categoría y h1 Clash con frase en `signal` abajo a la izquierda; a la derecha párrafo, CTA `signal` a WhatsApp, píldora blanca *Cómo cotizamos tu proyecto* (`#proceso`) y nota de diagnóstico.
 2. **`[01] EL RETO`** (blanco) — rejilla 5/6: titular y foto propia a la izquierda, 3 problemas en filas con divisores e icono negro redondo a la derecha. En móvil la foto cierra la sección en 4:5. Mientras no exista, no se dibuja el bloque.
 3. **`[02] LO QUE RECIBES`** (`#incluye`, negro) — lista de ventajas y maqueta `.instrument` (`service-mockups.tsx`, leyenda "Maqueta ilustrativa") fijas a la izquierda; lista con divisores y check naranja a la derecha.
 4. **`[03] CÓMO TRABAJAMOS`** (`#proceso`, blanco) — 3 tarjetas con barra naranja y flechas, como en el home; debajo la franja negra *¿Cuánto cuesta?* (`#precios`: diagnóstico gratis, propuesta por escrito, pago en dos partes; sin precios inventados). En Automatización e IA y Páginas web, un recuadro hacia la plataforma con el precio del plan de entrada (`getPlans()`).
@@ -353,3 +353,9 @@ Cuando el navegador tiene JavaScript desactivado, las secciones y listas se mues
 ---
 
 **Versión:** 8.0 "Estudio" (sincronizada con el código el 2026-12-12) · **Stack:** Next.js 16 · React 19 · Tailwind CSS v4 · shadcn/ui + Radix
+
+### Navegación, lectura y movimiento · 14 de diciembre de 2026
+
+- En soluciones, el menú apunta a `#proceso` y `#faq`. El pie enlaza las preguntas de la página si existen. La numeración se reserva para las secciones. La página 404 usa fondo oscuro, marca, título de sección y dos enlaces a inicio y soluciones.
+- Las etiquetas de las maquetas se apilan por debajo de `sm` y admiten varias líneas. En móvil el chat se oculta si tapa títulos, párrafos, elementos de lista o controles. El panel abierto permanece accesible.
+- Con movimiento reducido se detiene la rotación de los pasos, los cuatro nodos tienen el mismo peso y el icono de preguntas cambia sin girar. Los importes de propuestas se muestran desde el primer instante con su valor final.

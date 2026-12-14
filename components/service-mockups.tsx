@@ -28,7 +28,7 @@ function MockupFrame({
         {children}
       </div>
       <p className="mt-3 text-center font-mono text-label text-ink-mute">
-        Maqueta ilustrativa. Los datos reales aparecen en tu cuenta.
+        Ejemplo de cómo podría funcionar en tu empresa.
       </p>
     </div>
   );
@@ -36,9 +36,9 @@ function MockupFrame({
 
 function Check({ label }: { label: string }) {
   return (
-    <div className="flex items-center gap-1.5 rounded-sm border border-line bg-paper px-2 py-1 text-label text-ink-soft">
-      <FaCheck className="h-3 w-3 shrink-0 text-signal" />
-      <span className="truncate">{label}</span>
+    <div className="flex items-start gap-1.5 rounded-sm border border-line bg-paper px-2 py-1 text-label text-ink-soft">
+      <FaCheck className="mt-0.5 h-3 w-3 shrink-0 text-signal" />
+      <span className="min-w-0 text-pretty">{label}</span>
     </div>
   );
 }
@@ -65,11 +65,11 @@ function WhatsAppMockup() {
             Quiero hablar con una persona.
           </div>
         </div>
-        <div className="inline-flex items-center gap-1.5 rounded-sm border border-copper/50 px-2.5 py-1 font-mono text-label text-copper">
+        <div className="inline-flex items-start gap-1.5 rounded-sm border border-copper/50 px-2.5 py-1 font-mono text-label text-copper">
           → Chat pasado a tu asesor con el historial
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-2 border-t border-line p-3">
+      <div className="grid gap-2 border-t sm:grid-cols-2 border-line p-3">
         <Check label="Cliente guardado" />
         <Check label="Asesor avisado" />
       </div>
@@ -101,7 +101,7 @@ function WebMockup() {
           ))}
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-2 border-t border-line p-3">
+      <div className="grid gap-2 border-t sm:grid-cols-2 border-line p-3">
         <Check label="Se ve bien en celular" />
         <Check label="Botón directo al chat" />
       </div>
@@ -132,7 +132,7 @@ function IntegracionesMockup() {
           </div>
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-2 border-t border-line p-3">
+      <div className="grid gap-2 border-t sm:grid-cols-2 border-line p-3">
         <Check label="Sin copiar datos a mano" />
         <Check label="Nada se pierde" />
       </div>
@@ -162,7 +162,7 @@ function SoftwareMockup() {
           Enviar cotización →
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-2 border-t border-line p-3">
+      <div className="grid gap-2 border-t sm:grid-cols-2 border-line p-3">
         <Check label="Con tus reglas y precios" />
         <Check label="Cotización por WhatsApp" />
       </div>

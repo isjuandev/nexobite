@@ -56,7 +56,7 @@ export function FaqSection({
                       {faq.q}
                     </span>
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-card transition-colors group-open:bg-signal group-open:text-on-signal">
-                      <FaPlus className="h-3 w-3 transition-transform duration-300 group-open:rotate-45" />
+                      <FaPlus className="h-3 w-3 transition-transform duration-300 motion-reduce:transition-none group-open:rotate-45" />
                     </span>
                   </summary>
                   <div className="max-w-2xl pb-6 pr-14 text-sm leading-relaxed text-ink-soft sm:text-base">

@@ -45,7 +45,7 @@ export default async function PlatformPage() {
         intro="Tu número, los tiempos, los pagos y el soporte."
       />
       <CtaSection asset="plataformaCierre" eyebrow="[06] HABLEMOS" />
-      <Footer />
+      <Footer localFaq />
       <ServiceSchema name="Plataforma NexoBite" description={description} path="/plataforma" />
       <FaqSchema items={faqs} />
     </main>

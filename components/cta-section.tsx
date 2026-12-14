@@ -67,7 +67,7 @@ export function CtaSection({
             <div className="mb-8 flex flex-wrap gap-x-3 gap-y-1 font-mono text-label text-ink-mute">
               <span>✓ Sin compromiso</span>
               <span>·</span>
-              <span>✓ Respuesta en minutos</span>
+              <span>✓ Diagnóstico gratis</span>
               <span>·</span>
               <span>✓ Asesoría personalizada</span>
             </div>

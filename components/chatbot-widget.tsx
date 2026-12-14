@@ -54,7 +54,7 @@ function protectMobileControls() {
       }
       host.toggleAttribute("data-overlap", overlaps.size > 0);
     }, { rootMargin: `-${top}px -${sideOffset - 8}px -${bottomOffset - 8}px -${left}px` });
-    document.querySelectorAll("main :is(a, button, summary, form, input, select, textarea)").forEach(
+    document.querySelectorAll("main :is(a, button, summary, form, input, select, textarea, h1, h2, h3, h4, p, li:not(:has(p)))").forEach(
       (control) => observer?.observe(control)
     );
   }

@@ -74,7 +74,6 @@ export function GuacaDeck({ html }: { html: string }) {
 
     // ---------- Efectos por diapositiva ----------
     let typingTimer: ReturnType<typeof setInterval> | undefined;
-    let countRaf = 0;
 
     function typeLoop() {
       const el = $("typing");
@@ -97,23 +96,6 @@ export function GuacaDeck({ html }: { html: string }) {
         }
         el.textContent = s.slice(0, Math.min(i, s.length));
       }, 70);
-    }
-
-    function countUp(el: HTMLElement, to: number, ms = 1400, delay = 500) {
-      if (reduce) {
-        el.textContent = fmt(to);
-        return;
-      }
-      el.textContent = fmt(0);
-      later(() => {
-        const t0 = performance.now();
-        const step = (t: number) => {
-          const p = Math.min(1, (t - t0) / ms);
-          el.textContent = fmt(to * (1 - Math.pow(1 - p, 4)));
-          if (p < 1) countRaf = requestAnimationFrame(step);
-        };
-        countRaf = requestAnimationFrame(step);
-      }, delay);
     }
 
     // Calculadora de retorno
@@ -155,9 +137,6 @@ export function GuacaDeck({ html }: { html: string }) {
         updateRoi(false);
         later(() => updateRoi(), 900);
       }
-      s.querySelectorAll<HTMLElement>("[data-count]").forEach((el, i) =>
-        countUp(el, +(el.dataset.count ?? 0), 1500, 600 + i * 150)
-      );
     }
 
     // ---------- Navegación ----------
@@ -341,7 +320,6 @@ export function GuacaDeck({ html }: { html: string }) {
       cards.forEach((c) => c.removeEventListener("pointermove", spotlight));
       clearInterval(typingTimer);
       clearTimeout(wheelT);
-      cancelAnimationFrame(countRaf);
       cancelAnimationFrame(drawRaf);
       timers.forEach(clearTimeout);
       dotsEl.replaceChildren();

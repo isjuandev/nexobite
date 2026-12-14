@@ -172,7 +172,7 @@ export const services: Service[] = [
       intro: "Construimos contigo y te mostramos avances para que nada te sorprenda al final.",
       steps: [
         {
-          chip: "Entender",
+          chip: "Diagnóstico y propuesta",
           icon: FaClipboardList,
           title: "Entendemos tu proceso y lo que necesitas resolver",
           description:
@@ -315,7 +315,7 @@ export const services: Service[] = [
       intro: "Un proceso corto y acompañado, donde tú apruebas cada decisión importante.",
       steps: [
         {
-          chip: "Entender",
+          chip: "Diagnóstico y propuesta",
           icon: FaClipboardList,
           title: "Conocemos tu negocio y definimos el mensaje",
           description:
@@ -463,7 +463,7 @@ export const services: Service[] = [
       intro: "Empezamos por lo que más tiempo le quita a tu equipo.",
       steps: [
         {
-          chip: "Diagnóstico",
+          chip: "Diagnóstico y propuesta",
           icon: FaClipboardList,
           title: "Encontramos qué conviene automatizar",
           description:
@@ -617,7 +617,7 @@ export const services: Service[] = [
       intro: "Primero entendemos cómo trabajas hoy; después conectamos solo lo que tiene sentido.",
       steps: [
         {
-          chip: "Entender",
+          chip: "Diagnóstico y propuesta",
           icon: FaClipboardList,
           title: "Revisamos cómo trabajas hoy",
           description:
