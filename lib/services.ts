@@ -48,7 +48,7 @@ export interface Service {
     titleLead: string;
     titleAccent: string;
     lead: string;
-    badges: { label: string; tone: "active" | "completed" | "waiting" }[];
+    badges: { label: string }[];
     ctaLabel: string;
     ctaMessage: string;
     mockup: MockupKind;
@@ -102,9 +102,9 @@ export const services: Service[] = [
       titleAccent: "para tu empresa",
       lead: "Si cada cotización depende de una hoja de cálculo o cada reserva se confirma por chat, creamos una aplicación web para que tu equipo trabaje con la misma información.",
       badges: [
-        { label: "Adaptado a tu forma de trabajar", tone: "active" },
-        { label: "Crece contigo y es tuyo", tone: "completed" },
-        { label: "Soporte dedicado", tone: "waiting" },
+        { label: "Adaptado a tu forma de trabajar" },
+        { label: "Crece contigo y es tuyo" },
+        { label: "Soporte dedicado" },
       ],
       ctaLabel: "Hablar por WhatsApp",
       ctaMessage:
@@ -245,9 +245,9 @@ export const services: Service[] = [
       titleAccent: "para recibir consultas",
       lead: "Mostramos qué ofreces, dónde atiendes y cómo pedir una cotización. Desde el celular, tus clientes pueden abrir WhatsApp con una pregunta sobre el servicio que les interesa.",
       badges: [
-        { label: "Diseño a tu medida", tone: "active" },
-        { label: "Carga rápido en el celular", tone: "completed" },
-        { label: "Lista para Google", tone: "waiting" },
+        { label: "Diseño a tu medida" },
+        { label: "Carga rápido en el celular" },
+        { label: "Lista para Google" },
       ],
       ctaLabel: "Cotizar mi página web",
       ctaMessage:
@@ -392,9 +392,9 @@ export const services: Service[] = [
       titleAccent: "con IA",
       lead: "¿Tu equipo pasa el día confirmando citas o respondiendo las mismas preguntas? Automatizamos los pasos repetitivos y definimos cuándo debe intervenir una persona.",
       badges: [
-        { label: "Atención en WhatsApp e Instagram", tone: "active" },
-        { label: "Avisos y seguimientos automáticos", tone: "completed" },
-        { label: "IA solo donde aporta", tone: "waiting" },
+        { label: "Atención en WhatsApp e Instagram" },
+        { label: "Avisos y seguimientos automáticos" },
+        { label: "IA solo donde aporta" },
       ],
       ctaLabel: "Evaluar mi proceso",
       ctaMessage:
@@ -541,9 +541,9 @@ export const services: Service[] = [
       titleAccent: "para ventas",
       lead: "Conectamos WhatsApp, tu agenda y tu sistema de clientes (CRM) para que cada solicitud llegue al asesor indicado sin que tengas que copiar los datos a mano.",
       badges: [
-        { label: "Cada cliente se guarda solo", tone: "active" },
-        { label: "Avisos a tu equipo", tone: "completed" },
-        { label: "Con las herramientas que ya usas", tone: "waiting" },
+        { label: "Cada cliente se guarda solo" },
+        { label: "Avisos a tu equipo" },
+        { label: "Con las herramientas que ya usas" },
       ],
       ctaLabel: "Hablar por WhatsApp",
       ctaMessage:

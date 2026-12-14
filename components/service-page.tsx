@@ -151,10 +151,11 @@ function Includes({ service }: { service: Service }) {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <AnimatedSection className="min-w-0 lg:col-span-5">
             <div className="lg:sticky lg:top-28">
-              <ul className="mb-6 flex flex-wrap gap-2">
+              {/* Ventajas en lista con divisor, como en el hero de /plataforma */}
+              <ul className="mb-6 grid gap-x-6 gap-y-2.5 border-t border-line pt-4 sm:grid-cols-3">
                 {hero.badges.map((b) => (
-                  <li key={b.label} className="badge b-active">
-                    <i />
+                  <li key={b.label} className="flex gap-2.5 text-sm leading-snug text-ink-soft">
+                    <FaCheck className="mt-[3px] size-3 shrink-0 text-signal" aria-hidden="true" />
                     {b.label}
                   </li>
                 ))}

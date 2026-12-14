@@ -288,7 +288,7 @@
     background-size: 18px 18px;
   }
 
-  /* Badges de estado: píldoras */
+  /* Badge en píldora (lo usa la plantilla de propuesta) */
   .badge {
     display: inline-flex;
     align-items: center;
@@ -306,25 +306,6 @@
     border-radius: 50%;
     display: inline-block;
   }
-  .b-waiting {
-    background: rgb(255 255 255 / 0.06);
-    border-color: var(--line-strong);
-    color: var(--ink-soft);
-  }
-  .b-waiting i {
-    background: var(--ink-mute);
-  }
-  .b-active,
-  .b-completed {
-    background: var(--signal-soft);
-    border-color: rgb(255 116 0 / 0.4);
-    color: var(--ink);
-  }
-  .b-active i,
-  .b-completed i {
-    background: var(--signal);
-  }
-
   /* Control deslizante de la calculadora: pista fina con tramo lleno en naranja y tirador redondo */
   .range-signal {
     -webkit-appearance: none;

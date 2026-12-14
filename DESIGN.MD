@@ -243,8 +243,8 @@ Mono 12px en mayúsculas, `ink-mute`, numerado entre corchetes: `[01] SOLUCIONES
 - `.photo-veil`: velo negro inferior para leer texto sobre fotos.
 - `.dot-grid`, `.range-signal` (pista fina, tirador redondo).
 
-### Badges (`.badge`)
-Píldoras mono de 12px con punto de color: `.b-active` / `.b-completed` (naranja), `.b-waiting` (neutro).
+### Lista de ventajas (sin píldoras)
+Tres ventajas cortas (máx. ~4 palabras) en una lista con divisor superior de 1px (`border-t`), check naranja de 12px y texto Inter `text-sm` en tono suave; en 3 columnas desde `sm` y apiladas en móvil. Sustituye a las antiguas píldoras naranjas con punto, que se leían genéricas. Se usa en el hero de `/plataforma` y en `[02] LO QUE RECIBES` de las soluciones. `.badge` queda solo para la plantilla de propuesta.
 
 ### Espacios de imagen (`PhotoSlot` + `lib/visual-assets.ts`)
 Cada foto se registra en `visualAssets` con `photo(archivo, anchoBase, anchoHD)`. Con `src: null` se muestra el fondo de respaldo. El navegador elige el WebP en un `picture` con `srcSet`, según el recorte, el espacio que ocupa y la densidad de pantalla. Se usa `next/image` con `fill`, `object-cover` y `unoptimized` para evitar recomprimir los archivos.
@@ -270,7 +270,7 @@ Los eyebrows se numeran solo con las secciones visibles.
 
 ### Plataforma NexoBite (`app/plataforma`)
 Simplificada el 2026-12-11: cinco bloques que alternan negro y blanco, con una idea cada uno.
-1. **Hero** (`platform-hero.tsx`, foto a sangre `plataformaHero` con velos negros) — h1 *Asistente de WhatsApp* **para ventas** (en `signal`), párrafo corto, 3 badges, CTA `signal` a WhatsApp + píldora blanca *Ver planes y precios* (`#precios`) y simulador `HeroChat` (`.instrument`, burbujas sin borde y chips en píldora).
+1. **Hero** (`platform-hero.tsx`, foto a sangre `plataformaHero` con velos negros) — h1 *Asistente de WhatsApp* **para ventas** (en `signal`), párrafo corto, lista de 3 ventajas (ver *Lista de ventajas*), CTA `signal` a WhatsApp + píldora blanca *Ver planes y precios* (`#precios`) y simulador `HeroChat` (`.instrument`, burbujas sin borde y chips en píldora).
 2. **`[01] QUÉ HACE POR TI`** (`platform-benefits.tsx`, `#como-funciona`, blanco) — 3 tarjetas: *Contesta al instante*, *Detecta quién quiere comprar*, *Ordena todo en una pantalla*. Cada una con icono negro redondo, una frase y el contraste *Antes* (`bg-paper`) / *Con NexoBite* (`bg-ink`). Debajo, franja con los canales (WhatsApp, web, Instagram).
 3. **`[02] MÍRALO EN ACCIÓN`** (`product-demo.tsx`, `#demo`, negro, carga diferida) — pestañas en píldora y simulador con el registro final en *Tu pantalla de control*.
 4. **`[03] CÓMO EMPEZAMOS`** (`platform-steps.tsx`, blanco) — 3 tarjetas con fotos 3:2 del diagnóstico, las pruebas y la activación. Plazo de 5 a 25 días hábiles.
@@ -289,7 +289,7 @@ Botón flotante circular de 56px (`signal`). En móvil se oculta cuando coincide
 Plantilla `components/service-page.tsx` + contenido en `lib/services.ts` (cambia solo `lib/services.ts` para editar una solución). Sigue la composición del home y alterna negro y blanco:
 1. **Hero** (foto propia a sangre + `photo-veil`, `100svh`) — categoría y h1 Clash con frase en `signal` abajo a la izquierda; a la derecha párrafo, CTA `signal` a WhatsApp, píldora blanca *Cómo trabajamos y precios* (`#proceso`) y nota de diagnóstico.
 2. **`[01] EL RETO`** (blanco) — rejilla 5/6: titular y foto propia a la izquierda, 3 problemas en filas con divisores e icono negro redondo a la derecha. En móvil la foto cierra la sección en 4:5. Mientras no exista, no se dibuja el bloque.
-3. **`[02] LO QUE RECIBES`** (`#incluye`, negro) — badges y maqueta `.instrument` (`service-mockups.tsx`, leyenda "Maqueta ilustrativa") fijas a la izquierda; lista con divisores y check naranja a la derecha.
+3. **`[02] LO QUE RECIBES`** (`#incluye`, negro) — lista de ventajas y maqueta `.instrument` (`service-mockups.tsx`, leyenda "Maqueta ilustrativa") fijas a la izquierda; lista con divisores y check naranja a la derecha.
 4. **`[03] CÓMO TRABAJAMOS`** (`#proceso`, blanco) — 3 tarjetas con barra naranja y flechas, como en el home; debajo la franja negra *¿Cuánto cuesta?* (`#precios`: diagnóstico gratis, propuesta por escrito, pago en dos partes; sin precios inventados). En Automatización e IA y Páginas web, un recuadro hacia la plataforma o el Plan Scale con precios de `lib/plans.ts`.
 5. **`[04] TUS DUDAS`**, **`[05] HABLEMOS`** (foto de cierre propia) y **`[06] OTRAS SOLUCIONES`** (tarjetas con la foto de cada solución).
 

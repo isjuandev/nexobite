@@ -28,7 +28,7 @@ export function PlatformTeaser({ eyebrow }: { eyebrow: string }) {
             <ul className="mb-10 divide-y divide-line border-y border-line">
               {[
                 "Lista para usar, con implementación incluida",
-                "Funciona con tu número actual de WhatsApp",
+                "Con la conexión oficial de WhatsApp (Meta)",
                 "Planes publicados en pesos colombianos",
               ].map((point) => (
                 <li key={point} className="flex items-start gap-3 py-3.5 text-base text-ink">

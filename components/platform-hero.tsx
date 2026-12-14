@@ -1,11 +1,15 @@
-import { FaArrowRight, FaWhatsapp } from "react-icons/fa";
+import { FaArrowRight, FaCheck, FaWhatsapp } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/container";
 import { siteConfig } from "@/lib/site-config";
 import { PhotoSlot } from "@/components/photo-slot";
 import { HeroChat } from "@/components/hero-chat";
 
-const highlights = ["Contesta de noche y fines de semana", "Recoge datos de contacto", "Funciona con tu número actual"];
+const highlights = [
+  "Atiende fuera de horario",
+  "Guarda los datos del cliente",
+  "Conexión oficial de Meta",
+];
 
 export function PlatformHero() {
   const whatsappUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
@@ -35,10 +39,11 @@ export function PlatformHero() {
                 El asistente toma los datos del cliente y entrega la conversación a tu equipo para cerrar la venta.
               </p>
 
-              <ul className="mb-6 flex flex-wrap gap-2">
+              {/* Lista de ventajas con divisor, sin píldoras */}
+              <ul className="mb-8 grid max-w-xl gap-x-6 gap-y-2.5 border-t border-white/15 pt-4 sm:grid-cols-3">
                 {highlights.map((h) => (
-                  <li key={h} className="badge b-active">
-                    <i />
+                  <li key={h} className="flex gap-2.5 text-sm leading-snug text-white/85">
+                    <FaCheck className="mt-[3px] size-3 shrink-0 text-signal" aria-hidden="true" />
                     {h}
                   </li>
                 ))}
